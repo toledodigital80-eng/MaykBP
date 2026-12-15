@@ -60,3 +60,37 @@ Escríbeme DIAGNÓSTICO y vemos juntos qué tareas de tu equipo puede hacer el s
 1. Escríbeme DIAGNÓSTICO por privado (el del vídeo).
 2. Comenta "PAPELEO" si tu equipo también pierde horas en la oficina.
 3. Reserva tu Diagnóstico Comercial Agro Gratuito en www.agroflowes.com
+
+---
+
+# Reel 3: "Le pregunté a mi sistema"
+
+Pilar: Ventas y seguimiento comercial · 31 s · Composición: `ReelSistema` · Plantilla `D-pantalla-voz` del kit (`kit/plantillas-edicion.json`) · Hook de la tabla "Consulta al sistema" (`kit/hooks-y-ctas-agroflow.md`)
+
+Pensado para sumar voz en off de Maykel: los subtítulos ya siguen el guion de abajo.
+
+## Guion para la voz en off (opcional)
+
+¿Cuántos presupuestos tuyos llevan 15 días sin respuesta? Le mandé un audio a mi sistema: ¿qué presupuestos llevan 15 días sin respuesta? Esta es la respuesta. Tres presupuestos sin llamada desde hace más de 15 días. Una cosechadora, un riego, un abono. Ventas que aún se pueden salvar. Hoy llamo a esos tres. Con un motivo: la oferta antes de campaña. Comenta SEGUIMIENTO y te enseño cómo se monta este aviso.
+
+## Texto del post (caption)
+
+Le pregunté a mi sistema qué presupuestos llevaban más de 15 días sin respuesta.
+
+Salieron tres. Una cosechadora, un equipo de riego y una partida de abono.
+
+Nadie los había perdido a propósito. Simplemente, nadie volvió a llamar.
+
+Hoy se llama a los tres. Y no "para ver si vio el presupuesto", sino con un motivo concreto.
+
+(Datos de ejemplo para enseñar cómo funciona.)
+
+Comenta SEGUIMIENTO y te enseño cómo se monta este aviso.
+
+## Comentario fijado (segundo empujón)
+
+¿Quieres que enseñe en el próximo vídeo cómo se monta este aviso automático?
+
+## Hashtags
+
+#maquinariaagricola #distribucionagricola #agro #riego #fitosanitarios #ventasB2B #seguimientocomercial #agroflow

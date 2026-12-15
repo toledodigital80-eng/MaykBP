@@ -14,6 +14,7 @@ import {Tareas} from './reel2/Tareas';
 import {Visita} from './reel2/Visita';
 import {Automatiza} from './reel2/Automatiza';
 import {Cercania} from './reel2/Cercania';
+import {ReelSistema} from './reel3/ReelSistema';
 
 // 105+150+210+120+240+120+180 = 1125 frames, menos 6 transiciones de 12 = 1053 (≈35 s a 30 fps)
 export const RemotionRoot: React.FC = () => {
@@ -51,6 +52,15 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={30}
         durationInFrames={900}
+      />
+      {/* Reel 3 · plantilla D del kit de competencia · 75+195+390+150+120 = 930 (31 s) */}
+      <Composition
+        id="ReelSistema"
+        component={ReelSistema}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={930}
       />
     </>
   );

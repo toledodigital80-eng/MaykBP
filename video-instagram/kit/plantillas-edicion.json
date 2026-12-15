@@ -1,0 +1,110 @@
+{
+  "comun": {
+    "resolucion": [1080, 1920],
+    "fps": 30,
+    "codec": "libx264, preset veryfast, crf 20, yuv420p, AAC 192k",
+    "duracion_s": [30, 60],
+    "zona_segura_px": {"arriba": 120, "abajo": 220, "lados": 60},
+    "marca": {
+      "colores": {"principal": "#457B9D", "claro": "#A8DADC", "acento_positivo": "#A8C686", "neutro": "#B0B0B0", "acento_alerta": "#E63946", "texto": "#FFFFFF", "borde_texto": "#000000"},
+      "fuentes": {"titulares": "Roboto Black", "subtitulos": "Lato Black", "datos": "Roboto Mono Bold"},
+      "logo": "ME, solo en el último plano, 120 px, esquina inferior derecha dentro de la zona segura"
+    },
+    "subtitulos": {
+      "modo": "palabra_a_palabra",
+      "palabras_por_bloque": [1, 3],
+      "posicion_y_pct": 62,
+      "tamano_px": 74,
+      "color": "#FFFFFF",
+      "borde_px": 6,
+      "palabra_clave_color": "#A8C686",
+      "palabra_alerta_color": "#E63946",
+      "animacion_entrada": "pop: escala 0.85→1.0 en 4 frames",
+      "regla_palabra_clave": "1 palabra por frase: cifra, 'presupuesto', 'cliente', 'perdido', 'seguimiento', 'tiempo'"
+    },
+    "titular_fijo": {
+      "posicion_y_px": 190,
+      "caja": {"fondo": "#000000CC", "padding_px": [18, 28], "radio_px": 14},
+      "tamano_px": 64,
+      "color": "#FFFFFF",
+      "segunda_linea_color": "#A8C686",
+      "max_caracteres": 42,
+      "duracion": "desde el frame 0 hasta el 50 % del vídeo (o entero si es corto)"
+    },
+    "audio": {
+      "voz_lufs": -14,
+      "musica_bajo_voz_db": -26,
+      "musica_sin_voz_db": -16,
+      "fuente_musica": "Solo música libre de derechos o la Sound Collection de Meta. No usar canciones comerciales en el montaje.",
+      "sfx": "whoosh suave en insertos de pantalla, pop en cifras (opcional)"
+    },
+    "ritmo": {"cambio_visual_cada_s": [2, 3], "zoom_lento": "1.00→1.08 en planos de más de 3 s"},
+    "checklist_previo_export": ["Hook legible en el frame 0", "Nada importante en la zona inferior de 220 px", "Una sola CTA", "Cifras con fuente o marcadas como ejemplo", "Fotogramas 0 s / 3 s / mitad / final revisados"]
+  },
+  "plantillas": [
+    {
+      "id": "A-caso-con-pantalla",
+      "inspirado_en": ["vitor-papaya", "vitor-mineral-sectores"],
+      "cuando_usar": "Mostrar el sistema AGROFLOW funcionando: presupuestos sin seguimiento, recordatorios automáticos, consulta al CRM por voz.",
+      "requiere_camara": "opcional (puede ser voz en off sobre B-roll)",
+      "assets": ["clip_campo_o_almacen.mp4 (B-roll o a cámara)", "grabacion_pantalla.mp4 (Airtable/WhatsApp con datos de demo)", "avatar_maykel.png (circular)", "voz.wav"],
+      "timeline": [
+        {"de": 0.0, "a": 2.5, "capa": "B-roll o a cámara en contexto real (almacén, concesionario, campo)", "texto": "titular_fijo con el hook + primera frase hablada distinta", "transicion_salida": "corte seco"},
+        {"de": 2.5, "a": 5.0, "capa": "primer plano del objeto del problema (móvil con WhatsApp lleno, carpeta de presupuestos)", "texto": "subtítulos", "transicion_salida": "corte seco"},
+        {"de": 5.0, "a": 9.0, "capa": "fondo = último frame desenfocado (gblur 30) + avatar circular 220 px arriba + etiqueta 'LE PREGUNTÉ A MI SISTEMA' con forma de onda", "texto": "subtítulos", "transicion_salida": "whoosh + slide up de la tarjeta"},
+        {"de": 9.0, "a": 22.0, "capa": "grabación de pantalla escalada al 86 % de ancho, centrada, esquinas redondeadas 24 px, sombra", "texto": "cifras resaltadas con subrayado de color (verde = recuperado, rojo = perdido)", "transicion_salida": "corte seco"},
+        {"de": 22.0, "a": 30.0, "capa": "vuelta al plano real: la decisión que se toma con ese dato", "texto": "subtítulos", "transicion_salida": "corte seco"},
+        {"de": 30.0, "a": 35.0, "capa": "plano de cierre + logo ME", "texto": "CTA escrita en caja (palabra clave en color)", "transicion_salida": "fin"}
+      ],
+      "cta_recomendada": "palabra_clave_comentario + comentario fijado que ofrece la siguiente pieza"
+    },
+    {
+      "id": "B-campo-texto-musica",
+      "inspirado_en": ["agrocomms-hijo-productor", "agrocomms-4-verdades", "agrocomms-consecuencias"],
+      "cuando_usar": "Días sin grabar. Reflexiones, listas, verdades incómodas del sector. Sin cámara.",
+      "requiere_camara": false,
+      "assets": ["un clip de paisaje agro de 8-12 s (fardos, viñedo, invernadero, maquinaria en campo) con movimiento leve", "música libre de derechos"],
+      "timeline": [
+        {"de": 0.0, "a": 7.0, "capa": "clip de paisaje, zoom 1.00→1.06", "texto": "UNA frase centrada (y 45 %), Lato Bold 58 px, blanca, sombra suave; máx. 12 palabras", "transicion_salida": "loop limpio (último frame ≈ primer frame)"}
+      ],
+      "duracion_s": [6, 10],
+      "nota": "El valor va en el texto del post (lista numerada con emojis 1️⃣-5️⃣ + CTA). Diseñar portada aparte: foto en duotono #457B9D, número grande + titular + mini avatar.",
+      "cta_recomendada": "palabra_clave_dm"
+    },
+    {
+      "id": "C-camara-metafora",
+      "inspirado_en": ["vitor-cafe-coste", "vitor-impuesto", "onocko-vistos-whatsapp"],
+      "cuando_usar": "Opinión o explicación a cámara, apoyada en un objeto físico que hace de metáfora.",
+      "requiere_camara": true,
+      "assets": ["a_camara.mp4 (2 localizaciones si es posible)", "objeto metáfora (bandeja que rebosa, agenda llena, móvil con 47 chats sin leer)", "iconos PNG (opcional)"],
+      "timeline": [
+        {"de": 0.0, "a": 3.0, "capa": "acción con el objeto metáfora", "texto": "titular_fijo + tarjeta de dato con fuente en 22 px debajo", "transicion_salida": "corte seco"},
+        {"de": 3.0, "a": 15.0, "capa": "a cámara, jump cuts cada 2-3 s, zoom alterno 1.00/1.10", "texto": "subtítulos + iconos pop (p. ej. 'presupuestos enviados' vs 'respondidos')", "transicion_salida": "corte seco"},
+        {"de": 15.0, "a": 28.0, "capa": "segunda localización (cabina, nave, feria) para renovar la atención", "texto": "subtítulos", "transicion_salida": "corte seco"},
+        {"de": 28.0, "a": 33.0, "capa": "a cámara", "texto": "CTA en caja", "transicion_salida": "fin"}
+      ],
+      "alternativa_interrupcion": "Primeros 1,5 s en blanco y negro (filtro hue=s=0) y paso a color cuando aparece el titular.",
+      "cta_recomendada": "pregunta_opinion o compartir"
+    },
+    {
+      "id": "D-pantalla-voz",
+      "inspirado_en": ["vitor-mineral-sectores", "equivalente-marca"],
+      "cuando_usar": "Tutorial o demo sin salir en cámara: enseñar un flujo de seguimiento, un antes/después de la bandeja de entrada.",
+      "requiere_camara": false,
+      "assets": ["grabacion_pantalla.mp4", "voz_off.wav", "clip de cielo o campo liso (fondo para texto)"],
+      "timeline": [
+        {"de": 0.0, "a": 2.5, "capa": "cielo/campo liso como lienzo", "texto": "palabras del hook apareciendo una a una, Roboto Black 96 px, palabra clave en #A8C686", "transicion_salida": "corte seco"},
+        {"de": 2.5, "a": 25.0, "capa": "pantalla al 90 % de ancho sobre fondo #457B9D, zooms de 1.0→1.6 hacia la zona que se explica", "texto": "subtítulos + flechas/círculos señalando", "transicion_salida": "corte seco"},
+        {"de": 25.0, "a": 30.0, "capa": "lienzo de nuevo", "texto": "CTA + logo ME", "transicion_salida": "fin"}
+      ],
+      "cta_recomendada": "palabra_clave_comentario"
+    }
+  ],
+  "ffmpeg_snippets": {
+    "fondo_desenfocado_con_tarjeta": "ffmpeg -i fondo.mp4 -i pantalla.mp4 -filter_complex \"[0:v]scale=1080:1920,gblur=sigma=30[bg];[1:v]scale=930:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2+60\" -c:v libx264 -preset veryfast -crf 20 out.mp4",
+    "zoom_lento": "zoompan=z='min(zoom+0.0009,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30",
+    "intro_blanco_negro": "hue=s=0:enable='lt(t,1.5)'",
+    "musica_bajo_voz": "[1:a]volume=-26dB[m];[0:a][m]amix=inputs=2:duration=first",
+    "revisar_fotograma": "ffmpeg -ss 3 -i out.mp4 -frames:v 1 check_3s.png"
+  }
+}

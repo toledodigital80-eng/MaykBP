@@ -1,0 +1,60 @@
+<template>
+<style>
+@font-face{font-family:'Roboto Mono';src:url('assets/fonts/RobotoMono-Bold.woff2') format('woff2');font-weight:700;font-style:normal;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Lato',sans-serif;}
+
+.juan{position:absolute;left:0;right:0;top:30px;}
+.jhead{display:flex;align-items:center;gap:24px;margin-bottom:22px;}
+.av{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 44px 'Roboto',sans-serif;color:#152C3D;flex:none;}
+.jname{font:900 42px 'Lato',sans-serif;color:#FFFFFF;}
+.jtag{font:700 30px 'Lato',sans-serif;color:#B0B0B0;margin-top:2px;}
+.bubble{background:#FFFFFF;border-radius:28px;padding:34px 40px 26px;}
+.btext{font:700 48px/1.28 'Lato',sans-serif;color:#111111;}
+.btime{font:700 30px 'Roboto Mono',monospace;color:#5E7282;text-align:right;margin-top:14px;}
+.clock{position:absolute;left:0;right:0;top:1330px;text-align:center;font:700 150px/1 'Roboto Mono',monospace;letter-spacing:-2px;}
+
+#ia-ground{position:absolute;inset:0;background:#152C3D;}
+#ia-day{position:absolute;inset:0;background:#EEF5F7;opacity:0;}
+#ia-stage{position:absolute;left:80px;right:80px;top:420px;height:700px;}
+#ia-juan .bubble{border:4px solid #457B9D;}
+.hl{background-image:linear-gradient(#A8C686,#A8C686);background-repeat:no-repeat;background-position:0 90%;background-size:0% 45%;}
+.hl4{background-image:linear-gradient(rgba(230,57,70,.45),rgba(230,57,70,.45));}
+#ia-ficha{position:absolute;left:0;right:0;top:20px;background:#FFFFFF;border:4px solid #457B9D;border-radius:28px;padding:34px 40px;opacity:0;}
+.ft{font:900 50px 'Roboto',sans-serif;color:#152C3D;} .ft span{font:700 30px 'Lato',sans-serif;color:#5E7282;margin-left:14px;}
+.fr{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #DDE7EC;padding:16px 0;opacity:0;}
+.fr:first-of-type{margin-top:18px;}
+.fl{font:700 34px 'Lato',sans-serif;color:#457B9D;} .fv{font:700 38px 'Roboto Mono',monospace;color:#111111;}
+
+</style>
+<div id="root" data-composition-id="ia" data-width="1080" data-height="1920">
+<div id="ia-ground"></div><div id="ia-day"></div>
+<div id="ia-stage" data-layout-allow-overflow>
+<div id="ia-juan" class="juan">
+  <div class="jhead"><div class="av" style="background:#A8C686">J</div><div><div id="ia-jname" class="jname">Juan · agricultor</div><div class="jtag">ejemplo</div></div></div>
+  <div class="bubble"><div class="btext">Hola, ¿tenéis <span class="hl hl1">goteros</span> para <span class="hl hl2">4&nbsp;ha</span> de <span class="hl hl3">almendro</span>? Necesito precio <span class="hl hl4">esta semana</span>.</div><div class="btime">23:04 ✓✓</div></div>
+</div>
+<div id="ia-ficha"><div class="ft">Ficha de cliente<span>ejemplo</span></div><div id="ia-r0" class="fr"><div class="fl">Cliente</div><div class="fv">Juan</div></div><div id="ia-r1" class="fr"><div class="fl">Producto</div><div class="fv">Goteros</div></div><div id="ia-r2" class="fr"><div class="fl">Superficie</div><div class="fv">4 ha</div></div><div id="ia-r3" class="fr"><div class="fl">Cultivo</div><div class="fv">Almendro</div></div><div id="ia-r4" class="fr"><div class="fl">Urgencia</div><div class="fv" style="color:#E63946">Esta semana</div></div><div id="ia-r5" class="fr"><div class="fl">Siguiente paso</div><div class="fv">Llamar</div></div></div>
+</div>
+<div id="ia-clock" class="clock" style="color:#A8DADC">MAR 23:04</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.to('#ia-day',{opacity:1,duration:0.4,ease:'power2.inOut'},0.15);
+tl.fromTo('#ia-jname',{color:'#FFFFFF'},{color:'#152C3D',duration:0.4,ease:'power2.inOut'},0.15);
+tl.fromTo('#ia-juan .jtag',{color:'#B0B0B0'},{color:'#5E7282',duration:0.4,ease:'power2.inOut'},0.15);
+tl.fromTo('#ia-clock',{color:'#A8DADC'},{color:'#457B9D',duration:0.4,ease:'power2.inOut'},0.15);
+tl.fromTo('#ia-juan .hl1',{backgroundSize:'0% 45%'},{backgroundSize:'100% 45%',duration:0.3,ease:'power2.out'},1.6);
+tl.fromTo('#ia-juan .hl2',{backgroundSize:'0% 45%'},{backgroundSize:'100% 45%',duration:0.3,ease:'power2.out'},2.1);
+tl.fromTo('#ia-juan .hl3',{backgroundSize:'0% 45%'},{backgroundSize:'100% 45%',duration:0.3,ease:'power2.out'},2.6);
+tl.fromTo('#ia-juan .hl4',{backgroundSize:'0% 45%'},{backgroundSize:'100% 45%',duration:0.3,ease:'power2.out'},3.1);
+tl.to('#ia-juan',{opacity:0,filter:'blur(8px)',duration:0.18,ease:'power3.in'},3.7);
+tl.fromTo('#ia-ficha',{opacity:0,scale:0.94,filter:'blur(8px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.35,ease:'expo.out'},3.8);
+tl.fromTo('#ia-r0',{opacity:0},{opacity:1,duration:0.15,ease:'power2.out'},4.05);
+tl.fromTo('#ia-r1',{opacity:0},{opacity:1,duration:0.15,ease:'power2.out'},4.17);
+tl.fromTo('#ia-r2',{opacity:0},{opacity:1,duration:0.15,ease:'power2.out'},4.29);
+tl.fromTo('#ia-r3',{opacity:0},{opacity:1,duration:0.15,ease:'power2.out'},4.41);
+tl.fromTo('#ia-r4',{opacity:0},{opacity:1,duration:0.15,ease:'power2.out'},4.53);
+tl.fromTo('#ia-r5',{opacity:0},{opacity:1,duration:0.15,ease:'power2.out'},4.65);
+window.__timelines["ia"] = tl;
+</script>
+</template>

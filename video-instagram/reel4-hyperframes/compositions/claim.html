@@ -1,0 +1,27 @@
+<template>
+<style>
+@font-face{font-family:'Roboto Mono';src:url('assets/fonts/RobotoMono-Bold.woff2') format('woff2');font-weight:700;font-style:normal;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Lato',sans-serif;}
+
+#cl-ground{position:absolute;inset:0;background:#152C3D;}
+.cl{position:absolute;left:0;right:0;text-align:center;font-family:'Roboto',sans-serif;font-weight:900;letter-spacing:-2px;}
+#cl-a{top:700px;font-size:116px;color:#FFFFFF;}
+#cl-b{top:880px;font-size:156px;color:#A8C686;}
+.cw{display:inline-block;opacity:0;}
+
+</style>
+<div id="root" data-composition-id="claim" data-width="1080" data-height="1920">
+<div id="cl-ground"></div>
+<div id="cl-a" class="cl"><span id="cl-w0" class="cw">La</span> <span id="cl-w1" class="cw">IA</span> <span id="cl-w2" class="cw">ordena.</span></div>
+<div id="cl-b" class="cl"><span id="cl-w3" class="cw">Tú</span> <span id="cl-w4" class="cw">vendes.</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#cl-w0',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.13,ease:'power4.out'},0.25);
+tl.fromTo('#cl-w1',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.13,ease:'power4.out'},0.32);
+tl.fromTo('#cl-w2',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.13,ease:'power4.out'},0.39);
+tl.fromTo('#cl-w3',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.13,ease:'power4.out'},1.4);
+tl.fromTo('#cl-w4',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.13,ease:'power4.out'},1.47);
+window.__timelines["claim"] = tl;
+</script>
+</template>

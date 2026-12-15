@@ -1,0 +1,45 @@
+<template>
+<style>
+@font-face{font-family:'Roboto Mono';src:url('assets/fonts/RobotoMono-Bold.woff2') format('woff2');font-weight:700;font-style:normal;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Lato',sans-serif;}
+
+#b-ground{position:absolute;inset:0;background:#EEF5F7;}
+#b-card{position:absolute;left:80px;right:80px;top:430px;}
+.bh{font:900 40px 'Lato',sans-serif;color:#457B9D;margin-bottom:20px;}
+.bh span{color:#5E7282;font-weight:700;}
+.bb{background:#E3EFD3;border:4px solid #A8C686;border-radius:28px;padding:36px 40px;font:700 50px/1.3 'Lato',sans-serif;color:#111111;}
+.dw{color:#C3CED5;}
+.bbtn{margin-top:26px;display:inline-block;background:#457B9D;color:#FFFFFF;font:900 38px 'Lato',sans-serif;padding:20px 34px;border-radius:14px;}
+#b-task{position:absolute;left:80px;right:80px;top:1300px;height:300px;background:#457B9D;border-radius:28px;padding:34px 40px;opacity:0;}
+.tk1{font:700 64px 'Roboto Mono',monospace;color:#FFFFFF;}
+.tk2{font:900 52px 'Roboto',sans-serif;color:#FFFFFF;margin-top:12px;}
+.tk3{font:700 34px 'Lato',sans-serif;color:#A8DADC;margin-top:8px;}
+
+</style>
+<div id="root" data-composition-id="borrador" data-width="1080" data-height="1920">
+<div id="b-ground"></div>
+<div id="b-card"><div class="bh">Respuesta preparada · <span>la revisas y la envías tú</span></div><div class="bb"><span id="b-w0" class="dw">Hola</span> <span id="b-w1" class="dw">Juan,</span> <span id="b-w2" class="dw">sí</span> <span id="b-w3" class="dw">tenemos</span> <span id="b-w4" class="dw">goteros</span> <span id="b-w5" class="dw">para</span> <span id="b-w6" class="dw">almendro.</span> <span id="b-w7" class="dw">Mañana</span> <span id="b-w8" class="dw">a</span> <span id="b-w9" class="dw">las</span> <span id="b-w10" class="dw">8:00</span> <span id="b-w11" class="dw">te</span> <span id="b-w12" class="dw">llamo</span> <span id="b-w13" class="dw">con</span> <span id="b-w14" class="dw">el</span> <span id="b-w15" class="dw">precio.</span></div><div class="bbtn">Revisar y enviar</div></div>
+<div id="b-task"><div class="tk1">MIÉ 08:00</div><div class="tk2">Llamar a Juan</div><div class="tk3">Goteros · almendro · 4 ha</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#b-w0',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.200);
+tl.fromTo('#b-w1',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.275);
+tl.fromTo('#b-w2',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.350);
+tl.fromTo('#b-w3',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.425);
+tl.fromTo('#b-w4',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.500);
+tl.fromTo('#b-w5',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.575);
+tl.fromTo('#b-w6',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.650);
+tl.fromTo('#b-w7',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.725);
+tl.fromTo('#b-w8',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.800);
+tl.fromTo('#b-w9',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.875);
+tl.fromTo('#b-w10',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},0.950);
+tl.fromTo('#b-w11',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},1.025);
+tl.fromTo('#b-w12',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},1.100);
+tl.fromTo('#b-w13',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},1.175);
+tl.fromTo('#b-w14',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},1.250);
+tl.fromTo('#b-w15',{color:'#C3CED5'},{color:'#111111',duration:0.1,ease:'none'},1.325);
+tl.fromTo('#b-task',{opacity:0,y:-40,scale:1.06},{opacity:1,y:0,scale:1,duration:0.5,ease:'expo.out'},2.5);
+window.__timelines["borrador"] = tl;
+</script>
+</template>

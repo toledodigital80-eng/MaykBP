@@ -94,3 +94,30 @@ Comenta SEGUIMIENTO y te enseño cómo se monta este aviso.
 ## Hashtags
 
 #maquinariaagricola #distribucionagricola #agro #riego #fitosanitarios #ventasB2B #seguimientocomercial #agroflow
+
+---
+
+## Reel 4 · "El mensaje de las 23:04" (IA aplicada al agro · HyperFrames)
+
+Archivo: `out/reel-mensaje-23-04.mp4` (34 s). Sin música: añade un audio libre desde Instagram al publicar.
+
+**Texto del post**
+
+Un agricultor te escribe un martes a las 23:04 pidiendo precio.
+El miércoles le contestas entre visita y visita… o no.
+El jueves ya ha comprado a otro.
+
+La IA no sustituye al comercial. Lo que hace es que esa consulta no se pierda:
+lee el mensaje, saca lo importante (producto, cultivo, urgencia), te deja la respuesta preparada y la llamada en tu agenda.
+
+A las 8:00 llamas tú. Con la ficha delante.
+
+La IA ordena. Tú vendes.
+
+👉 Comenta DIAGNÓSTICO y vemos juntos qué consultas se te escapan (Diagnóstico Comercial Agro Gratuito).
+
+*El caso del vídeo es un ejemplo ilustrativo.*
+
+**Comentario fijado:** "Si comentas DIAGNÓSTICO te escribo por privado para ver cómo os entran hoy las consultas."
+
+**Hashtags:** #agro #agricultura #distribuidoragricola #riego #inteligenciaartificial #ventasB2B #agronegocios #automatizacion

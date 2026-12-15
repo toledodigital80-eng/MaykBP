@@ -16,7 +16,7 @@ import {Automatiza} from './reel2/Automatiza';
 import {Cercania} from './reel2/Cercania';
 import {ReelSistema} from './reel3/ReelSistema';
 
-// 105+150+210+120+240+120+180 = 1125 frames, menos 6 transiciones de 12 = 1053 (≈35 s a 30 fps)
+// Cortes secos: 105+150+210+120+240+120+180 = 1125 frames (37,5 s a 30 fps)
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -35,7 +35,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         fps={30}
-        durationInFrames={1053}
+        durationInFrames={1125}
       />
       <Folder name="Reel2-Escenas">
         <Composition id="Hook2" component={Hook2} width={1080} height={1920} fps={30} durationInFrames={105} />
@@ -44,14 +44,14 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Automatiza" component={Automatiza} width={1080} height={1920} fps={30} durationInFrames={240} />
         <Composition id="Cercania" component={Cercania} width={1080} height={1920} fps={30} durationInFrames={120} />
       </Folder>
-      {/* 105+195+120+240+120+180 = 960, menos 5 transiciones de 12 = 900 (30 s) */}
+      {/* Cortes secos: 105+195+120+240+120+180 = 960 frames (32 s) */}
       <Composition
         id="ReelTiempo"
         component={ReelTiempo}
         width={1080}
         height={1920}
         fps={30}
-        durationInFrames={900}
+        durationInFrames={960}
       />
       {/* Reel 3 · plantilla D del kit de competencia · 75+195+390+150+120 = 930 (31 s) */}
       <Composition

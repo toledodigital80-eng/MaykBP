@@ -1,8 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Interactive} from 'remotion';
-import {linearTiming, TransitionSeries} from '@remotion/transitions';
-import {fade} from '@remotion/transitions/fade';
-import {slide} from '@remotion/transitions/slide';
+import {AbsoluteFill, Sequence, Series} from 'remotion';
+import {Titular} from './reel3/Titular';
 import {Hook} from './scenes/Hook';
 import {Consultas} from './scenes/Consultas';
 import {Cronologia} from './scenes/Cronologia';
@@ -10,59 +8,39 @@ import {Giro} from './scenes/Giro';
 import {Sistema} from './scenes/Sistema';
 import {Mensaje} from './scenes/Mensaje';
 import {Cta} from './scenes/Cta';
-import {sans} from './theme';
-
-export const TRANSITION = 12;
 
 // Reel "El presupuesto que nadie volvió a llamar"
 // Pilar: Oportunidades comerciales perdidas · Hook → Escenario → Ejemplo → Solución → CTA
 export const ReelPresupuesto: React.FC = () => {
   return (
     <AbsoluteFill>
-      <TransitionSeries>
-        <TransitionSeries.Sequence name="Hook" durationInFrames={105}>
+      <Series>
+        <Series.Sequence name="Hook" durationInFrames={105}>
           <Hook />
-        </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={slide({direction: 'from-bottom'})} timing={linearTiming({durationInFrames: 12})} />
-        <TransitionSeries.Sequence name="Consultas" durationInFrames={150}>
+        </Series.Sequence>
+        <Series.Sequence name="Consultas" durationInFrames={150}>
           <Consultas />
-        </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 12})} />
-        <TransitionSeries.Sequence name="Cronología" durationInFrames={210}>
+        </Series.Sequence>
+        <Series.Sequence name="Cronología" durationInFrames={210}>
           <Cronologia />
-        </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 12})} />
-        <TransitionSeries.Sequence name="Giro" durationInFrames={120}>
+        </Series.Sequence>
+        <Series.Sequence name="Giro" durationInFrames={120}>
           <Giro />
-        </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={linearTiming({durationInFrames: 12})} />
-        <TransitionSeries.Sequence name="Sistema" durationInFrames={240}>
+        </Series.Sequence>
+        <Series.Sequence name="Sistema" durationInFrames={240}>
           <Sistema />
-        </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: 12})} />
-        <TransitionSeries.Sequence name="Mensaje" durationInFrames={120}>
+        </Series.Sequence>
+        <Series.Sequence name="Mensaje" durationInFrames={120}>
           <Mensaje />
-        </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={slide({direction: 'from-bottom'})} timing={linearTiming({durationInFrames: 12})} />
-        <TransitionSeries.Sequence name="CTA" durationInFrames={180}>
+        </Series.Sequence>
+        <Series.Sequence name="CTA" durationInFrames={180}>
           <Cta />
-        </TransitionSeries.Sequence>
-      </TransitionSeries>
-      <Interactive.Div
-        name="Marca AGROFLOW"
-        style={{
-          position: 'absolute',
-          top: 120,
-          left: 90,
-          fontFamily: sans,
-          fontSize: 34,
-          fontWeight: 800,
-          letterSpacing: 6,
-          color: '#7C9761',
-        }}
-      >
-        AGROFLOW™
-      </Interactive.Div>
+        </Series.Sequence>
+      </Series>
+      {/* Titular fijo desde el frame 0 hasta la mitad del vídeo (kit) */}
+      <Sequence name="Titular fijo" durationInFrames={585}>
+        <Titular linea1="PRESUPUESTO ≠ VENTA" linea2="¿QUIÉN LE VOLVIÓ A LLAMAR?" />
+      </Sequence>
     </AbsoluteFill>
   );
 };

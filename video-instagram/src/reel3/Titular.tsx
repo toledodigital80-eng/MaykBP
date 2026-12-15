@@ -4,7 +4,10 @@ import {K, roboto} from './kit';
 
 // Titular fijo arriba (y = 190 px), caja negra al 80 %, segunda línea en verde.
 // Está en pantalla desde el frame 0: es el hook escrito.
-export const Titular: React.FC = () => {
+export const Titular: React.FC<{linea1?: string; linea2?: string}> = ({
+  linea1 = 'LE PREGUNTÉ A MI SISTEMA',
+  linea2 = '¿QUIÉN LLEVA 15 DÍAS SIN RESPUESTA?',
+}) => {
   return (
     <div style={{position: 'absolute', top: 190, left: 60, right: 60, display: 'flex', justifyContent: 'center'}}>
       <Interactive.Div
@@ -21,8 +24,8 @@ export const Titular: React.FC = () => {
           textAlign: 'center',
         }}
       >
-        LE PREGUNTÉ A MI SISTEMA
-        <div style={{color: K.positivo, fontSize: 52, marginTop: 6}}>¿QUIÉN LLEVA 15 DÍAS SIN RESPUESTA?</div>
+        {linea1}
+        <div style={{color: K.positivo, fontSize: 52, marginTop: 6}}>{linea2}</div>
       </Interactive.Div>
     </div>
   );

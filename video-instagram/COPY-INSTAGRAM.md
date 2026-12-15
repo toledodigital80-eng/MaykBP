@@ -1,6 +1,6 @@
 # Reel: "El presupuesto que nadie volvió a llamar"
 
-Pilar: Oportunidades comerciales perdidas · Duración: ~35 s · 1080×1920 · sin voz (funciona con el sonido apagado)
+Pilar: Oportunidades comerciales perdidas · Duración: 37,5 s · 1080×1920 · sin voz (funciona con el sonido apagado) · estilo del kit de competencia
 
 ## Texto del post (caption)
 
@@ -37,7 +37,7 @@ npx remotion render ReelPresupuesto out/reel.mp4
 
 # Reel 2: "Tu mejor comercial está haciendo papeleo"
 
-Pilar: Automatización agrícola · Duración: 30 s · 1080×1920 · sin voz · Composición: `ReelTiempo`
+Pilar: Automatización agrícola · Duración: 32 s · 1080×1920 · sin voz · Composición: `ReelTiempo` · estilo del kit de competencia
 
 ## Texto del post (caption)
 

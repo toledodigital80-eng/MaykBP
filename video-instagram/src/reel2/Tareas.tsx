@@ -14,11 +14,11 @@ const TAREAS = [
 export const Tareas: React.FC = () => {
   const frame = useCurrentFrame();
   return (
-    <AbsoluteFill style={{background: C.cream, padding: '0 90px', justifyContent: 'center', fontFamily: sans}}>
+    <AbsoluteFill style={{background: C.fondo, padding: '420px 90px 220px', justifyContent: 'center', fontFamily: sans}}>
       <Rise>
         <Interactive.Div
           name="Titular tareas"
-          style={{fontFamily: serif, fontWeight: 700, fontSize: 84, color: C.ink, lineHeight: 1.15}}
+          style={{fontFamily: serif, fontWeight: 900, fontSize: 84, color: C.ink, lineHeight: 1.15}}
         >
           Su semana antes de campaña:
         </Interactive.Div>

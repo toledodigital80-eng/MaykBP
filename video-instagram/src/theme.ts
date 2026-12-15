@@ -1,27 +1,26 @@
-import {loadFont as loadInter} from '@remotion/google-fonts/Inter';
-import {loadFont as loadSerif} from '@remotion/google-fonts/LibreBaskerville';
+import {loadFont as loadRoboto} from '@remotion/google-fonts/Roboto';
+import {loadFont as loadLato} from '@remotion/google-fonts/Lato';
 
-export const {fontFamily: sans} = loadInter('normal', {
-  weights: ['400', '600', '700', '800'],
-  subsets: ['latin'],
-});
-export const {fontFamily: serif} = loadSerif('normal', {
-  weights: ['400', '700'],
-  subsets: ['latin'],
-});
+// Estilo del kit de competencia (kit/plantillas-edicion.json · "comun"):
+// titulares Roboto Black, textos Lato.
+export const {fontFamily: serif} = loadRoboto('normal', {weights: ['900'], subsets: ['latin']});
+export const {fontFamily: sans} = loadLato('normal', {weights: ['400', '700', '900'], subsets: ['latin']});
 
-// Colores de marca de la web AGROFLOW (src/index.css)
+// Colores del kit. Los nombres de las claves se mantienen de la versión anterior
+// para no tocar cada escena; los fondos oscuros y el fondo claro son tonos derivados de #457B9D.
 export const C = {
-  cream: '#F9F8F4',
-  ink: '#1A1C18',
-  earth: '#7D6B5D',
-  olive950: '#131A0F',
-  olive900: '#222C1A',
-  olive700: '#3E4E2C',
-  olive400: '#7C9761',
-  olive200: '#C5D4B4',
-  olive100: '#E3EAD9',
-  alert: '#A4503A',
+  cream: '#FFFFFF', // texto sobre fondo oscuro
+  fondo: '#EEF5F7', // fondo claro (tinte de #A8DADC)
+  ink: '#111111',
+  earth: '#457B9D', // principal: textos secundarios y acentos
+  olive950: '#152C3D', // fondo oscuro más profundo
+  olive900: '#1E3A4C', // fondo oscuro
+  olive700: '#457B9D', // principal
+  olive400: '#A8C686', // acento positivo
+  olive200: '#A8DADC', // claro
+  olive100: '#A8DADC', // claro
+  positivo: '#A8C686',
+  alert: '#E63946',
 };
 
 export const WIDTH = 1080;

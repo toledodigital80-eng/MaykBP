@@ -7,12 +7,12 @@ import {C, sans, serif} from '../theme';
 export const Mensaje: React.FC = () => {
   return (
     <AbsoluteFill
-      style={{background: C.cream, padding: '0 90px', justifyContent: 'center', fontFamily: sans}}
+      style={{background: C.fondo, padding: '420px 90px 220px', justifyContent: 'center', fontFamily: sans}}
     >
       <Rise delay={2}>
         <Interactive.Div
           name="Mensaje línea 1"
-          style={{fontFamily: serif, fontSize: 80, color: C.earth, lineHeight: 1.2}}
+          style={{fontFamily: serif, fontWeight: 900, fontSize: 80, color: C.earth, lineHeight: 1.2}}
         >
           No necesitas más publicidad.
         </Interactive.Div>
@@ -21,7 +21,7 @@ export const Mensaje: React.FC = () => {
       <Rise delay={26}>
         <Interactive.Div
           name="Mensaje línea 2"
-          style={{fontFamily: serif, fontWeight: 700, fontSize: 100, color: C.olive900, lineHeight: 1.15}}
+          style={{fontFamily: serif, fontWeight: 900, fontSize: 100, color: C.olive900, lineHeight: 1.15}}
         >
           Necesitas un mejor sistema comercial.
         </Interactive.Div>

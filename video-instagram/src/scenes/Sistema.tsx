@@ -31,11 +31,11 @@ const Paso: React.FC<{n: number; titulo: string; detalle: string}> = ({n, titulo
 // Escena 5 · Cómo lo resuelve un sistema comercial (AGROFLOW™).
 export const Sistema: React.FC = () => {
   return (
-    <AbsoluteFill style={{background: C.olive100, padding: '0 90px', justifyContent: 'center', fontFamily: sans}}>
+    <AbsoluteFill style={{background: C.fondo, padding: '420px 90px 220px', justifyContent: 'center', fontFamily: sans}}>
       <Rise>
         <Interactive.Div
           name="Titular sistema"
-          style={{fontFamily: serif, fontWeight: 700, fontSize: 84, color: C.olive900, lineHeight: 1.15}}
+          style={{fontFamily: serif, fontWeight: 900, fontSize: 84, color: C.olive900, lineHeight: 1.15}}
         >
           Con un sistema comercial:
         </Interactive.Div>

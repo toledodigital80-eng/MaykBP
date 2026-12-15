@@ -13,11 +13,11 @@ const FILAS = [
 export const Automatiza: React.FC = () => {
   const frame = useCurrentFrame();
   return (
-    <AbsoluteFill style={{background: C.olive100, padding: '0 90px', justifyContent: 'center', fontFamily: sans}}>
+    <AbsoluteFill style={{background: C.fondo, padding: '420px 90px 220px', justifyContent: 'center', fontFamily: sans}}>
       <Rise>
         <Interactive.Div
           name="Titular automatiza"
-          style={{fontFamily: serif, fontWeight: 700, fontSize: 84, color: C.olive900, lineHeight: 1.15}}
+          style={{fontFamily: serif, fontWeight: 900, fontSize: 84, color: C.olive900, lineHeight: 1.15}}
         >
           Lo repetitivo, que lo haga el sistema:
         </Interactive.Div>

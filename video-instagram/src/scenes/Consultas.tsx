@@ -24,7 +24,7 @@ const Card: React.FC<{canal: string; texto: string; color: string}> = ({canal, t
 export const Consultas: React.FC = () => {
   return (
     <AbsoluteFill
-      style={{background: C.cream, padding: '0 90px', justifyContent: 'center', fontFamily: sans, gap: 34}}
+      style={{background: C.fondo, padding: '420px 90px 220px', justifyContent: 'center', fontFamily: sans, gap: 34}}
     >
       <Pop delay={4}>
         <Card canal="WhatsApp" texto="¿Precio del tractor que vi en la feria?" color={C.olive700} />
@@ -39,7 +39,7 @@ export const Consultas: React.FC = () => {
       <Rise delay={50}>
         <Interactive.Div
           name="Titular consultas"
-          style={{fontFamily: serif, fontWeight: 700, fontSize: 88, color: C.ink, lineHeight: 1.15}}
+          style={{fontFamily: serif, fontWeight: 900, fontSize: 88, color: C.ink, lineHeight: 1.15}}
         >
           Consultas por todas partes.
         </Interactive.Div>

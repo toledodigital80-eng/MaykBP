@@ -13,7 +13,7 @@ export const Cta: React.FC<{detalle?: string}> = ({
 
   return (
     <AbsoluteFill
-      style={{background: C.olive900, padding: '0 90px', justifyContent: 'center', fontFamily: sans}}
+      style={{background: C.olive900, padding: '420px 90px 220px', justifyContent: 'center', fontFamily: sans}}
     >
       <Rise delay={2}>
         <Interactive.Div
@@ -24,7 +24,7 @@ export const Cta: React.FC<{detalle?: string}> = ({
         </Interactive.Div>
         <Interactive.Div
           name="CTA gratuito"
-          style={{fontFamily: serif, fontWeight: 700, fontSize: 104, color: C.cream, lineHeight: 1.1, marginTop: 14}}
+          style={{fontFamily: serif, fontWeight: 900, fontSize: 104, color: C.cream, lineHeight: 1.1, marginTop: 14}}
         >
           Gratuito
         </Interactive.Div>
@@ -34,7 +34,7 @@ export const Cta: React.FC<{detalle?: string}> = ({
         <div
           style={{
             transform: `scale(${pulse})`,
-            background: C.cream,
+            background: C.fondo,
             borderRadius: 40,
             padding: '44px 48px',
             boxShadow: `0 0 ${80 * glow}px rgba(197,212,180,${0.45 * glow})`,
@@ -63,6 +63,26 @@ export const Cta: React.FC<{detalle?: string}> = ({
           www.agroflowes.com
         </Interactive.Div>
       </Rise>
+      <div
+        style={{
+          position: 'absolute',
+          right: 60,
+          bottom: 220,
+          width: 120,
+          height: 120,
+          borderRadius: 60,
+          background: C.cream,
+          color: C.olive700,
+          fontFamily: serif,
+          fontWeight: 900,
+          fontSize: 50,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        ME
+      </div>
     </AbsoluteFill>
   );
 };

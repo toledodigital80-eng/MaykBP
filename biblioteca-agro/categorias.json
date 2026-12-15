@@ -1,0 +1,42 @@
+{
+  "campos": [
+    "wheat field", "olive grove", "vineyard rows", "cornfield", "sunflower field",
+    "barley field harvest", "plowed field", "agricultural field aerial", "rice paddy", "green crop field"
+  ],
+  "animales": [
+    "cows pasture", "sheep flock", "goats farm", "pigs farm", "chickens farm",
+    "cattle herd", "dairy cow", "horse farm", "iberian pig", "sheep shepherd"
+  ],
+  "naves": [
+    "agricultural warehouse", "farm barn", "livestock barn interior", "poultry house",
+    "dairy barn", "farm shed", "grain silo", "hay storage barn", "greenhouse interior", "cow stable"
+  ],
+  "fincas": [
+    "farmhouse countryside", "spanish farmhouse", "country estate farm", "rural farm aerial",
+    "andalusia countryside", "catalonia countryside farm", "olive farm spain", "vineyard estate", "farm landscape", "rural house field"
+  ],
+  "maquinaria": [
+    "tractor field", "combine harvester", "tractor plowing", "agricultural machinery",
+    "tractor spraying", "baler hay", "seeder tractor", "harvester wheat", "farm equipment", "tractor sunset"
+  ],
+  "riego": [
+    "drip irrigation", "irrigation sprinkler field", "center pivot irrigation", "irrigation canal",
+    "greenhouse irrigation", "water irrigation crops", "irrigation pipes farm", "sprinkler crops", "irrigation orchard", "water reservoir farm"
+  ],
+  "cultivos": [
+    "tomato plants", "orange orchard", "almond trees", "lettuce field", "strawberry farm",
+    "fruit orchard", "olives harvest", "grapes harvest", "vegetable garden rows", "seedlings greenhouse"
+  ],
+  "agricultores": [
+    "farmer field", "farmer tablet", "farmer portrait", "agronomist field",
+    "farmers working", "farmer harvest", "farmer smartphone", "farmer tractor", "agricultural worker", "farmer handshake"
+  ],
+  "agrotech": [
+    "agricultural drone", "smart farming", "drone spraying crops", "farm technology",
+    "soil sensor", "precision agriculture", "drone field aerial", "farmer laptop", "satellite farm", "agriculture innovation"
+  ],
+  "paisajes": [
+    "farmland sunrise", "fields sunset", "countryside landscape", "rural road fields",
+    "hills farmland", "golden hour field", "foggy farm morning", "rural spain landscape", "mountains farmland", "field sky clouds"
+  ]
+}

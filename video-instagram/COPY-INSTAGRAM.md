@@ -32,3 +32,31 @@ npm i
 npx remotion studio          # vista previa y edición de textos
 npx remotion render ReelPresupuesto out/reel.mp4
 ```
+
+---
+
+# Reel 2: "Tu mejor comercial está haciendo papeleo"
+
+Pilar: Automatización agrícola · Duración: 30 s · 1080×1920 · sin voz · Composición: `ReelTiempo`
+
+## Texto del post (caption)
+
+Tu mejor comercial no está vendiendo. Está pasando datos a un Excel.
+
+Antes de campaña pasa en muchas empresas del campo: copiar contactos de la feria, escribir el mismo correo una y otra vez, cuadrar visitas por WhatsApp.
+
+Cada hora en la oficina es una finca que no visitas.
+
+Lo repetitivo puede hacerlo un sistema. Tu equipo se queda con lo que importa: estar con el cliente.
+
+Escríbeme DIAGNÓSTICO y vemos juntos qué tareas de tu equipo puede hacer el sistema. Es gratuito.
+
+## Hashtags
+
+#maquinariaagricola #distribucionagricola #agro #fitosanitarios #automatizacion #ventasB2B #campañaagricola #agroflow
+
+## CTA alternativos
+
+1. Escríbeme DIAGNÓSTICO por privado (el del vídeo).
+2. Comenta "PAPELEO" si tu equipo también pierde horas en la oficina.
+3. Reserva tu Diagnóstico Comercial Agro Gratuito en www.agroflowes.com

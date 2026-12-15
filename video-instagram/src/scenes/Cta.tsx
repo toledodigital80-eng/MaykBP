@@ -4,7 +4,9 @@ import {Pop, Rise} from '../anim';
 import {C, sans, serif} from '../theme';
 
 // Escena 7 · CTA: Diagnóstico Comercial Agro Gratuito.
-export const Cta: React.FC = () => {
+export const Cta: React.FC<{detalle?: string}> = ({
+  detalle = 'Revisamos tu proceso comercial y vemos dónde se escapan las ventas.',
+}) => {
   const frame = useCurrentFrame();
   const pulse = 1 + 0.03 * Math.sin(Math.max(0, frame - 40) / 6);
   const glow = interpolate(frame, [30, 50], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -50,7 +52,7 @@ export const Cta: React.FC = () => {
       <div style={{height: 70}} />
       <Rise delay={50}>
         <Interactive.Div name="CTA detalle" style={{fontSize: 48, color: C.olive100, lineHeight: 1.35}}>
-          Revisamos tu proceso comercial y vemos dónde se escapan las ventas.
+          {detalle}
         </Interactive.Div>
       </Rise>
       <Rise delay={70}>

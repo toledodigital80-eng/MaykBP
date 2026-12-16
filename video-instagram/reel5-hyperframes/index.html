@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #152C3D; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31" data-width="1080" data-height="1920">
+      <div id="campo" data-composition-id="campo" data-composition-src="compositions/campo.html" data-start="0" data-duration="10" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="libreta" data-composition-id="libreta" data-composition-src="compositions/libreta.html" data-start="10" data-duration="5.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="panel" data-composition-id="panel" data-composition-src="compositions/panel.html" data-start="15.5" data-duration="6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="claim" data-composition-id="claim" data-composition-src="compositions/claim.html" data-start="21.5" data-duration="4.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="26" data-duration="5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="titular" data-composition-id="titular" data-composition-src="compositions/titular.html" data-start="0" data-duration="15.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="subtitulos" data-composition-id="subtitulos" data-composition-src="compositions/subtitulos.html" data-start="0" data-duration="21.5" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <audio id="fx-w1" class="clip" src="assets/sfx/swipe.mp3" data-start="2.5" data-duration="0.6" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="fx-w2" class="clip" src="assets/sfx/impacto.mp3" data-start="5.0" data-duration="0.6" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="fx-w3" class="clip" src="assets/sfx/swipe.mp3" data-start="7.5" data-duration="0.6" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="fx-imp1" class="clip" src="assets/sfx/impacto.mp3" data-start="10.0" data-duration="0.6" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="fx-c1" class="clip" src="assets/sfx/click.mp3" data-start="10.37" data-duration="0.4" data-track-index="4" data-volume="0.6"></audio>
+      <audio id="fx-c2" class="clip" src="assets/sfx/click.mp3" data-start="10.92" data-duration="0.4" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="fx-c3" class="clip" src="assets/sfx/click.mp3" data-start="11.47" data-duration="0.4" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="fx-c4" class="clip" src="assets/sfx/click.mp3" data-start="12.02" data-duration="0.4" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="fx-ping" class="clip" src="assets/sfx/notificacion.mp3" data-start="13.03" data-duration="2.5" data-track-index="3" data-volume="0.7"></audio>
+      <audio id="fx-w4" class="clip" src="assets/sfx/swipe.mp3" data-start="15.5" data-duration="0.6" data-track-index="4" data-volume="0.6"></audio>
+      <audio id="fx-c5" class="clip" src="assets/sfx/click.mp3" data-start="19.73" data-duration="0.4" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="fx-imp2" class="clip" src="assets/sfx/impacto.mp3" data-start="23.13" data-duration="0.6" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="fx-c6" class="clip" src="assets/sfx/click.mp3" data-start="26.33" data-duration="0.4" data-track-index="3" data-volume="0.7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

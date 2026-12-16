@@ -1,0 +1,38 @@
+<template>
+<style>
+@font-face{font-family:'Roboto Mono';src:url('assets/fonts/RobotoMono-Bold.woff2') format('woff2');font-weight:700;font-style:normal;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Lato',sans-serif;}
+
+#cta-ground{position:absolute;inset:0;background:#EEF5F7;}
+#cta-card{position:absolute;left:60px;right:60px;top:260px;height:600px;border-radius:28px;overflow:hidden;}
+#cta-card img{width:100%;height:100%;object-fit:cover;display:block;}
+#cta-a{position:absolute;left:0;right:0;top:920px;text-align:center;font:900 62px 'Lato',sans-serif;color:#152C3D;}
+#cta-b{position:absolute;left:0;right:0;top:1000px;text-align:center;font:900 112px/1 'Roboto',sans-serif;color:#457B9D;letter-spacing:-1px;}
+#cta-bar{position:absolute;left:200px;right:200px;top:1135px;height:14px;background:#A8C686;border-radius:7px;transform-origin:0 50%;}
+#cta-c{position:absolute;left:100px;right:100px;top:1185px;text-align:center;font:700 44px/1.3 'Lato',sans-serif;color:#152C3D;}
+#cta-d{position:absolute;left:100px;right:100px;top:1340px;text-align:center;font:700 34px 'Lato',sans-serif;color:#5E7282;}
+#cta-logo{position:absolute;left:880px;top:1480px;width:120px;height:120px;border-radius:50%;background:#457B9D;display:flex;align-items:center;justify-content:center;font:900 52px 'Roboto',sans-serif;color:#FFFFFF;}
+
+</style>
+<div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-composition-variables='[{"id":"cta_word","type":"string","label":"Palabra clave CTA","default":"DIAGNÓSTICO"}]'>
+<div id="cta-ground"></div>
+<div id="cta-card" data-layout-allow-overflow><img id="cta-im" src="assets/img/colinas.jpg"></div>
+<div id="cta-a">Comenta</div>
+<div id="cta-b" data-var-text="cta_word">DIAGNÓSTICO</div>
+<div id="cta-bar"></div>
+<div id="cta-c">y vemos cómo ordenar tus ventas</div>
+<div id="cta-d">Diagnóstico Comercial Agro Gratuito</div>
+<div id="cta-logo">ME</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#cta-im',{scale:1.0},{scale:1.06,duration:5,ease:'none'},0);
+tl.fromTo('#cta-a',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.18,ease:'power4.out'},0.05);
+tl.fromTo('#cta-b',{opacity:0,scale:1.12},{opacity:1,scale:1,duration:0.45,ease:'expo.out'},0.3);
+tl.fromTo('#cta-bar',{scaleX:0},{scaleX:1,duration:0.5,ease:'expo.out'},0.7);
+tl.fromTo('#cta-c',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.2,ease:'power4.out'},1.1);
+tl.fromTo('#cta-d',{opacity:0},{opacity:1,duration:0.25,ease:'power2.out'},1.5);
+tl.fromTo('#cta-logo',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(1.4)'},1.8);
+window.__timelines["cta"] = tl;
+</script>
+</template>

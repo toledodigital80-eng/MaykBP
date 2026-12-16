@@ -121,3 +121,29 @@ La IA ordena. Tú vendes.
 **Comentario fijado:** "Si comentas DIAGNÓSTICO te escribo por privado para ver cómo os entran hoy las consultas."
 
 **Hashtags:** #agro #agricultura #distribuidoragricola #riego #inteligenciaartificial #ventasB2B #agronegocios #automatizacion
+
+---
+
+## Reel 5 · "En la finca, tecnología. ¿Y en las ventas?" (modernización del sector · HyperFrames)
+
+Archivo: `out/reel-campo-moderno-ventas.mp4` (31 s). Sin música: añade un audio libre desde Instagram al publicar. Fotos de dominio público / CC0 (sin crédito obligatorio).
+
+**Texto del post**
+
+Riego por pívot. Goteo en cada línea. Maquinaria de precisión.
+En el campo todo está medido y planificado.
+
+¿Y las ventas?
+En una libreta, en WhatsApp y en la memoria del comercial. Sin fecha y sin próximo paso.
+
+Con el mismo criterio que aplicas en la finca, cada cliente puede tener su seguimiento: quién es, qué pidió, cuándo toca llamar.
+
+Ya modernizaste el campo. Ahora, cómo vendes.
+
+👉 Comenta DIAGNÓSTICO y vemos cómo ordenar tus ventas (Diagnóstico Comercial Agro Gratuito).
+
+*Los datos del panel son un ejemplo ilustrativo.*
+
+**Comentario fijado:** "Comenta DIAGNÓSTICO y te escribo por privado para ver cómo lleváis hoy el seguimiento de clientes."
+
+**Hashtags:** #agro #agricultura #agriculturadeprecision #riego #maquinariaagricola #ventasB2B #digitalizacion #agronegocios

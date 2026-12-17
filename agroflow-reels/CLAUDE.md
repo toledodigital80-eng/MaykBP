@@ -93,3 +93,7 @@ Trabaja cada vídeo en su propia carpeta `videos/NN-nombre-corto/`. Si la carpet
 **11 · Antes de campaña: horas pasando datos a mano** — lemo-opuscar, estilo dark-keynote. Hojas de cálculo que se multiplican, un reloj que gira y al final una sola lista que se actualiza sola. Sin cifras.
 
 **12 · Te reviso tu sistema comercial gratis** — hyperframes sobre el clip, con rótulos sobre fondo paper-shaders GrainGradient. Los 3 pasos del Diagnóstico en pantalla: "Hablamos 30 minutos", "Reviso cómo captas y sigues clientes", "Te digo dónde pierdes ventas". Cierre grande: "Escríbeme DIAGNÓSTICO por privado".
+
+## Música
+
+Sigue siempre `MUSICA.md`: música de fondo en todos los vídeos, herramientas, estilos y aviso de coste antes de generar.

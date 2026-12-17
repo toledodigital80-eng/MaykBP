@@ -1,5 +1,25 @@
 # Instrucciones para Claude Code — Vídeos y Reels de Maykel (AGROFLOW™)
 
+## Voz en off para Reels y vídeos
+
+Cada vez que un vídeo lleve narración, usa SIEMPRE la voz oficial de AGROFLOW™.
+
+### Voz oficial
+
+- **Herramienta:** Creative Claw → `generate_speech`
+- **Character:** "Voz AGROFLOW" — `character_id: 67e427ae-2e77-4c4f-97e1-065407a91cc1`
+- **Modelo:** `speech/elevenlabs-v4` (no cambiar de modelo dentro del mismo vídeo)
+- **Perfil:** hombre de unos 40 años, acento castellano neutro, cálido, cercano y seguro. Tono de asesor de confianza, nunca de vendedor.
+- Si no encuentras el Character, búscalo con `list_characters` por el nombre "Voz AGROFLOW". No diseñes ni clones otra voz sin preguntarme.
+
+### Cómo montar la voz
+
+1. Escribe el guion en español de España: frases cortas, sin tecnicismos, hablando de lo que gana el empresario agro.
+2. Genera la locución con la Voz AGROFLOW.
+3. Pon la voz en el vídeo con `add_audio_to_video` y mézclala con la música (`mix_audio`): la voz siempre por encima.
+4. Añade subtítulos en español con `add_subtitles` (mucha gente ve los Reels sin sonido).
+5. Si Creative Claw falla o no tiene créditos, usa como alternativa la locución de **Artlist** (`generate_voiceover`) con una voz masculina española parecida, y avísame.
+
 ## Música para Reels y vídeos
 
 Cada vez que hagas un vídeo o Reel, añade música de fondo sin que te lo pida.

@@ -94,6 +94,6 @@ Trabaja cada vídeo en su propia carpeta `videos/NN-nombre-corto/`. Si la carpet
 
 **12 · Te reviso tu sistema comercial gratis** — hyperframes sobre el clip, con rótulos sobre fondo paper-shaders GrainGradient. Los 3 pasos del Diagnóstico en pantalla: "Hablamos 30 minutos", "Reviso cómo captas y sigues clientes", "Te digo dónde pierdes ventas". Cierre grande: "Escríbeme DIAGNÓSTICO por privado".
 
-## Música
+## Voz y música
 
-Sigue siempre `MUSICA.md`: música de fondo en todos los vídeos, herramientas, estilos y aviso de coste antes de generar.
+Sigue siempre `VOZ-Y-MUSICA.md`: la narración se genera con la Voz AGROFLOW de Creative Claw y todos los vídeos llevan música de fondo. En los vídeos marcados con `voz.m4a`, si Maykel no deja su grabación, se usa la Voz AGROFLOW. El montaje y los subtítulos siguen haciéndose en hyperframes.

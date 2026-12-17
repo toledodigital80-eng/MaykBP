@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#10261a; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="36.0">
+      <video id="anim" class="clip" src="assets/animacion.mp4" data-start="0" data-duration="36.0" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0"></video>
+      <div id="h-subs" class="clip" data-composition-id="subtitulos" data-composition-src="compositions/subtitulos.html" data-start="0" data-duration="28.2" data-track-index="1" data-track-kind="captions" style="z-index:2"></div>
+      <div id="h-cta" class="clip" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="28.2" data-duration="7.8" data-track-index="2" data-track-kind="graphics" style="z-index:2"></div>
+      <audio id="voz" class="clip" src="assets/voz.mp3" data-start="0" data-duration="32.76" data-track-index="3" data-volume="1"></audio>
+      <audio id="musica" class="clip" src="assets/musica.mp3" data-start="0" data-duration="36.0" data-track-index="4" data-volume="0.2"></audio>
+      <audio id="fx-w0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.3" data-duration="0.57" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="fx-w1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="12.7" data-duration="0.57" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="fx-w2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.7" data-duration="0.57" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="fx-w3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="23.4" data-duration="0.57" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="fx-cta" class="clip" src="assets/sfx/chime.mp3" data-start="30.7" data-duration="2.54" data-track-index="5" data-volume="0.35"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

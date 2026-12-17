@@ -5,7 +5,7 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 | # | Publicación | Carpeta | Material | Estado |
 | --- | --- | --- | --- | --- |
 | 1 | Lun 4 ene | `01-presupuesto-sin-llamar` | clip.mp4 | Falta el clip original, sin subtítulos ni gráficos |
-| 2 | Jue 7 ene | `02-antonio-espero` | voz (Voz AGROFLOW) | Guion pendiente |
+| 2 | Jue 7 ene | `02-antonio-espero` | voz (Voz AGROFLOW) | Terminado: `final.mp4` y `post.txt` |
 | 3 | Vie 8 ene | `03-tres-fugas` | voz (Voz AGROFLOW) | Guion pendiente |
 | 4 | Lun 11 ene | `04-consulta-de-ayer` | clip.mp4 | Falta el clip |
 | 5 | Mié 13 ene | `05-clientes-50-km` | voz (Voz AGROFLOW) | Guion pendiente |
@@ -30,4 +30,4 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 
 ## Créditos de Creative Claw
 
-Cada vídeo con voz cuesta unos 27 créditos (voz ~10 + música ~17); uno sin voz, unos 17.
+Cada vídeo con voz cuesta unos 29 créditos (voz ~11 + música ~18); uno sin voz, unos 17. Saldo tras el vídeo 2: 47 créditos.

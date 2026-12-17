@@ -1,0 +1,48 @@
+<template id="cta-template">
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-duration="7.8">
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#fff; }
+      
+#velo { position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,38,26,.78) 0%, rgba(16,38,26,.55) 45%, rgba(16,38,26,0) 72%); }
+#q { position:absolute; left:70px; right:70px; top:330px; text-align:center; font-size:86px; font-weight:900; line-height:1.08; letter-spacing:-1px;
+  text-shadow:0 6px 26px rgba(0,0,0,.5); }
+.qw { display:inline-block; opacity:0; }
+.qw.clave { color:#e2c27a; }
+#pastilla { position:absolute; left:110px; right:110px; top:680px; padding:34px 0; border-radius:40px; text-align:center; opacity:0;
+  background:#e2c27a; color:#10261a; font-size:66px; font-weight:900; white-space:nowrap; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+#revisamos { position:absolute; left:290px; right:290px; top:850px; padding:8px 0 12px; border-radius:30px; background:rgba(16,38,26,.8); text-align:center; font-family:'Lato',sans-serif; font-weight:900; font-size:52px; color:#f6efe0; opacity:0;
+  text-shadow:0 4px 18px rgba(0,0,0,.5); }
+#firma { position:absolute; left:70px; right:70px; top:965px; padding:34px 20px 38px; border-radius:36px; text-align:center; opacity:0; background:rgba(16,38,26,.82); }
+#linea { width:120px; height:6px; margin:0 auto 24px; border-radius:3px; background:#8db255; }
+#f1 { font-family:'Lato',sans-serif; font-weight:900; font-size:50px; color:#f6efe0; }
+#f2 { margin-top:12px; font-size:58px; font-weight:800; }
+
+    </style>
+    
+<div id="velo"></div>
+<div id="q"><span id="q0" class="qw">¿Cuántos</span> <span id="q1" class="qw clave">Antonios</span> <span id="q2" class="qw">tienes</span> <span id="q3" class="qw">esperando</span> <span id="q4" class="qw">tu</span> <span id="q5" class="qw">llamada?</span></div>
+<div id="pastilla">Escríbeme por privado</div>
+<div id="revisamos">y lo revisamos</div>
+<div id="firma"><div id="linea"></div><div id="f1">Diagnóstico Comercial Agro Gratuito</div><div id="f2">Maykel Espinosa</div></div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#q0', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .18, ease: 'power2.out' }, 0.067);
+        tl.fromTo('#q1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .18, ease: 'power2.out' }, 0.480);
+        tl.fromTo('#q2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .18, ease: 'power2.out' }, 0.880);
+        tl.fromTo('#q3', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .18, ease: 'power2.out' }, 1.240);
+        tl.fromTo('#q4', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .18, ease: 'power2.out' }, 1.560);
+        tl.fromTo('#q5', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .18, ease: 'power2.out' }, 1.680);
+        tl.fromTo('#velo', { opacity: 0 }, { opacity: 1, duration: .5 }, 0);
+        tl.fromTo('#pastilla', { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(2.2)' }, 2.48);
+        tl.fromTo('#revisamos', { opacity: 0 }, { opacity: 1, duration: .3 }, 3.60);
+        tl.to('#pastilla', { scale: 1.04, duration: .55, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 4.00);
+        tl.fromTo('#firma', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: 'power2.out' }, 4.70);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["cta"] = tl;
+      })();
+    </script>
+  </div>
+</template>

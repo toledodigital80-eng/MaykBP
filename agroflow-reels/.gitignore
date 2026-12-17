@@ -3,3 +3,6 @@ videos/*/proyecto/.hyperframes/
 videos/*/proyecto/.media/
 videos/*/proyecto/renders/
 videos/*/proyecto/node_modules/
+videos/*/animacion/node_modules/
+videos/*/animacion/out/
+videos/*/proyecto/assets/animacion.mp4

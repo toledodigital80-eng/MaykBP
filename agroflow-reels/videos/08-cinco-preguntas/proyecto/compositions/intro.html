@@ -1,0 +1,39 @@
+<template id="intro-template">
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920" data-duration="3.0">
+    <style>
+      
+* { margin:0; padding:0; box-sizing:border-box; }
+
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#ffffff; }
+      
+#bloque { position:absolute; left:90px; right:90px; top:330px; text-align:center; }
+#num { font-size:300px; font-weight:900; line-height:0.9; color:#e2c27a; text-shadow:0 10px 40px rgba(0,0,0,.35); }
+#t1 { font-size:92px; font-weight:900; line-height:1.0; letter-spacing:-1px; text-shadow:0 6px 24px rgba(0,0,0,.45); }
+#t2 { margin-top:18px; font-size:92px; font-weight:900; line-height:1.0; letter-spacing:-1px; text-shadow:0 6px 24px rgba(0,0,0,.45); }
+#t2 .clave { color:#e2c27a; }
+#chip { display:inline-block; margin-top:56px; padding:22px 44px; border-radius:60px; background:#f6efe0; color:#10261a;
+  font-family:'Lato', sans-serif; font-weight:900; font-size:50px; }
+
+    </style>
+    
+<div id="bloque">
+  <div id="num">5</div>
+  <div id="t1">PREGUNTAS PARA SABER</div>
+  <div id="t2">SI <span class="clave">PIERDES VENTAS</span></div>
+  <div id="chip">Cuenta tus síes ✔</div>
+</div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        
+        tl.fromTo('#num', { scale: 1 }, { scale: 1.06, duration: 2.6, ease: 'sine.inOut' }, 0.2);
+        tl.fromTo('#chip', { y: 0 }, { y: -10, duration: 0.5, ease: 'power2.out' }, 1.2);
+        tl.to('#bloque', { x: -140, opacity: 0, duration: 0.25, ease: 'power2.in' }, 2.72);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["intro"] = tl;
+      })();
+    </script>
+  </div>
+</template>

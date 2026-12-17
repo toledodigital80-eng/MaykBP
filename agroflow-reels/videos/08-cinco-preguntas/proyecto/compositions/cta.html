@@ -1,0 +1,41 @@
+<template id="cta-template">
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-duration="6.0">
+    <style>
+      
+* { margin:0; padding:0; box-sizing:border-box; }
+
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#ffffff; }
+      
+#q { position:absolute; left:80px; right:80px; top:320px; text-align:center; font-size:110px; font-weight:900; line-height:1.0; text-shadow:0 8px 30px rgba(0,0,0,.45); }
+#q .clave { color:#e2c27a; }
+#comenta { position:absolute; left:0; right:0; top:575px; text-align:center; font-family:'Lato',sans-serif; font-weight:900; font-size:64px; color:#f6efe0; }
+#pastilla { position:absolute; left:110px; right:110px; top:665px; padding:40px 0; border-radius:40px; text-align:center;
+  background:#e2c27a; color:#10261a; font-size:104px; font-weight:900; letter-spacing:2px; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+#firma { position:absolute; left:80px; right:80px; top:960px; text-align:center; }
+#linea { width:140px; height:6px; margin:0 auto 40px; border-radius:3px; background:#8db255; }
+#f1 { font-family:'Lato',sans-serif; font-weight:900; font-size:54px; color:#f6efe0; }
+#f2 { margin-top:18px; font-size:60px; font-weight:800; }
+
+    </style>
+    
+<div id="q">¿<span class="clave">3 o más</span> síes?</div>
+<div id="comenta">Comenta</div>
+<div id="pastilla">DIAGNÓSTICO</div>
+<div id="firma"><div id="linea"></div><div id="f1">Diagnóstico Comercial Agro Gratuito</div><div id="f2">Maykel Espinosa</div></div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        
+        tl.fromTo('#q', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.0);
+        tl.fromTo('#comenta', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7);
+        tl.fromTo('#pastilla', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(2.2)' }, 0.8);
+        tl.to('#pastilla', { scale: 1.05, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 1.6);
+        tl.fromTo('#firma', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out' }, 1.8);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["cta"] = tl;
+      })();
+    </script>
+  </div>
+</template>

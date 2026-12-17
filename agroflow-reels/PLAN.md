@@ -11,7 +11,7 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 | 5 | Mié 13 ene | `05-clientes-50-km` | voz.m4a | Falta la voz |
 | 6 | Vie 15 ene | `06-sistema-pieza-a-pieza` | voz.m4a | Falta la voz |
 | 7 | Lun 18 ene | `07-feria-40-tarjetas` | voz.m4a | Falta la voz |
-| 8 | Mié 20 ene | `08-cinco-preguntas` | sin voz | Storyboard pendiente de aprobar |
+| 8 | Mié 20 ene | `08-cinco-preguntas` | sin voz | Terminado: `final.mp4` y `post.txt` |
 | 9 | Vie 22 ene | `09-ia-que-si-que-no` | voz.m4a | Falta la voz |
 | 10 | Lun 25 ene | `10-demo-se-enfrio` | clip.mp4 | Falta el clip |
 | 11 | Mié 27 ene | `11-datos-a-mano` | voz.m4a | Falta la voz |

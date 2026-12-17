@@ -1,0 +1,55 @@
+<template id="p3-template">
+  <div id="root" data-composition-id="p3" data-width="1080" data-height="1920" data-duration="5.0">
+    <style>
+      
+* { margin:0; padding:0; box-sizing:border-box; }
+
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#ffffff; }
+      
+#barra { position:absolute; left:150px; right:150px; top:290px; display:flex; gap:14px; }
+#barra .seg { flex:1; height:12px; border-radius:6px; background:rgba(255,255,255,.25); }
+#barra .seg.hecho { background:#e2c27a; }
+#contador { position:absolute; left:0; right:0; top:322px; text-align:center; font-family:'Lato',sans-serif; font-weight:900; font-size:46px; color:#f6efe0; letter-spacing:2px; }
+#tarjeta { position:absolute; left:80px; right:80px; top:420px; padding:60px 60px 70px; border-radius:44px;
+  background:rgba(12,30,18,.62); border:3px solid rgba(226,194,122,.45); box-shadow:0 30px 80px rgba(0,0,0,.35); }
+#texto { font-size:72px; font-weight:800; line-height:1.18; letter-spacing:-0.5px; }
+#texto .clave { color:#e2c27a; }
+#opciones { position:absolute; left:120px; right:120px; top:1105px; display:flex; gap:60px; justify-content:center; }
+.op { position:relative; display:flex; align-items:center; gap:26px; padding:26px 48px; border-radius:30px; background:#f6efe0; color:#10261a;
+  font-family:'Lato',sans-serif; font-weight:900; font-size:64px; }
+.caja { position:relative; width:76px; height:76px; border-radius:16px; border:6px solid #10261a; background:#fff; }
+.relleno { position:absolute; inset:-6px; border-radius:16px; background:#8db255; opacity:0; }
+.check { position:absolute; left:16px; top:-4px; width:32px; height:58px; border-right:12px solid #fff; border-bottom:12px solid #fff; transform:rotate(45deg); opacity:0; }
+#si-anillo { position:absolute; inset:-14px; border-radius:40px; border:6px solid #8db255; opacity:0; }
+
+    </style>
+    
+<div id="barra"><div class="seg hecho"></div><div class="seg hecho"></div><div class="seg hecho"></div><div class="seg"></div><div class="seg"></div></div>
+<div id="contador">PREGUNTA 3/5</div>
+<div id="tarjeta"><div id="texto">Si tu comercial se va de vacaciones, ¿<span class="clave">nadie sabe</span> a qué clientes tenía que llamar?</div></div>
+<div id="opciones">
+  <div class="op" id="op-si"><div id="si-anillo"></div><div class="caja"><div class="relleno" id="si-relleno"></div><div class="check" id="si-check"></div></div>SÍ</div>
+  <div class="op" id="op-no"><div class="caja"></div>NO</div>
+</div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        
+        tl.fromTo('#tarjeta', { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 0);
+        tl.fromTo('#opciones', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' }, 0.45);
+        tl.to('#tarjeta', { scale: 1.015, duration: 3.0, ease: 'sine.inOut' }, 0.4);
+        tl.to('#op-si', { scale: 0.92, duration: 0.08, ease: 'power2.in' }, 3.55);
+        tl.to('#op-si', { scale: 1.0, duration: 0.2, ease: 'back.out(3)' }, 3.63);
+        tl.to('#si-relleno', { opacity: 1, duration: 0.12 }, 3.6);
+        tl.fromTo('#si-check', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(3)' }, 3.62);
+        tl.fromTo('#si-anillo', { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.25, duration: 0.5, ease: 'power2.out' }, 3.62);
+        tl.to('#op-no', { opacity: 0.45, duration: 0.2 }, 3.65);
+        tl.to(['#tarjeta', '#opciones'], { x: -160, opacity: 0, duration: 0.25, ease: 'power2.in' }, 4.72);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["p3"] = tl;
+      })();
+    </script>
+  </div>
+</template>

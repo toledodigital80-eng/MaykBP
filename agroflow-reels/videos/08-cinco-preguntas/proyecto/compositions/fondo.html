@@ -1,0 +1,32 @@
+<template id="fondo-template">
+  <div id="root" data-composition-id="fondo" data-width="1080" data-height="1920" data-duration="34.0">
+    <style>
+      
+* { margin:0; padding:0; box-sizing:border-box; }
+
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#ffffff; }
+      
+#lienzo { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+#velo { position:absolute; inset:0; background:
+  radial-gradient(120% 80% at 50% 45%, rgba(8,20,12,0.10) 0%, rgba(8,20,12,0.55) 100%); }
+
+    </style>
+    <canvas id="lienzo" width="540" height="960"></canvas><div id="velo"></div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        
+        const cols = ['#10261a', '#2f6b35', '#4f7d2c', '#7a5230', '#a9824a', '#1d4a2a'];
+        const lienzo = document.querySelector('[data-composition-id="fondo"] #lienzo');
+        // MeshGradient de Paper Shaders: se dibuja solo con el tiempo del timeline
+        const draw = window.MeshFondo(lienzo, cols, { distortion: 0.75, swirl: 0.35, grainOverlay: 0.08 });
+        const reloj = { s: 0 };
+        draw(0);
+        tl.to(reloj, { s: 34.0 * 0.35, duration: 34.0, ease: 'none', onUpdate: () => draw(reloj.s) }, 0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["fondo"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,30 @@
+# Plan de producción · Reels de enero 2027
+
+Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
+
+| # | Publicación | Carpeta | Material | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | Lun 4 ene | `01-presupuesto-sin-llamar` | clip.mp4 | Falta el clip original, sin subtítulos ni gráficos |
+| 2 | Jue 7 ene | `02-antonio-espero` | voz.m4a | Falta la voz |
+| 3 | Vie 8 ene | `03-tres-fugas` | voz.m4a | Falta la voz |
+| 4 | Lun 11 ene | `04-consulta-de-ayer` | clip.mp4 | Falta el clip |
+| 5 | Mié 13 ene | `05-clientes-50-km` | voz.m4a | Falta la voz |
+| 6 | Vie 15 ene | `06-sistema-pieza-a-pieza` | voz.m4a | Falta la voz |
+| 7 | Lun 18 ene | `07-feria-40-tarjetas` | voz.m4a | Falta la voz |
+| 8 | Mié 20 ene | `08-cinco-preguntas` | sin voz | Storyboard pendiente de aprobar |
+| 9 | Vie 22 ene | `09-ia-que-si-que-no` | voz.m4a | Falta la voz |
+| 10 | Lun 25 ene | `10-demo-se-enfrio` | clip.mp4 | Falta el clip |
+| 11 | Mié 27 ene | `11-datos-a-mano` | voz.m4a | Falta la voz |
+| 12 | Vie 29 ene | `12-diagnostico-gratis` | clip.mp4 | Falta el clip |
+
+## Orden de producción
+
+1. Vídeo 8: no necesita material.
+2. Los de voz en off (2, 3, 5, 6, 7, 9, 11), según vayan llegando las grabaciones.
+3. Los de clip a cámara (1, 4, 10, 12).
+
+## Cómo entregar el material
+
+- Clip a cámara: vertical, 1080p, **sin subtítulos ni gráficos encima**, con buena luz y sonido limpio.
+- Voz en off: grabada con el móvil cerca de la boca, en un sitio sin eco.
+- Indica a qué vídeo va cada archivo (por ejemplo, "vídeo 3 → voz").

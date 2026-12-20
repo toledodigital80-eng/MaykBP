@@ -1,9 +1,6 @@
 // Vídeo 2 · Antonio esperó tres semanas una llamada — 3D realista (Three.js, aspecto stop-motion)
 // Determinista: window.renderAt(t) dibuja el instante t.
 import * as THREE from 'three';
-import F1 from '../../fotos/foto1-llamada.jpg';
-import F2 from '../../fotos/foto2-espera.jpg';
-import F3 from '../../fotos/foto3-apreton.jpg';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -98,7 +95,7 @@ const SKIN = (base, red) => makeTex(256, (u, v) => {
   rgb = rgb.map((q) => q * (0.96 + p * 0.06));
   return [...rgb, 255, p * 0.7 + n * 0.3];
 }, { normal: 1.2 });
-const SKIN_A = SKIN('#c98d68', '#b8604a'), SKIN_C = SKIN('#dcae8c', '#c97f66');
+const SKIN_A = SKIN('#c79a7a', '#b88068'), SKIN_C = SKIN('#dcb497', '#c9937a');
 // cuero de botas
 const LEATHER = makeTex(256, (u, v) => { const n = tfbm(u * 12, v * 12, 12, 4, 21), c = tnoise(u * 80, v * 80, 80, 22); return [...mixRGB(hex('#4a2d1a'), hex('#7a4f2e'), n * 0.8 + c * 0.2), 255, c * 0.5 + n * 0.5]; }, { normal: 2 });
 // corteza
@@ -464,14 +461,14 @@ function makePerson(o) {
   }
   mesh(new THREE.SphereGeometry(0.17, 24, 16), legMat, P.pelvis, [0, 0.02, 0], { scale: [1.05, 0.6, 0.82] });
   P.torso = grp(P.pelvis, [0, 0.02, 0]);
-  const sT = o.shirtTex ? tex(o.shirtTex, 3, 2) : null;
+  const sT = o.shirtTex ? tex(o.shirtTex, 16, 8) : null;
   const shirt = pbr({ map: sT?.map, normalMap: sT?.normalMap, roughness: 0.92, color: o.shirtCol || '#ffffff', ...(o.sheen ? {} : {}) });
   const bw = o.belly ? 1 : 0.84;
   const prof = [[0.001, -0.03], [0.165, -0.025], [0.2 * bw + 0.01, 0.05], [0.235 * bw, 0.16], [0.235 * bw, 0.28], [0.215, 0.39], [0.205, 0.47], [0.17, 0.54], [0.075, 0.585], [0.001, 0.59]];
   const rAt = (y) => { for (let i = 0; i < prof.length - 1; i++) if (y <= prof[i + 1][1]) return lerp(prof[i][0], prof[i + 1][0], (y - prof[i][1]) / (prof[i + 1][1] - prof[i][1])); return 0; };
   const surf = (ang, y, out = 0.004) => { const r = rAt(y) + out; return [Math.sin(ang) * r * 1.0, y, Math.cos(ang) * r * 0.8]; };
   mesh(new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 40), shirt, P.torso, [0, 0, 0], { scale: [1, 1, 0.8] });
-  for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(0.07, 18, 12), shirt, P.torso, [s * 0.2, 0.49, 0], { scale: [1, 0.85, 1] }); // hombros
+  for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(0.058, 18, 12), shirt, P.torso, [s * 0.2, 0.49, 0], { scale: [1, 0.8, 0.9] }); // hombros
   mesh(new THREE.TorusGeometry(rAt(0.0) + 0.006, 0.02, 10, 40), pbr({ color: '#3b2416', roughness: 0.5 }), P.torso, [0, 0.0, 0], { rot: [Math.PI / 2, 0, 0], scale: [1, 0.8, 1] });
   mesh(new RoundedBoxGeometry(0.06, 0.045, 0.012, 2, 0.004), pbr({ color: '#b89656', metalness: 0.8, roughness: 0.3 }), P.torso, [0, 0, (rAt(0) + 0.02) * 0.8]);
   if (o.buttons) {
@@ -488,9 +485,9 @@ function makePerson(o) {
     for (const y of [0.16, 0.27]) mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.005, 12), pbr({ color: '#151515', roughness: 0.3 }), P.torso, surf(0, y, 0.002), { rot: [Math.PI / 2, 0, 0], cast: false });
     mesh(new THREE.CylinderGeometry(0.062, 0.072, 0.045, 20, 1, true), w, P.torso, [0, 0.59, -0.005]);
   }
-  const skT = o.skinTex; const skin = new THREE.MeshPhysicalMaterial({ map: skT.map, normalMap: skT.normalMap, normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.55, sheen: 0.5, sheenColor: new THREE.Color('#d0604a'), sheenRoughness: 0.6 });
+  const skT = o.skinTex; const skin = new THREE.MeshPhysicalMaterial({ map: skT.map, normalMap: skT.normalMap, normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.55, sheen: 0.15, sheenColor: new THREE.Color('#d08a6a'), sheenRoughness: 0.7 });
   P.skin = skin;
-  const sleeve = o.sleeveTex ? pbr({ ...tex(o.sleeveTex, 2, 2), roughness: 0.9 }) : shirt;
+  const sleeve = o.sleeveTex ? pbr({ ...tex(o.sleeveTex, 6, 6), roughness: 0.9 }) : pbr({ map: tex(o.shirtTex, 6, 6).map, normalMap: tex(o.shirtTex, 6, 6).normalMap, roughness: 0.92 });
   const fore = o.rolled ? skin : sleeve;
   P.armL = makeLimb(P.torso, [0.21, 0.49, 0], 0.29, 0.26, 0.05, 0.04, sleeve, fore, 0.85);
   P.armR = makeLimb(P.torso, [-0.21, 0.49, 0], 0.29, 0.26, 0.05, 0.04, sleeve, fore, 0.85);
@@ -513,11 +510,11 @@ function makePerson(o) {
   P.eyes = [];
   const eyeMat = new THREE.MeshPhysicalMaterial({ map: irisTex(o.iris1, o.iris2), roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 });
   for (const s of [-1, 1]) {
-    const e = grp(P.head, [s * 0.0318, 0.0155, 0.07]);
+    const e = grp(P.head, [s * 0.0318, 0.0155, 0.08]);
     const ball = mesh(new THREE.SphereGeometry(0.0118, 32, 20), eyeMat, e, [0, 0, 0], { cast: false });
     const lid = mesh(new THREE.SphereGeometry(0.0128, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), skin, e, [0, 0, 0], { cast: false });
     const low = mesh(new THREE.SphereGeometry(0.0127, 24, 8, 0, Math.PI * 2, Math.PI * 0.72, Math.PI * 0.28), skin, e, [0, 0, 0], { cast: false });
-    const browG = grp(P.head, [s * 0.034, 0.038, 0.085]);
+    const browG = grp(P.head, [s * 0.034, 0.036, 0.094]);
     const browMat = pbr({ color: o.brow, roughness: 0.8 });
     strands(browG, o.browN || 90, (R) => { const u = R() - 0.5; return { pos: V(u * 0.036, (R() - 0.5) * 0.006 - u * u * 0.02, (R() - 0.5) * 0.004 - Math.abs(u) * 0.012), dir: V(s * (0.6 + R() * 0.6) * (u * s > 0 ? 1 : 0.5), 0.5 + R() * 0.3, 0.6), s: 0.4 + R() * 0.6 }; }, browMat, 0.0009, 0.008);
     P.eyes.push({ e, ball, lid, low, brow: browG, s });
@@ -530,25 +527,26 @@ function makePerson(o) {
   P.lipU = null; P.lipL = null;
   if (o.moustache) {
     const mm = pbr({ color: o.moustache, roughness: 0.75 });
-    strands(P.head, 900, (R) => { const u = R() * 2 - 1; const x = u * 0.034; return { pos: V(x, -0.041 - Math.abs(u) * 0.008 + (R() - 0.5) * 0.006, 0.106 - Math.abs(u) * 0.022 + R() * 0.004), dir: V(u * 0.6, -1, 0.35 + R() * 0.2), s: 0.7 + R() * 0.6 }; }, mm, 0.0012, 0.013);
+    strands(P.head, 1400, (R) => { const u = R() * 2 - 1; const x = u * 0.034; return { pos: V(x, -0.041 - Math.abs(u) * 0.008 + (R() - 0.5) * 0.006, 0.106 - Math.abs(u) * 0.022 + R() * 0.004), dir: V(u * 0.6, -1, 0.35 + R() * 0.2), s: 0.7 + R() * 0.6 }; }, mm, 0.0008, 0.012);
   }
   if (o.stubble) { const sm = pbr({ color: o.stubble, roughness: 0.9 }); strands(P.head, 1500, (R) => { const a = (R() - 0.5) * 2.2, y = -0.06 - R() * 0.05; return { pos: V(Math.sin(a) * 0.078 * (1 - (-y - 0.06) * 2), y, Math.cos(a) * 0.088 * (1 - (-y - 0.06) * 2)), dir: V(Math.sin(a), -0.4, Math.cos(a)), s: 0.25 }; }, sm, 0.0007, 0.003); }
   if (o.cap) {
     const hairMat = pbr({ color: o.hair, roughness: 0.8 });
-    strands(P.head, 2600, (R) => { const a = Math.PI * 0.3 + R() * Math.PI * 1.4, y = -0.03 + R() * 0.06; const rr = 0.1 - Math.max(0, -y) * 0.15; return { pos: V(Math.sin(a + Math.PI) * 0.09 * (1 + R() * 0.03), y, Math.cos(a + Math.PI) * rr - 0.01), dir: V(Math.sin(a + Math.PI) * 0.3, -1, Math.cos(a + Math.PI) * 0.3), s: 0.8 + R() * 0.6 }; }, hairMat, 0.0012, 0.02);
+    const hairT = makeTex(128, (u, v) => { const n = tnoise(u * 60, v * 4, 60, 9); return [...mixRGB(hex(o.hair), hex('#6f6a62'), n * 0.6), 255, n]; });
+    mesh(new THREE.SphereGeometry(1, 40, 24, Math.PI / 2 + 1.05, Math.PI * 2 - 2.1, Math.PI * 0.2, Math.PI * 0.38), pbr({ map: hairT.map, roughness: 0.8, side: THREE.DoubleSide }), P.head, [0, 0.005, -0.004], { scale: [0.093, 0.118, 0.107] });
     const cT = tex(CAPTX, 2, 2); const capMat = pbr({ map: cT.map, normalMap: cT.normalMap, roughness: 0.85 });
-    mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), capMat, P.head, [0, 0.035, -0.008], { scale: [0.097, 0.095, 0.112] });
-    mesh(new THREE.TorusGeometry(1, 0.06, 8, 48), capMat, P.head, [0, 0.036, -0.008], { rot: [Math.PI / 2, 0, 0], scale: [0.097, 0.112, 0.1] });
+    mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), capMat, P.head, [0, 0.05, -0.008], { scale: [0.097, 0.09, 0.11] });
+    mesh(new THREE.TorusGeometry(1, 0.06, 8, 48), capMat, P.head, [0, 0.051, -0.008], { rot: [Math.PI / 2, 0, 0], scale: [0.097, 0.11, 0.1] });
     const visor = new THREE.CylinderGeometry(0.11, 0.11, 0.006, 32, 1, false, -1.0, 2.0); const vp = visor.attributes.position;
     for (let i = 0; i < vp.count; i++) { const x = vp.getX(i), z = vp.getZ(i); vp.setY(i, vp.getY(i) - x * x * 3.5); vp.setZ(i, z * 1.25); }
     visor.computeVertexNormals();
-    mesh(visor, capMat, P.head, [0, 0.04, 0.012], { rot: [0.16, 0, 0] });
-    mesh(new THREE.SphereGeometry(0.008, 10, 8), capMat, P.head, [0, 0.13, -0.008]);
-    mesh(new RoundedBoxGeometry(0.04, 0.022, 0.004, 2, 0.002), pbr({ color: '#d4a84a', roughness: 0.6 }), P.head, [0, 0.085, 0.098], { rot: [-0.55, 0, 0], cast: false });
+    mesh(visor, capMat, P.head, [0, 0.058, 0.012], { rot: [-0.08, 0, 0] });
+    mesh(new THREE.SphereGeometry(0.008, 10, 8), capMat, P.head, [0, 0.14, -0.008]);
+    mesh(new RoundedBoxGeometry(0.04, 0.022, 0.004, 2, 0.002), pbr({ color: '#d4a84a', roughness: 0.6 }), P.head, [0, 0.098, 0.09], { rot: [-0.6, 0, 0], cast: false });
   } else if (o.hair) {
     const hairMat = pbr({ color: o.hair, roughness: 0.55 });
     mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), hairMat, P.head, [0, 0.012, -0.008], { scale: [0.094, 0.115, 0.108], rot: [-0.25, 0, 0] });
-    strands(P.head, 2200, (R) => { const a = R() * 6.28, el = R() * 1.2; return { pos: V(Math.sin(a) * Math.cos(el) * 0.095, 0.02 + Math.sin(el) * 0.105, Math.cos(a) * Math.cos(el) * 0.1 - 0.01), dir: V(Math.sin(a) * 0.4 + 0.5, 0.4, Math.cos(a) * 0.4), s: 0.8 }; }, hairMat, 0.0016, 0.022);
+    if (0) strands(P.head, 2200, (R) => { const a = R() * 6.28, el = R() * 1.2; return { pos: V(Math.sin(a) * Math.cos(el) * 0.095, 0.02 + Math.sin(el) * 0.105, Math.cos(a) * Math.cos(el) * 0.1 - 0.01), dir: V(Math.sin(a) * 0.4 + 0.5, 0.4, Math.cos(a) * 0.4), s: 0.8 }; }, hairMat, 0.0016, 0.022);
   }
   if (o.glasses) {
     const gm = pbr({ color: '#1a1a1a', roughness: 0.3, metalness: 0.3 });
@@ -563,11 +561,11 @@ function makePerson(o) {
 }
 const antonio = makePerson({
   skinTex: SKIN_A, trouserTex: TROUSER, shirtTex: FLANNEL, boots: '#ffffff', belly: true, rolled: true, buttons: '#e8dfc8',
-  brow: '#d9d4ca', browN: 120, moustache: '#d8d3c8', cap: true, hair: '#b9b4aa', nose: 0.3, jowl: 0.05, iris1: '#4e6a3a', iris2: '#8a9a5a', lip: '#9a5c4e',
+  brow: '#d9d4ca', browN: 120, moustache: '#c9c2b6', cap: true, hair: '#b9b4aa', nose: 0.17, jowl: 0.05, iris1: '#4e6a3a', iris2: '#8a9a5a', lip: '#9a5c4e',
 });
 const comercial = makePerson({
   skinTex: SKIN_C, trouserTex: SUIT, shirtTex: SUIT, sleeveTex: SUIT, jacket: true, tie: '#b8862c', boots: '#3a3a3a',
-  brow: '#2e2118', hair: '#2e2118', glasses: true, nose: 0.2, jowl: 0, iris1: '#5a3a22', iris2: '#8a6a42', lip: '#a8645a',
+  brow: '#2e2118', hair: '#2e2118', glasses: true, nose: 0.14, jowl: 0, iris1: '#5a3a22', iris2: '#8a6a42', lip: '#a8645a',
 });
 // móvil con pantalla sin texto
 function screenTex(kind) {
@@ -753,63 +751,12 @@ function updateOffice(t, lt, dur) {
 }
 
 
-// ---------- planos fotográficos (fotos realistas animadas con código) ----------
-const photoScene = new THREE.Scene();
-const photoCam = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -10, 10);
-const PHOTO_LOADS = [], PHOTOS = {};
-for (const [k, src] of [['P1', F1], ['P2', F2], ['P3', F3]]) {
-  const img = new Image(); img.src = src;
-  PHOTO_LOADS.push(img.decode().then(() => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; PHOTOS[k] = t; }));
-}
-const photoMat = new THREE.ShaderMaterial({
-  uniforms: { map: { value: null }, scale: { value: 1 }, center: { value: new THREE.Vector2(0.5, 0.5) }, t: { value: 0 }, warm: { value: 0 }, dim: { value: 0 }, sunPos: { value: new THREE.Vector2(0.1, 0.75) }, sun: { value: 0 } },
-  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-  fragmentShader: `uniform sampler2D map; uniform float scale, t, warm, dim, sun; uniform vec2 center, sunPos; varying vec2 vUv;
-    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
-    void main(){
-      vec2 uv = center + (vUv - 0.5) / scale;
-      vec3 c = texture2D(map, uv).rgb;
-      c = mix(c, c * vec3(1.08, 0.98, 0.86), warm);
-      float d = distance(vUv * vec2(1.0, 1.7778), sunPos * vec2(1.0, 1.7778));
-      c += vec3(1.0, 0.82, 0.55) * sun * 0.35 * exp(-d * d * 6.0);
-      vec2 q = vUv - 0.5; c *= 1.0 - dim * 0.35 - 0.28 * dot(q, q) * 2.0;
-      c += (h(vUv * vec2(1080.0, 1920.0) + floor(t * 24.0)) - 0.5) * 0.045;
-      gl_FragColor = vec4(c, 1.0);
-      #include <colorspace_fragment>
-    }`,
-});
-mesh(new THREE.PlaneGeometry(W, H), photoMat, photoScene, [0, 0, 0], { cast: false });
-const pleaves = new THREE.InstancedMesh(new THREE.PlaneGeometry(26, 12), new THREE.MeshBasicMaterial({ color: 0xc8902e, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }), 26);
-photoScene.add(pleaves);
-const pleafData = []; { const r = rng(77); for (let i = 0; i < 26; i++) pleafData.push({ x: (r() - 0.5) * W, y: r() * H, sp: 80 + r() * 110, ph: r() * 6.28, s: 0.6 + r() * 1.1, sw: 40 + r() * 60 }); }
-function renderPhoto(id, lt, dur, t) {
-  const k = smooth(lt / dur), hx = Math.sin(t * 1.3) * 0.002 + Math.sin(t * 2.9) * 0.001, hy = Math.sin(t * 1.7 + 2) * 0.0015;
-  const U = photoMat.uniforms; U.map.value = PHOTOS[id.slice(0, 2)]; U.t.value = t; U.warm.value = 0; U.dim.value = 0; U.sun.value = 0;
-  pleaves.visible = false;
-  if (id === 'P1') { U.scale.value = lerp(1.0, 1.08, k); U.center.value.set(0.52 + hx, lerp(0.5, 0.532, k) + hy); U.sun.value = 0.6; U.sunPos.value.set(0.05, 0.82); }
-  if (id === 'P1b') { U.scale.value = lerp(1.32, 1.42, k); U.center.value.set(0.5 + hx, lerp(0.6, 0.61, k) + hy); U.sun.value = 0.5; U.sunPos.value.set(0.05, 0.82); }
-  if (id === 'P2') {
-    U.scale.value = lerp(1.04, 1.16, k); U.center.value.set(0.5 + hx, lerp(0.52, 0.56, k) + hy); U.warm.value = 0.6; U.dim.value = lerp(0, 0.45, k);
-    pleaves.visible = true;
-    for (let i = 0; i < pleafData.length; i++) {
-      const L = pleafData[i], y = H / 2 - ((L.y + lt * L.sp) % (H + 100)) + 50;
-      _p.set(L.x + Math.sin(lt * 1.6 + L.ph) * L.sw, y, 1); _e.set(lt * 2 + L.ph, lt * 3 + L.ph, lt * 1.3); _q.setFromEuler(_e);
-      _m.compose(_p, _q, _s.set(L.s, L.s, L.s)); pleaves.setMatrixAt(i, _m);
-    }
-    pleaves.instanceMatrix.needsUpdate = true;
-  }
-  if (id === 'P3') { U.scale.value = lerp(1.02, 1.14, k); U.center.value.set(lerp(0.5, 0.55, k) + hx, lerp(0.52, 0.555, k) + hy); U.sun.value = 0.35; U.sunPos.value.set(0.9, 0.85); }
-  renderer.toneMapping = THREE.NoToneMapping;
-  renderer.render(photoScene, photoCam);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-}
-
 // ---------- planos ----------
 
 // ---------- planos ----------
 const CUTS = [
-  ['A1', 0], ['P1', 4.6], ['P1b', 8.8], ['C1', 13.0], ['P2', 15.5],
-  ['D1', 18.0], ['P3', 21.3], ['E1', 23.7], ['F', 28.2], ['END', 36],
+  ['A1', 0], ['A2', 2.5], ['B1', 4.6], ['B2', 7.5], ['B3', 10.6], ['C1', 13.0], ['C2', 15.5], ['C3', 16.8],
+  ['D1', 18.0], ['D2', 20.2], ['D3', 21.3], ['D4', 22.5], ['E1', 23.7], ['F', 28.2], ['END', 36],
 ];
 function cutAt(t) {
   for (let i = CUTS.length - 2; i >= 0; i--) if (t >= CUTS[i][1]) return { id: CUTS[i][0], lt: t - CUTS[i][1], dur: CUTS[i + 1][1] - CUTS[i][1] };
@@ -974,21 +921,17 @@ function stateF(t) {
 function camera_(id, lt, dur, t) {
   const k = smooth(lt / dur);
   switch (id) {
-    case 'A1': return setCam([lerp(1.6, 1.0, k), lerp(3.2, 2.1, k), lerp(8.5, 5.0, k)], [0, lerp(1.3, 1.45, k), 0], t);
+    case 'A1': return setCam([lerp(1.4, 0.7, k), lerp(3.4, 1.9, k), lerp(8, 5.2, k)], [0, lerp(1.4, 1.55, k), 0], t);
     case 'A2': return camAround(antonio, lerp(1.45, 1.3, k), 0.35, -0.08, 0.22, t);
-    case 'B1': return setCam([lerp(1.75, 1.6, k), lerp(0.95, 0.9, k), lerp(-0.1, -0.3, k)], [1.2, 0.62, -0.95], t);
+    case 'B1': return setCam([lerp(2.3, 2.1, k), lerp(1.25, 1.2, k), lerp(0.4, 0.2, k)], [1.2, 0.85, -1.3], t);
     case 'B2': return setCam([lerp(-1.45, -1.3, k), 1.58, lerp(1.05, 0.9, k)], [-0.05, 1.68, 0], t);
     case 'B3': return camAround(antonio, lerp(1.35, 1.2, k), -0.75, -0.05, 0.2, t);
     case 'C1': return setCam([-1.3, 1.9, lerp(5.6, 5.2, k)], [0.1, 1.75, 0], t, 0.002);
-    case 'C2': {
-      const h = headWorld(antonio), ph = new THREE.Vector3(); phone.getWorldPosition(ph);
-      const back = V(Math.sin(antonio.root.rotation.y), 0, Math.cos(antonio.root.rotation.y)).multiplyScalar(-0.2);
-      return setCam([h.x + back.x - 0.12, h.y + 0.12, h.z + back.z], [ph.x, ph.y, ph.z], t, 0.002);
-    }
-    case 'C3': return camAround(antonio, lerp(1.2, 1.05, k), 0.2, 0.12, 0.16, t);
+    case 'C2': return camAround(antonio, lerp(1.15, 1.0, k), 0.45, -0.12, 0.08, t);
+    case 'C3': return camAround(antonio, lerp(1.2, 1.05, k), -0.2, -0.22, 0.06, t);
     case 'D1': return setCam([-1.4, 1.5, lerp(2.9, 2.7, k)], [lerp(1.6, 0.6, k), 1.5, lerp(-3.5, -1.0, k)], t);
-    case 'D2': return camAround(antonio, lerp(1.35, 1.2, k), 0.25, -0.06, 0.2, t);
-    case 'D3': return setCam([MEET.x + lerp(0.08, 0.02, k), MEET.y + 0.2, MEET.z + lerp(0.85, 0.72, k)], [MEET.x, MEET.y + 0.12, MEET.z], t, 0.002);
+    case 'D2': return camAround(antonio, lerp(1.3, 1.15, k), -0.55, -0.06, 0.16, t);
+    case 'D3': return setCam([MEET.x + lerp(0.3, 0.2, k), 1.5, MEET.z + lerp(2.3, 2.05, k)], [MEET.x, 1.38, MEET.z], t, 0.002);
     case 'D4': return setCam([lerp(0.25, 0.1, k), 1.5, lerp(3.0, 2.7, k)], [0.0, 1.78, 0], t);
     case 'E1': return setCam([100 + lerp(0.55, 0.3, k), lerp(1.55, 1.35, k), lerp(1.35, 0.85, k)], [100 - 0.05, 0.85, -0.5], t, 0.002);
     case 'E2': return setCam([100 + lerp(0.05, -0.05, k), lerp(1.02, 0.96, k), lerp(0.0, -0.12, k)], [100 - 0.27, 0.87, -0.52], t, 0.0015);
@@ -1009,19 +952,12 @@ function stateD2(t) {
 }
 window.renderAt = function (t) {
   const { id, lt, dur } = cutAt(t);
-  if (id[0] === 'P') { renderPhoto(id, lt, dur, t); return; }
-  if (id === 'D1') {
-    fallLeaves.visible = true; scene.background = null; pipe.visible = true;
-    stateD2(t); scene.updateMatrixWorld(true);
-    setCam([lerp(-0.2, -0.1, smooth(lt / dur)), 1.62, 0.6], [0.45, 1.45, -8], t, 0.003);
-    renderer.render(scene, camera); return;
-  }
   fallLeaves.visible = true; scene.background = null; pipe.visible = true;
   const seg = id[0];
   ({ A: stateA, B: stateB, C: stateC, D: stateD, E: stateE, F: stateF })[seg](t);
-  if (seg === 'A' || seg === 'C' || seg === 'F') antonio.root.visible = false;
   scene.updateMatrixWorld(true);
   camera_(id, lt, dur, t);
   renderer.render(scene, camera);
 };
-Promise.all(PHOTO_LOADS).then(() => { window.__ready = true; });
+window.__ready = true;
+window.faceTest = function (P, yaw, d, t) { renderAt(t); const h = headWorld(P === 'c' ? comercial : antonio), a = (P === 'c' ? comercial : antonio).root.rotation.y + yaw; camera.position.set(h.x + Math.sin(a) * d, h.y + 0.01, h.z + Math.cos(a) * d); camera.lookAt(h.x, h.y - 0.01, h.z); renderer.render(scene, camera); };

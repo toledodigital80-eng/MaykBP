@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/escena.js --bundle --format=iife --outfile=out/escena.bundle.js"
+    "build": "esbuild src/escena.js --bundle --format=iife --outfile=out/escena.bundle.js --loader:.jpg=dataurl"
   },
   "devDependencies": {
     "esbuild": "0.24.0",

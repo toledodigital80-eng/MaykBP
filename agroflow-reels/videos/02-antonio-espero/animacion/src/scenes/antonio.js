@@ -69,7 +69,7 @@
   }
 
   // ---------- characters ----------
-  // A checked shirt: base wash plus a few crossing stripes, clipped by drawing them only inside the torso box.
+  // A checked shirt: base wash plus a few crossing stripes.
   function torso(x, y, w, h, base, stripe, id) {
     boilSeed('torso' + id);
     paint(rrPts(x - w / 2, y, w, h, w * .22, 1), { wash: base, ink: PAL.ink, sw: .9 });
@@ -78,88 +78,172 @@
       inkLine([[x - w / 2 + 8, y + h * i / 4], [x + w / 2 - 8, y + h * i / 4]], .9, stripe, 'inkfine', 0);
     }
   }
-  // Antonio, ~55, cap, checked shirt, grey moustache. (x, y) = feet. s = scale (1 → about 720 px tall).
-  // o.mood: -1 downcast … 1 smiling. o.look: 0 ahead, 1 head down at phone. o.phone: 'hand' | 'ear' | null.
-  // o.arm: 0..1 right arm reaching forward (handshake). o.face: -1 faces left, 1 faces right (slight turn).
-  function antonio(x, y, s, o = {}) {
-    const mood = o.mood ?? 0, look = o.look ?? 0, face = o.face ?? 0, breathe = Math.sin(T * 2.2) * 3 * s;
-    push(); translate(x, y); scale(s);
-    boilSeed('ant-legs');
-    paint(rrPts(-70, -330, 60, 330, 22, 1), { wash: C.trousers, ink: PAL.ink, sw: .9 });
-    paint(rrPts(10, -330, 60, 330, 22, 1), { wash: C.trousers, ink: PAL.ink, sw: .9 });
-    paint(rrPts(-82, -24, 82, 30, 12), { wash: C.soilDk, ink: PAL.ink, sw: .8 });
-    paint(rrPts(4, -24, 82, 30, 12), { wash: C.soilDk, ink: PAL.ink, sw: .8 });
-    torso(0, -620 + breathe, 200, 310, C.shirtA, C.shirtB, 'ant');
-    // left arm (his right, screen left) holds the phone
-    boilSeed('ant-arm-l');
-    const lHand = o.phone === 'ear' ? [-88, -772] : o.phone === 'hand' ? [-30, -545 - 40 * look] : [-115, -330];
-    paint(ribbon(o.phone === 'ear' ? [[-92, -590 + breathe], [-175, -650], lHand] : [[-92, -590 + breathe], [-130, -470], lHand], 52, 40), { wash: C.shirtA, ink: PAL.ink, sw: .8 });
-    paint(ellPts(lHand[0], lHand[1], 26, 26, 12), { wash: C.skin, ink: PAL.ink, sw: .7 });
-    if (o.phone) {
-      boilSeed('ant-phone');
-      const pr = o.phone === 'ear' ? [lHand[0] - 16, lHand[1] - 34, 34, 64] : [lHand[0] - 26, lHand[1] - 62, 52, 84];
-      paint(rrPts(...pr, 8), { wash: '#26292c', ink: PAL.ink, sw: .7 });
-      if (o.phone === 'hand') paint(rrPts(pr[0] + 5, pr[1] + 6, pr[2] - 10, pr[3] - 12, 4), { wash: o.screen || '#9fb4c0', ink: null });
+  // A limb: a tapered ribbon through shoulder/hip, joint and end, with an optional hand or shoe at the end.
+  function limb(pts, w0, w1, col) { paint(ribbon(pts, w0, w1), { wash: col, ink: PAL.ink, sw: .8 }); }
+  // two-segment arm/leg by angles (radians, 0 = straight down, + swings toward screen right)
+  function joint(x, y, a1, l1, a2, l2) {
+    const kx = x + Math.sin(a1) * l1, ky = y + Math.cos(a1) * l1;
+    return [[x, y], [kx, ky], [kx + Math.sin(a1 + a2) * l2, ky + Math.cos(a1 + a2) * l2]];
+  }
+  const blinkAt = (t, ph = 0) => { const p = frac(t / 3.3 + ph); return p > .955 ? 1 : 0; };
+
+  // Antonio's face, drawn in head space (head centre at 0,-78). e = { smile -1..1, surprise 0..1, lids 0..1, talk 0..1, gx, gy, fx }
+  function antonioFace(e) {
+    const fx = e.fx || 0, ey = -86, ex = 30, gx = (e.gx || 0) * 6, gy = (e.gy || 0) * 6;
+    const lids = Math.max(e.lids || 0, blinkAt(T));
+    boilSeed('ant-eyes');
+    for (const sgn of [-1, 1]) {
+      const cx = fx + sgn * ex, h = 16 + (e.surprise || 0) * 5;
+      paint(ellPts(cx, ey, 14, h, 14), { wash: '#fbf7ee', ink: PAL.ink, sw: .7 });
+      paint(ellPts(cx + gx, ey + gy + 2, 7.5, 8.5, 10), { wash: PAL.ink, ink: null });
+      paint(ellPts(cx + gx + 2.5, ey + gy - 1, 2.2, 2.2, 6), { wash: '#ffffff', ink: null });
+      // upper lid comes down over the eye (tired, sad, blinking)
+      // the lid droops more at the outer corner (sad, tired), never slants in (that reads as angry)
+      const lb = ey - h + lids * h * 2, inn = lb - 4 * lids, out = lb + 5 * lids, ix = cx - sgn * 15, ox = cx + sgn * 15;
+      if (lids > .02) paint([[ix, ey - h - 2], [ox, ey - h - 2], [ox, out], [cx, lb + 2], [ix, inn]], { wash: C.skin, ink: null });
+      if (lids > .02) inkLine([[ix, inn], [cx, lb + 2], [ox, out]], .6, PAL.ink, 'ink', .5);
+      // brows: thick strokes; sad lifts the inner end, surprise lifts both, a smile relaxes them
+      const lift = (e.surprise || 0) * 14, sad = Math.max(0, -(e.smile || 0));
+      const inner = [fx + sgn * (ex - 16), ey - h - 10 - lift - sad * 12], outer = [fx + sgn * (ex + 18), ey - h - 6 - lift + sad * 6];
+      paint(ribbon([inner, [(inner[0] + outer[0]) / 2, Math.min(inner[1], outer[1]) - 4], outer], 12, 8), { wash: '#4b443d', ink: null });
     }
-    // right arm: hangs, or reaches forward for the handshake
+    boilSeed('ant-mouth');
+    paint(ellPts(fx, -52, 10, 15, 10), { wash: C.skinDk, ink: null });
+    // mouth under the moustache: corners up for a smile, down when sad; opens when talking or surprised
+    const sm = e.smile || 0, open = Math.max((e.talk || 0) * (.45 + .55 * Math.abs(Math.sin(T * 15))), (e.surprise || 0) * .9);
+    const my = -10, cw = 26 - (e.surprise || 0) * 10, cy = my - sm * 9, mid = my + sm * 9;
+    if (open > .08) {
+      const top = [[fx - cw * .8, cy], [fx, mid - 2], [fx + cw * .8, cy]], bot = [[fx + cw * .8, cy], [fx, mid + 4 + open * 15], [fx - cw * .8, cy]];
+      paint(through(top.concat(bot.slice(1)), 4), { wash: '#5a2a24', ink: PAL.ink, sw: .7 });
+    } else inkLine([[fx - cw, cy], [fx, mid], [fx + cw, cy]], 1.2, PAL.ink, 'ink', .6);
+    if (sm > .35) for (const sgn of [-1, 1]) paint(ellPts(fx + sgn * 50, -40, 16, 9, 10), { wash: '#e08a73', washOp: 170 * sm, ink: null });
+    // grey moustache, a soft brush shape sitting over the top lip
+    paint(ribbon([[fx - 36, -24 - sm * 3], [fx - 14, -36], [fx, -34], [fx + 14, -36], [fx + 36, -24 - sm * 3]], 10, 10), { wash: C.grey, ink: null });
+    paint(ribbon([[fx - 30, -26], [fx, -31], [fx + 30, -26]], 16, 16), { wash: C.grey, ink: null });
+  }
+
+  // Antonio, ~55, cap, checked shirt, grey moustache. (x, y) = feet. s = scale (1 → about 900 px tall).
+  // o: { smile, surprise, lids, talk, gx, gy,   look 0..1 head down,   turn -1..1 head turn,
+  //      lift 0..1 phone from hip to chest, ear 0..1 phone from chest to ear, phone true/false, screen,
+  //      reach 0..1 right hand forward (handshake), shakeY, gest 0..1 right hand gesturing, walk phase or null, bob }
+  function antonio(x, y, s, o = {}) {
+    const look = o.look ?? 0, turn = o.turn ?? 0, breathe = Math.sin(T * 2.2) * 3 + (o.sigh || 0) * 10;
+    push(); translate(x, y + (o.bob || 0)); scale(s);
+    // legs (walk swings them from the hip)
+    boilSeed('ant-legs');
+    const sw = o.walk != null ? Math.sin(o.walk) * .32 : 0;
+    for (const [hx, a] of [[-38, sw], [38, -sw]]) {
+      const L = joint(hx, -330, a, 165, Math.max(0, -a) * .5, 165);
+      limb(L, 64, 56, C.trousers);
+      const f = L[2]; paint(rrPts(f[0] - 42, f[1] - 22, 84, 30, 12), { wash: C.soilDk, ink: PAL.ink, sw: .8 });
+    }
+    torso(0, -620 + breathe, 200, 310, C.shirtA, C.shirtB, 'ant');
+    // his right arm (screen left) holds the phone: hip → chest (lift) → ear (ear)
+    boilSeed('ant-arm-l');
+    const lift = clamp(o.lift ?? 0), ear = clamp(o.ear ?? 0);
+    const hip = [-112, -335], chest = [-34, -560 - 30 * look], earP = [-86, -770];
+    const lHand = ear > 0 ? [lerp(chest[0], earP[0], ear), lerp(chest[1], earP[1], ear)] : [lerp(hip[0], chest[0], lift), lerp(hip[1], chest[1], lift)];
+    const lElbow = [lerp(-138, -182, ear), lerp(lerp(-460, -470, lift), -640, ear)];
+    limb([[-92, -590 + breathe], lElbow, lHand], 52, 40, C.shirtA);
+    if (o.phone !== false) {
+      boilSeed('ant-phone');
+      const big = ear < .5 && lift > .3;
+      const pr = big ? [lHand[0] - 26, lHand[1] - 64, 52, 86] : [lHand[0] - 15, lHand[1] - 34, 30, 58];
+      paint(rrPts(...pr, 8), { wash: '#26292c', ink: PAL.ink, sw: .7 });
+      if (big) paint(rrPts(pr[0] + 5, pr[1] + 6, pr[2] - 10, pr[3] - 12, 4), { wash: o.screen || '#9fb4c0', ink: null });
+    }
+    paint(ellPts(lHand[0], lHand[1], 26, 26, 12), { wash: C.skin, ink: PAL.ink, sw: .7 });
+    // his left arm (screen right): hangs, gestures while he talks, or reaches out for the handshake
     boilSeed('ant-arm-r');
-    const arm = o.arm ?? 0, rHand = [lerp(118, 250, arm), lerp(-330, -470, arm)];
-    paint(ribbon([[92, -590 + breathe], [lerp(130, 190, arm), lerp(-460, -520, arm)], rHand], 52, 40), { wash: C.shirtA, ink: PAL.ink, sw: .8 });
-    paint(ellPts(rHand[0], rHand[1], 26, 26, 12), { wash: C.skin, ink: PAL.ink, sw: .7 });
-    // head
-    push(); translate(face * 10, -700 + breathe + look * 22); rotate(look * .18 * (face || 1) * 0 + look * .12);
+    const reach = clamp(o.reach ?? 0), gest = clamp(o.gest ?? 0);
+    let rHand = [lerp(118, 250, reach), lerp(-335, -470, reach) + (o.shakeY || 0)];
+    if (gest > 0) rHand = [lerp(rHand[0], 150 + Math.sin(T * 5) * 22, gest), lerp(rHand[1], -520 + Math.sin(T * 7) * 26, gest)];
+    const rElbow = [lerp(lerp(138, 196, reach), 175, gest), lerp(lerp(-460, -520, reach), -430, gest)];
+    limb([[92, -590 + breathe], rElbow, rHand], 52, 40, C.shirtA);
+    if (!o.clasped) paint(ellPts(rHand[0], rHand[1], 26, 26, 12), { wash: C.skin, ink: PAL.ink, sw: .7 });
+    // head: turns (shifts features and the cap peak), tips down to look at the phone, nods
+    push(); translate(turn * 14, -700 + breathe + look * 24 + (o.nod || 0) * 10); rotate(look * .1 + (o.tilt || 0));
     boilSeed('ant-head');
     paint(rrPts(-26, 0, 52, 40, 10), { wash: C.skinDk, ink: null });
-    paint(ellPts(0, -78, 78, 92, 26, 1), { wash: C.skin, ink: PAL.ink, sw: .9 });
-    paint(ellPts(-76, -70, 14, 22, 10), { wash: C.skinDk, ink: PAL.ink, sw: .6 });
-    paint(ellPts(76, -70, 14, 22, 10), { wash: C.skinDk, ink: PAL.ink, sw: .6 });
-    // cap with peak
-    paint([[-82, -118], [-70, -168], [0, -186], [70, -168], [82, -118]], { wash: C.cap, ink: PAL.ink, sw: .9 });
-    paint([[-82 + face * 30, -122], [110 + face * 40, -128], [104 + face * 40, -108], [-80 + face * 30, -110]], { wash: mixCol(C.cap, PAL.ink, .3), ink: PAL.ink, sw: .8 });
-    // face
-    const ex = 30, ey = -78 + look * 10, fx = face * 12;
-    boilSeed('ant-face');
-    for (const sgn of [-1, 1]) {
-      paint(ellPts(fx + sgn * ex, ey, 7, look > .5 ? 4 : 8, 10), { wash: PAL.ink, ink: null });
-      // brows: sad brows tilt up at the inner end
-      inkLine([[fx + sgn * (ex + 16), ey - 20 + mood * 2], [fx + sgn * (ex - 14), ey - 22 - (mood < 0 ? -mood * 9 : 0) + mood * 3]], 1.1, PAL.ink, 'ink', 0);
-    }
-    paint(ellPts(fx, -48, 9, 14, 10), { wash: C.skinDk, ink: null });
-    paint([[fx - 34, -28], [fx, -36], [fx + 34, -28], [fx + 26, -18], [fx, -24], [fx - 26, -18]], { wash: C.grey, ink: PAL.ink, sw: .6 });
-    inkLine([[fx - 20, -6 + mood * -2], [fx, -6 + mood * 7], [fx + 20, -6 + mood * -2]], 1, PAL.ink, 'ink', .6);
+    paint(ellPts(0, -78, 80, 94, 26, 1), { wash: C.skin, ink: PAL.ink, sw: .9 });
+    paint(ellPts(-78 + turn * 8, -76, 14, 22, 10), { wash: C.skinDk, ink: PAL.ink, sw: .6 });
+    paint(ellPts(78 + turn * 8, -76, 14, 22, 10), { wash: C.skinDk, ink: PAL.ink, sw: .6 });
+    paint([[-84, -128], [-72, -176], [0, -194], [72, -176], [84, -128]], { wash: C.cap, ink: PAL.ink, sw: .9 });
+    paint([[-84 + turn * 36, -132], [112 + turn * 46, -138], [106 + turn * 46, -116], [-82 + turn * 36, -120]], { wash: mixCol(C.cap, PAL.ink, .3), ink: PAL.ink, sw: .8 });
+    antonioFace({ ...o, fx: turn * 16, gy: (o.gy ?? 0) + look * .8 });
     pop();
     pop();
   }
-  // the other salesman: younger, dark green jacket, ochre folder under the arm. (x, y) = feet, faces left.
-  function salesman(x, y, s, o = {}) {
-    const step = o.walk ? Math.sin(o.walk * 9) : 0, arm = o.arm ?? 0;
+  // Antonio from behind, for the closing shot: cap back, ears, shirt, hands on his hips, looking at the sunset.
+  function antonioBack(x, y, s) {
+    const breathe = Math.sin(T * 1.6) * 4;
     push(); translate(x, y); scale(s);
+    boilSeed('ab-legs');
+    for (const hx of [-38, 38]) { limb([[hx, -330], [hx, -170], [hx, 0]], 64, 56, C.trousers); paint(rrPts(hx - 40, -22, 80, 28, 12), { wash: C.soilDk, ink: PAL.ink, sw: .8 }); }
+    torso(0, -620 + breathe, 200, 310, C.shirtA, C.shirtB, 'ab');
+    boilSeed('ab-arms');
+    for (const sgn of [-1, 1]) {   // elbows out, hands resting on the hips
+      limb([[sgn * 92, -590 + breathe], [sgn * 170, -470], [sgn * 104, -360]], 52, 42, C.shirtA);
+      paint(ellPts(sgn * 100, -362, 24, 24, 12), { wash: C.skin, ink: PAL.ink, sw: .7 });
+    }
+    push(); translate(0, -700 + breathe);
+    boilSeed('ab-head');
+    paint(rrPts(-28, 0, 56, 40, 10), { wash: C.skinDk, ink: null });
+    paint(ellPts(0, -78, 80, 94, 26, 1), { wash: '#c98c64', ink: PAL.ink, sw: .9 });
+    paint(ellPts(-80, -74, 14, 22, 10), { wash: C.skinDk, ink: PAL.ink, sw: .6 });
+    paint(ellPts(80, -74, 14, 22, 10), { wash: C.skinDk, ink: PAL.ink, sw: .6 });
+    paint(through([[-74, -118], [0, -108], [74, -118], [70, -60], [44, -14], [0, -2], [-44, -14], [-70, -60]], 4), { wash: '#a59c8e', ink: PAL.ink, sw: .6 });   // short grey hair covering the back of the head
+    for (let i = -3; i <= 3; i++) inkLine([[i * 16, -104], [i * 14, -30]], .5, '#7d7468', 'inkfine', 0);
+    paint([[-86, -110], [-76, -176], [0, -196], [76, -176], [86, -110], [0, -96]], { wash: C.cap, ink: PAL.ink, sw: .9 });
+    paint(rrPts(-24, -124, 48, 18, 6), { wash: mixCol(C.cap, PAL.ink, .35), ink: null });   // cap strap
+    pop();
+    pop();
+  }
+  // the other salesman: younger, dark green jacket, ochre folder under his arm. (x, y) = feet, faces left.
+  // o: { walk phase or null, reach 0..1, shakeY, smile, talk, clasped }
+  function salesman(x, y, s, o = {}) {
+    const reach = clamp(o.reach ?? 0), bob = o.walk != null ? -Math.abs(Math.sin(o.walk)) * 10 : 0;
+    push(); translate(x, y + bob); scale(s);
     boilSeed('sm-legs');
-    paint(rrPts(-66 + step * 12, -330, 58, 330, 22, 1), { wash: '#3b3f46', ink: PAL.ink, sw: .9 });
-    paint(rrPts(8 - step * 12, -330, 58, 330, 22, 1), { wash: '#3b3f46', ink: PAL.ink, sw: .9 });
+    const sw = o.walk != null ? Math.sin(o.walk) * .34 : 0;
+    for (const [hx, a] of [[-34, sw], [34, -sw]]) {
+      const L = joint(hx, -330, a, 165, Math.max(0, a) * -.5, 165);
+      limb(L, 60, 52, '#3b3f46');
+      const f = L[2]; paint(rrPts(f[0] - 44, f[1] - 20, 80, 28, 12), { wash: '#222428', ink: PAL.ink, sw: .8 });
+    }
     boilSeed('sm-body');
     paint(rrPts(-98, -630, 196, 320, 40, 1), { wash: C.jacket, ink: PAL.ink, sw: .9 });
-    paint([[-22, -630], [0, -560], [22, -630]], { wash: '#f1ece2', ink: PAL.ink, sw: .6 });
-    // folder arm (right side of screen)
-    paint(rrPts(60, -560, 90, 120, 6), { wash: C.folder, ink: PAL.ink, sw: .8 });
-    paint(ribbon([[90, -600], [120, -500], [100, -430]], 50, 40), { wash: C.jacket, ink: PAL.ink, sw: .8 });
-    // reaching arm (screen left)
-    const hand = [lerp(-112, -240, arm), lerp(-330, -470, arm)];
-    paint(ribbon([[-90, -600], [lerp(-125, -180, arm), lerp(-460, -520, arm)], hand], 50, 40), { wash: C.jacket, ink: PAL.ink, sw: .8 });
-    paint(ellPts(hand[0], hand[1], 25, 25, 12), { wash: '#c98d68', ink: PAL.ink, sw: .7 });
+    paint([[-22, -630], [0, -556], [22, -630]], { wash: '#f1ece2', ink: PAL.ink, sw: .6 });
+    paint([[-6, -600], [6, -600], [8, -540], [0, -528], [-8, -540]], { wash: C.soil, ink: null });   // tie
+    paint(rrPts(62, -566, 92, 124, 6), { wash: C.folder, ink: PAL.ink, sw: .8 });
+    limb([[90, -600], [122, -500], [100, -430]], 50, 40, C.jacket);
+    paint(ellPts(100, -430, 22, 22, 10), { wash: '#c98d68', ink: PAL.ink, sw: .7 });
+    const armSw = o.walk != null ? Math.sin(o.walk + Math.PI) * 30 : 0;
+    const hand = [lerp(-112 + armSw * .4, -242, reach), lerp(-335, -470, reach) + (o.shakeY || 0)];
+    limb([[-90, -600], [lerp(-126 + armSw * .2, -180, reach), lerp(-462, -520, reach)], hand], 50, 40, C.jacket);
+    if (!o.clasped) paint(ellPts(hand[0], hand[1], 25, 25, 12), { wash: '#c98d68', ink: PAL.ink, sw: .7 });
     boilSeed('sm-head');
     push(); translate(-6, -705);
-    paint(ellPts(0, -70, 72, 86, 24, 1), { wash: '#c98d68', ink: PAL.ink, sw: .9 });
-    paint([[-74, -92], [-60, -150], [10, -166], [70, -140], [74, -96], [40, -120], [-20, -118]], { wash: '#3a2a20', ink: PAL.ink, sw: .8 });
-    for (const sgn of [-1, 1]) paint(ellPts(-12 + sgn * 26, -72, 6, 8, 10), { wash: PAL.ink, ink: null });
-    inkLine([[-34, -24], [-14, -12], [6, -24]], 1, PAL.ink, 'ink', .6);
+    paint(ellPts(0, -70, 74, 88, 24, 1), { wash: '#c98d68', ink: PAL.ink, sw: .9 });
+    paint([[-76, -92], [-62, -152], [10, -170], [72, -142], [76, -96], [40, -124], [-20, -120]], { wash: '#3a2a20', ink: PAL.ink, sw: .8 });
+    for (const sgn of [-1, 1]) {
+      paint(ellPts(-14 + sgn * 26, -76, 11, 13, 12), { wash: '#fbf7ee', ink: PAL.ink, sw: .6 });
+      paint(ellPts(-18 + sgn * 26, -74, 6, 7, 8), { wash: PAL.ink, ink: null });
+      paint(ribbon([[-28 + sgn * 26, -98], [-14 + sgn * 26, -103], [0 + sgn * 26, -98]], 7, 5), { wash: '#3a2a20', ink: null });
+    }
+    const sm = o.smile ?? .6, open = (o.talk || 0) * (.4 + .6 * Math.abs(Math.sin(T * 14)));
+    if (open > .1) paint(through([[-36, -26], [-16, -18 + sm * 4], [4, -26], [-16, -8 + open * 18]], 4), { wash: '#5a2a24', ink: PAL.ink, sw: .6 });
+    else inkLine([[-38, -28 - sm * 6], [-16, -20 + sm * 6], [6, -28 - sm * 6]], 1.1, PAL.ink, 'ink', .6);
     pop();
     pop();
   }
-  // a big hand-to-hand clasp, for the handshake close-up beat
+  // the handshake: two hands joined in one shape (his thumb over the other's knuckles), drawn on top of both arms
   function clasp(x, y, k) {
     boilSeed('clasp');
-    glow(x, y, 220 * k, '#ffd08a', .6 * k);
+    glow(x, y, 200 * k, '#ffd08a', .5 * k);
+    paint(rrPts(x - 46, y - 26, 92, 52, 22), { wash: C.skin, ink: PAL.ink, sw: .8 });
+    paint(rrPts(x - 6, y - 30, 50, 56, 20), { wash: '#c98d68', ink: PAL.ink, sw: .7 });
+    paint(ribbon([[x - 30, y - 18], [x - 4, y - 30], [x + 16, y - 26]], 16, 12), { wash: C.skin, ink: PAL.ink, sw: .6 });
   }
 
   // ---------- shots ----------
@@ -172,7 +256,12 @@
     sky(.25 + lt * .01, HZ);
     sun(860, HZ - 40 - lt * 14, 60, '#ffd38a', .9);
     land(HZ); orchard(t, HZ);
-    antonio(W / 2 - 40, 1700, 1.05, { phone: 'hand', look: 1, mood: -.4, screen: '#a7bcc8' });
+    // reads the phone, then lowers it and looks off to the horizon with a sigh
+    const down = seg(lt, 2.4, 3.1);
+    antonio(W / 2 - 40, 1700, 1.05, {
+      lift: 1 - ease(down), look: 1 - ease(down), turn: .5 * ease(down), gx: .9 * ease(down), gy: .8 * (1 - down),
+      smile: lerp(-.25, -.55, down), lids: lerp(.25, .45, down), sigh: Math.sin(seg(lt, 3.0, 4.2) * Math.PI), screen: '#a7bcc8'
+    });
     camEnd();
     wipeOut(lt, dur);
   }
@@ -180,60 +269,69 @@
     boilSeed('pipe');
     paint(ribbon([[-200, 1560], [400, 1530], [720, 1545], [1300, 1520]], 46, 46), { wash: C.pipe, ink: PAL.ink, sw: .9 });
     for (const px of [180, 560, 900]) paint(rrPts(px - 26, 1500, 52, 70, 10), { wash: C.pipeDk, ink: PAL.ink, sw: .7 });
-    // a slow leak drip from the old pipe
-    const d = frac(t * .7);
+    const d = frac(t * .7);   // a slow leak drip from the old pipe
     paint(ellPts(560, 1580 + d * 120, 7, 10, 8), { wash: '#7fb0d0', washOp: 255 * (1 - d), ink: null });
   }
+  // the call: phone to the ear, he talks and gestures, listens, beams at «te lo mando esta semana», hangs up pleased
   function shotB(t, lt, dur) {
     camBegin(W / 2 + 40, 980, kf(lt, [[0, 1.06], [dur, 1.0]]));
     sky(.42, HZ); sun(220, 380, 55, '#ffe2a0', .8);
     land(HZ); orchard(t, HZ); pipe(t);
-    const smile = kf(lt, [[0, .1], [1.2, .8], [6, 1]]);
-    antonio(640, 1740, 1.0, { phone: 'ear', mood: smile, face: -1 });
-    // little call waves near the phone while he talks
-    for (let i = 0; i < 3; i++) {
-      const k = frac(lt * .9 + i / 3); boilSeed('wave' + i);
-      inkLine(Array.from({ length: 7 }, (_, j) => { const a = -1 + j / 6 * 2; return [520 - 60 - k * 90 + Math.cos(a + Math.PI) * (40 + k * 60) * .3, 960 + Math.sin(a) * (40 + k * 60)]; }), 1.1 * (1 - k), PAL.cream, 'ink', .5);
-    }
+    const up = ease(seg(lt, .15, .7)), hang = ease(seg(lt, 7.5, 8.2));
+    const talking = seg(lt, .8, 1.0) * (1 - seg(lt, 5.4, 5.6)), promise = seg(lt, 6.0, 6.5);
+    antonio(640, 1740, 1.0, {
+      lift: 1, ear: up * (1 - hang), turn: -.35, gx: -.6,
+      talk: talking, gest: talking * .9,
+      smile: lerp(lerp(.15, .45, seg(lt, 1, 3)), 1, promise), lids: 0,
+      nod: promise * (1 - hang) * Math.sin((lt - 6) * 10) * (lt < 7.4 ? 1 : 0),
+      surprise: 0
+    });
     camEnd();
     wipeIn(lt); wipeOut(lt, dur);
   }
-  // days pass: the sky cycles three times; the sun arcs; leaves fall; he checks the phone at each dawn, lower each time
+  // days pass: the sky cycles three times; each morning he lifts the phone, looks, lowers it, a little sadder each time
   function shotC(t, lt, dur) {
-    const cyc = lt / dur * 3, k = .25 + frac(cyc);   // starts at dawn each cycle
+    const cyc = lt / dur * 3, u = frac(cyc), day = Math.min(2, Math.floor(cyc));
     camBegin(W / 2, 980, 1);
-    sky(k % 1, HZ);
-    const sa = (frac(cyc)) * Math.PI;   // sun arc over each day
+    sky((.25 + u) % 1, HZ);
+    const sa = u * Math.PI;
     if (Math.sin(sa) > .05) sun(W / 2 - Math.cos(sa) * 520, HZ - Math.sin(sa) * 640, 52, '#ffd38a', clamp(Math.sin(sa) * 2));
     else { boilSeed('moon'); paint(ellPts(W / 2 + 300, 420, 40, 40, 18), { wash: '#efe6cf', ink: null }); }
-    const dusk = clamp(1 - Math.abs(frac(cyc) - .9) * 6) * .3;
+    const dusk = clamp(1 - Math.abs(u - .9) * 6) * .3;
     land(HZ, dusk); orchard(t, HZ, clamp(lt / dur) * .6); pipe(t);
-    // falling leaves
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 14; i++) {   // falling leaves
       boilSeed('leaf' + i);
       const p = frac(lt * (.18 + hash(i) * .1) + hash(i + 40)), lx = hash(i + 9) * W + Math.sin(p * 9 + i) * 40, ly = 300 + p * 1300;
       paint(ellPts(lx, ly, 14, 7, 8, 0, p * 8 + i), { wash: i % 2 ? '#c9a14a' : '#a8743a', ink: null });
     }
-    const day = Math.floor(cyc), hope = [-.2, -.6, -1][Math.min(2, day)];
-    antonio(560, 1740, 1.0, { phone: 'hand', look: .6 + day * .2, mood: hope, screen: '#8fa2ac' });
-    // night darkens the whole frame a little
-    const night = clamp(1 - Math.sin(frac(cyc) * Math.PI) * 3) * .45;
+    const lift = kf(u, [[0, 0], [.22, 1], [.7, 1], [.92, 0]]);
+    antonio(560, 1740, 1.0, {
+      lift, look: lift * (.7 + day * .15) + (1 - lift) * day * .25, gy: .6,
+      smile: -.25 - day * .35, lids: .2 + day * .22, sigh: Math.sin(seg(u, .7, 1) * Math.PI) * .8,
+      screen: '#8fa2ac', turn: (1 - lift) * .3 * (day % 2 ? -1 : 1)
+    });
+    const night = clamp(1 - Math.sin(u * Math.PI) * 3) * .45;
     if (night > .02) paint(rectPts(-400, -400, W + 800, H + 800), { wash: '#16203a', washOp: 255 * night, ink: null });
     camEnd();
     wipeIn(lt); wipeOut(lt, dur);
   }
+  // the other salesman walks in; Antonio looks up, surprised, then smiles; they shake hands
   function shotD(t, lt, dur) {
     const warm = seg(lt, 2, 4.5);
     camBegin(W / 2, 1000, kf(lt, [[0, 1], [3, 1], [5.2, 1.08]]));
     sky(lerp(.45, .62, warm), HZ);
     sun(860, 520, 58, '#ffc070', .8 + warm * .4);
     land(HZ, warm * .5); orchard(t, HZ, warm * .2);
-    // salesman walks in from the right, stops at x 820
-    const sx = kf(lt, [[0, 1350], [2.2, 820]], easeOut), walking = lt < 2.2 ? lt : 0;
-    const shake = clamp(seg(lt, 2.4, 3.0)) * (1 - seg(lt, 4.6, 5.2)), bob = Math.sin(lt * 14) * 6 * (lt > 3 && lt < 4.4 ? 1 : 0);
-    antonio(300, 1740, .95, { phone: null, mood: lerp(-.5, .4, seg(lt, 2.6, 3.6)), face: 1, arm: shake });
-    salesman(sx, 1740, .95, { walk: walking, arm: shake });
-    if (shake > .5) { push(); translate(0, bob); clasp(560, 1740 - 470 * .95, shake); pop(); }
+    const ax = 330, sx = kf(lt, [[0, 1380], [2.2, 790]], x => x), walking = lt < 2.2;
+    const notice = ease(seg(lt, .9, 1.4)), reach = ease(seg(lt, 2.4, 3.0)) * (1 - ease(seg(lt, 4.8, 5.4)));
+    const clasped = lt > 2.95 && lt < 4.85, shakeY = clasped ? Math.sin((lt - 3) * 14) * 16 * (1 - seg(lt, 4.2, 4.6)) : 0;
+    antonio(ax, 1740, .95, {
+      phone: true, lift: 0, look: .5 * (1 - notice), turn: .7 * notice, gx: notice, gy: .5 * (1 - notice),
+      smile: lerp(-.7, .85, ease(seg(lt, 1.7, 2.5))), lids: .45 * (1 - notice),
+      surprise: Math.sin(seg(lt, 1.0, 2.1) * Math.PI), reach, shakeY, clasped
+    });
+    salesman(sx, 1740, .95, { walk: walking ? lt * 9 : null, reach, shakeY, clasped, smile: .8, talk: seg(lt, 2.2, 2.4) * (1 - seg(lt, 3.0, 3.2)) });
+    if (clasped) clasp(564, 1740 - 470 * .95 + shakeY * .95, 1);
     camEnd();
     wipeIn(lt); wipeOut(lt, dur);
   }
@@ -271,12 +369,13 @@
     // ends on a soft fade to the sunset, so the wipe doesn't land on the closing text
     if (lt > dur - .5) flash(seg(lt, dur - .5, dur) * .9, '#f2c38a');
   }
+  // closing: Antonio seen from behind, big in the foreground, watching the sun go down; the text sits in the sky above him
   function shotF(t, lt, dur) {
     camBegin(W / 2, kf(lt, [[0, 1050], [dur, 1000]]), kf(lt, [[0, 1.08], [dur, 1.0]]));
     sky(.74, HZ + 260);
-    sun(W / 2 + 120, HZ + 210 + lt * 8, 80, '#ffb060', 1);
+    sun(W / 2 + 40, HZ + 200 + lt * 8, 90, '#ffb060', 1);
     land(HZ + 260, .55); orchard(t, HZ + 260, .3);
-    antonio(300, 1720, .55, { phone: null, mood: 0, face: 1 });
+    antonioBack(W / 2 - 30, 2060, .8);
     camEnd();
     if (lt < .6) flash((1 - seg(lt, 0, .6)) * .9, '#f2c38a');
   }

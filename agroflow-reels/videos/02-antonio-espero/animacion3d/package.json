@@ -1,0 +1,12 @@
+{
+  "name": "antonio-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/escena.js --bundle --format=iife --outfile=out/escena.bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
+}

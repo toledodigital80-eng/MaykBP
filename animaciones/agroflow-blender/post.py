@@ -31,7 +31,11 @@ def strokes(im, seed):
 _c = np.random.default_rng(1).random((H, W)).astype(np.float32); CANVAS = cv2.GaussianBlur(_c, (0, 0), .8) + .06 * (np.sin(np.arange(W) * 1.7)[None] + np.sin(np.arange(H) * 1.7)[:, None]); CANVAS = ((CANVAS - CANVAS.mean()) / CANVAS.std()).astype(np.float32)
 _y, _x = np.mgrid[0:H, 0:W].astype(np.float32); VIG = 1 - .20 * np.clip(((_x / W - .5) ** 2 * 1.6 + (_y / H - .5) ** 2 * 1.5) * 1.6, 0, 1)
 def finish(path, idx):
-    im = cv2.imread(path).astype(np.float32) / 255; hi = np.clip(im - .78, 0, 1); bl = sum(cv2.GaussianBlur(hi, (0, 0), s) for s in (6, 18, 45)); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - np.clip(bl * .55, 0, 1))
+    im = cv2.imread(path).astype(np.float32) / 255
+    if os.path.basename(path).startswith("B_"):      # el reflejo de los pilotos en la tierra parecía una mancha: se neutraliza
+        b, g, r = im[..., 0], im[..., 1], im[..., 2]; y = np.linspace(0, 1, im.shape[0], dtype=np.float32)[:, None]; red = np.clip((r / (np.maximum(g, b) + .03) - 1.05) / .5, 0, 1) * np.clip((y - .583) / .012, 0, 1)
+        red = cv2.GaussianBlur(red.astype(np.float32), (0, 0), 1.5)[..., None]; n = (np.maximum(g, b) * .6 + r * .25)[..., None] * np.array([.92, .98, 1.08], np.float32); im = im * (1 - red) + n * red
+    hi = np.clip(im - .78, 0, 1); bl = sum(cv2.GaussianBlur(hi, (0, 0), s) for s in (6, 18, 45)); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - np.clip(bl * .55, 0, 1))
     im = np.clip(cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4), 0, 1).astype(np.float32)
     k = kuwahara(im); out = k * .82 + im * .18; st = strokes(k, 100 + idx // 3)
     lum = cv2.cvtColor(out, cv2.COLOR_BGR2GRAY); amp = .020 * (.35 + 1.3 * np.sqrt(np.clip(lum, 0, 1)) * (1.15 - lum)); out = out + (st * amp + CANVAS * .008)[..., None]

@@ -5,7 +5,7 @@ portada desde Google AI Studio a un proyecto **Vite + React + Tailwind** listo p
 
 Cada solicitud del autodiagnóstico se envía en paralelo a:
 
-- **Formspree** → te llega por email.
+- **Formspree** → te llega por email y confirma a la web que la solicitud se ha recibido.
 - **Airtable** (base *AGROFLOW CRM*, tabla **Leads**) → mediante el webhook de una automatización.
 
 ## Desarrollo local
@@ -17,12 +17,17 @@ npm run dev                   # http://localhost:3000
 npm run build && npm run preview
 ```
 
-Si no defines ninguna variable, el formulario funciona igual pero solo muestra el lead en la consola.
+Si no defines ninguna variable, en `npm run dev` el lead solo se muestra en la consola; en una web compilada
+el formulario muestra un error.
 
 ## 1. Formspree (email)
 
 1. Crea un formulario en <https://formspree.io> con el email donde quieres recibir los leads.
 2. Copia el endpoint (`https://formspree.io/f/xxxxxxx`) → variable `VITE_FORMSPREE_ENDPOINT`.
+
+La web solo muestra «Solicitud recibida» cuando Formspree responde que la tiene. Si falla, muestra un
+error y un enlace de WhatsApp. Airtable no puede confirmarlo porque el navegador no puede leer su
+respuesta: sin `VITE_FORMSPREE_ENDPOINT`, la web dice «Solicitud enviada» y sugiere avisar por WhatsApp.
 
 ## 2. Airtable (CRM)
 

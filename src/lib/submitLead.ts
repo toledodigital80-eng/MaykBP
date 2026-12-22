@@ -4,6 +4,9 @@ import { CompanySector, LeadSubmission } from '../types';
 const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined;
 const AIRTABLE_WEBHOOK_URL = import.meta.env.VITE_AIRTABLE_WEBHOOK_URL as string | undefined;
 
+// Sin respuesta en este tiempo, el envío se da por fallido
+const FORMSPREE_TIMEOUT_MS = 20_000;
+
 // Valores exactos de las opciones "Sector" de la tabla Leads en Airtable
 const SECTOR_LABELS: Record<CompanySector, string> = {
   maquinaria: 'Maquinaria agrícola',
@@ -104,6 +107,7 @@ async function sendToFormspree(endpoint: string, payload: LeadPayload): Promise<
       _subject: `Nuevo lead AGROFLOW: ${payload.empresa}`,
       _replyto: payload.email,
     }),
+    signal: AbortSignal.timeout(FORMSPREE_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Formspree respondió ${res.status}`);
 }
@@ -119,26 +123,34 @@ async function sendToAirtable(webhookUrl: string, payload: LeadPayload): Promise
 }
 
 /**
- * Envía el lead a Formspree (email) y al webhook de Airtable (CRM) en paralelo.
- * Se considera correcto si al menos un destino configurado lo recibe.
+ * - `confirmed`: Formspree ha respondido que tiene la solicitud.
+ * - `unconfirmed`: solo se ha enviado a Airtable, cuya respuesta no se puede leer.
  */
-export async function submitLead(lead: LeadSubmission): Promise<void> {
+export type SubmitResult = 'confirmed' | 'unconfirmed';
+
+/**
+ * Envía el lead a Formspree (email) y al webhook de Airtable (CRM) en paralelo.
+ * Solo la respuesta de Formspree confirma la recepción: en no-cors, Airtable parece
+ * correcto aunque devuelva un error. Lanza un error si la solicitud no se ha podido enviar.
+ */
+export async function submitLead(lead: LeadSubmission): Promise<SubmitResult> {
   const payload = buildLeadPayload(lead);
-  const tasks: Promise<void>[] = [];
-  if (FORMSPREE_ENDPOINT) tasks.push(sendToFormspree(FORMSPREE_ENDPOINT, payload));
-  if (AIRTABLE_WEBHOOK_URL) tasks.push(sendToAirtable(AIRTABLE_WEBHOOK_URL, payload));
 
-  if (tasks.length === 0) {
+  if (!FORMSPREE_ENDPOINT && !AIRTABLE_WEBHOOK_URL) {
+    if (import.meta.env.PROD) throw new Error('Ningún destino configurado para el formulario');
     console.warn('[AGROFLOW] Ningún destino configurado (VITE_FORMSPREE_ENDPOINT / VITE_AIRTABLE_WEBHOOK_URL). Lead:', payload);
-    return;
+    return 'confirmed';
   }
 
-  const results = await Promise.allSettled(tasks);
-  results
-    .filter((r): r is PromiseRejectedResult => r.status === 'rejected')
-    .forEach((r) => console.error('[AGROFLOW] Error enviando lead:', r.reason));
+  const airtable = AIRTABLE_WEBHOOK_URL ? sendToAirtable(AIRTABLE_WEBHOOK_URL, payload) : undefined;
 
-  if (results.every((r) => r.status === 'rejected')) {
-    throw new Error('No se pudo enviar la solicitud');
+  if (!FORMSPREE_ENDPOINT) {
+    await airtable;
+    return 'unconfirmed';
   }
+
+  // Un fallo de Airtable no bloquea la confirmación: la copia queda en Formspree.
+  airtable?.catch((error) => console.error('[AGROFLOW] Error enviando lead a Airtable:', error));
+  await sendToFormspree(FORMSPREE_ENDPOINT, payload);
+  return 'confirmed';
 }

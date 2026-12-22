@@ -157,9 +157,10 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, onSubmit
     setSubmitting(true);
     try {
       // Bots que rellenan el campo oculto: simulamos éxito sin enviar nada
-      setSubmitResult(honeypot ? 'confirmed' : await submitLead(lead));
+      const result = honeypot ? 'confirmed' : await submitLead(lead);
+      setSubmitResult(result);
       setSubmitted(true);
-      onSubmitSuccess(lead);
+      if (result === 'confirmed') onSubmitSuccess(lead);
     } catch {
       setSubmitError('No hemos podido confirmar que su solicitud haya llegado. Inténtelo de nuevo en unos segundos o escríbanos por WhatsApp.');
       setSendFailed(true);

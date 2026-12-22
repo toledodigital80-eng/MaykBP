@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Tractor, 
@@ -37,6 +37,7 @@ import DiagnosticWizard from './components/DiagnosticWizard';
 import AgroflowDashboardPreview from './components/AgroflowDashboardPreview';
 import WhatsAppButton, { whatsappUrl } from './components/WhatsAppButton';
 import { TITULAR } from './legal/titular';
+import type TractorBackground from './three/TractorBackground';
 import heroImage from './assets/images/agroflow_hero_banner_1779466437412.png';
 
 export default function App() {
@@ -45,6 +46,22 @@ export default function App() {
   const [activeTabCase, setActiveTabCase] = useState<string>('c1');
   const [activeFaq, setActiveFaq] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [TractorCanvas, setTractorCanvas] = useState<typeof TractorBackground | null>(null);
+  const [tractorState, setTractorState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const handleTractorReady = useCallback(() => setTractorState('ready'), []);
+  const handleTractorError = useCallback(() => setTractorState('failed'), []);
+
+  // El 3D se descarga aparte para no retrasar la carga de la página
+  useEffect(() => {
+    let active = true;
+    import('./three/TractorBackground')
+      .then((m) => active && setTractorCanvas(() => m.default))
+      .catch(() => active && setTractorState('failed'));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleLeadSuccess = (newLead: LeadSubmission) => {
     showToast(`¡Diagnóstico solicitado correctamente por ${newLead.company}!`);
@@ -72,7 +89,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 selection:bg-agro-500 selection:text-white">
+    <div className="relative isolate min-h-screen bg-slate-50 text-slate-800 selection:bg-agro-500 selection:text-white">
+      {/* Tractor 3D: encima de los fondos de sección (z 0) y debajo del contenido (z 2 o más) */}
+      {TractorCanvas && tractorState !== 'failed' && (
+        <TractorCanvas stageRef={stageRef} onReady={handleTractorReady} onError={handleTractorError} />
+      )}
+
       {/* Toast alert */}
       <AnimatePresence>
         {toastMessage && (
@@ -237,26 +259,36 @@ export default function App() {
 
           {/* Hero Right Visual Column */}
           <div className="lg:col-span-5 relative">
-            <div className="absolute -inset-1 bg-gradient-to-r from-harvest-500 to-agro-500 rounded-2xl blur opacity-30"></div>
-            <div className="relative bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
-              <img 
-                src={heroImage} 
-                alt="Seguimiento comercial para empresas agrícolas" 
-                className="w-full h-auto object-cover opacity-85 hover:scale-[1.02] transition-transform duration-500"
-                referrerPolicy="no-referrer"
+            {tractorState === 'failed' ? (
+              <img
+                src={heroImage}
+                alt="Seguimiento comercial para empresas agrícolas"
+                className="w-full h-auto rounded-2xl border border-slate-800 shadow-2xl"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/30 to-transparent flex flex-col justify-end p-5">
-                <p className="text-xs text-harvest-400 font-bold uppercase tracking-wider font-mono">Cada presupuesto, con su seguimiento</p>
-                <span className="text-sm text-slate-200 mt-1 font-medium">«Muchas ventas no se pierden por el precio, sino porque nadie volvió a llamar a tiempo después de la feria.»</span>
+            ) : (
+              <div
+                ref={stageRef}
+                role="img"
+                aria-label="Tractor en 3D que se puede girar arrastrándolo"
+                className="relative h-72 sm:h-96 lg:h-[26rem] cursor-grab active:cursor-grabbing touch-pan-y select-none"
+              >
+                <div className="absolute inset-x-6 bottom-6 h-1/2 bg-agro-500/25 rounded-full blur-3xl pointer-events-none -z-10"></div>
               </div>
+            )}
+            <div className="mt-4 text-center lg:text-left">
+              {tractorState === 'ready' && (
+                <p className="text-[11px] text-agro-300 font-mono text-center mb-3">Arrastre el tractor para girarlo</p>
+              )}
+              <p className="text-xs text-harvest-400 font-bold uppercase tracking-wider font-mono">Cada presupuesto, con su seguimiento</p>
+              <p className="text-sm text-slate-200 mt-1 font-medium">«Muchas ventas no se pierden por el precio, sino porque nadie volvió a llamar a tiempo después de la feria.»</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3. CALCULADORA INTERACTIVA DE PÉRDIDAS */}
-      <section id="calculadora" className="py-16 bg-slate-100 border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section id="calculadora" data-tractor-side="right" className="py-16 bg-slate-100 border-b border-slate-200">
+        <div className="relative z-[2] max-w-4xl mx-auto px-4 sm:px-6">
           <div className="text-center space-y-3 mb-10">
             <span className="text-xs font-mono font-bold text-agro-700 bg-agro-100 px-3 py-1 rounded-full uppercase tracking-wider">
               Calculadora
@@ -274,8 +306,8 @@ export default function App() {
       </section>
 
       {/* 4. IDENTIFICACIÓN DEL PROBLEMA */}
-      <section id="problematica" className="py-16 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="problematica" data-tractor-side="left" className="py-16 md:py-24 bg-white">
+        <div className="relative z-[2] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
             {/* Left Content Copy */}
@@ -354,7 +386,7 @@ export default function App() {
       </section>
 
       {/* 5. PRESENTACIÓN DE AGROFLOW™ (EL MÉTODO DE 5 FASES) */}
-      <section id="metodo" className="py-16 md:py-24 bg-gradient-to-br from-agro-950 to-agro-900 text-white relative">
+      <section id="metodo" data-tractor-side="right" className="py-16 md:py-24 bg-gradient-to-br from-agro-950 to-agro-900 text-white relative">
         <div className="absolute inset-0 bg-grid-pattern-dark opacity-20"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
@@ -436,8 +468,8 @@ export default function App() {
       </section>
 
       {/* 6. BENEFICIOS CONCRETOS (RESULTADOS) */}
-      <section id="beneficios" className="py-16 md:py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="beneficios" data-tractor-side="left" className="py-16 md:py-24 bg-slate-50">
+        <div className="relative z-[2] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center space-y-3 max-w-2xl mx-auto mb-16">
             <span className="text-xs font-mono font-bold text-agro-700 bg-agro-100 px-3 py-1 rounded-full uppercase tracking-wider inline-block">
@@ -493,8 +525,8 @@ export default function App() {
       </section>
 
       {/* 7. CASOS DE USO / EJEMPLOS REALES */}
-      <section id="casos" className="py-16 md:py-24 bg-white border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="casos" data-tractor-side="right" className="py-16 md:py-24 bg-white border-y border-slate-200">
+        <div className="relative z-[2] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center space-y-3 max-w-2xl mx-auto mb-16">
             <span className="text-xs font-mono font-bold text-agro-700 bg-agro-100 px-3 py-1 rounded-full uppercase tracking-wider inline-block">
@@ -590,8 +622,8 @@ export default function App() {
       </section>
 
       {/* 8. CÓMO FUNCIONA EL DIAGNÓSTICO COMERCIAL */}
-      <section id="metodologia-diagnostico" className="py-16 md:py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="metodologia-diagnostico" data-tractor-side="left" className="py-16 md:py-24 bg-slate-50">
+        <div className="relative z-[2] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center space-y-3 max-w-2xl mx-auto mb-16">
             <span className="text-xs font-mono font-bold text-agro-700 bg-agro-100 px-3 py-1 rounded-full uppercase tracking-wider inline-block">
@@ -652,8 +684,8 @@ export default function App() {
       </section>
 
       {/* 9. SECCIÓN INTERACTIVA PRINCIPAL - WIZARD DE AUTODIAGNOSTICO Y CONTACTO */}
-      <section id="autodiagnostico" className="py-16 md:py-24 bg-white relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section id="autodiagnostico" data-tractor-side="right" className="py-16 md:py-24 bg-white relative">
+        <div className="relative z-[2] max-w-4xl mx-auto px-4 sm:px-6">
           <div className="text-center space-y-3 mb-12">
             <span className="text-xs font-mono font-bold text-harvest-600 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full uppercase tracking-wider inline-block">
               Diagnóstico Comercial Agro Gratuito
@@ -674,8 +706,8 @@ export default function App() {
       </section>
 
       {/* 11. PREGUNTAS FRECUENTES (FAQs) */}
-      <section id="faq" className="py-16 md:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section id="faq" data-tractor-side="left" className="py-16 md:py-24 bg-white">
+        <div className="relative z-[2] max-w-4xl mx-auto px-4 sm:px-6">
           
           <div className="text-center space-y-3 mb-16">
             <span className="text-xs font-mono font-bold text-agro-700 bg-agro-100 px-3 py-1 rounded-full uppercase tracking-wider inline-block">
@@ -728,7 +760,7 @@ export default function App() {
       </section>
 
       {/* 12. SECCIÓN DE CIERRE Y CTA FINAL */}
-      <section className="bg-gradient-to-br from-agro-950 to-agro-900 text-white py-20 px-4 relative overflow-hidden">
+      <section data-tractor-side="right" className="bg-gradient-to-br from-agro-950 to-agro-900 text-white py-20 px-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern-dark opacity-30"></div>
         <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-harvest-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -780,7 +812,7 @@ export default function App() {
 
       {/* FOOTER */}
       <footer className="bg-slate-950 text-slate-400 py-12 px-4 border-t border-slate-900">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div className="relative z-[2] max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           
           <div className="md:col-span-8 space-y-3">
             <span className="font-extrabold text-lg text-white font-display uppercase tracking-tight">

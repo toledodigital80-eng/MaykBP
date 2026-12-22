@@ -233,7 +233,7 @@ x_badge = -total / 2 + INS / 2
 for o in letras:
     o.location.x += -total / 2 + INS + HUECO
 fin_x = -total / 2 + INS + HUECO + x
-tm = texto("™", FUENTE_TITULO, 0.42, m_flow, extrude=0.04, bevel=0.006)
+tm = texto("™", FUENTE_TEXTO, 0.46, m_flow, extrude=0.008, bevel=0.002)
 bpy.context.view_layer.update()
 tm.location = (fin_x + 0.03, 0, SUELO + CAP - max(p[1] for p in tm.bound_box))
 

@@ -18,8 +18,9 @@ interface SectorDefaults {
   ticketNote: string;
 }
 
-// Valores de partida orientativos para el mercado español (2025-2026).
-// Son conservadores y el usuario los ajusta a su empresa con los mandos.
+// Valores de partida: estimaciones de AGROFLOW, no datos oficiales. El usuario los ajusta con los mandos.
+// Solo el coste por hectárea de riego se apoya en referencias públicas (AEMO 2026 y Junta de Extremadura 2025);
+// las 10 ha de la instalación tipo son un supuesto.
 const SECTOR_DEFAULTS: Record<CalculatorSector, SectorDefaults> = {
   maquinaria: {
     label: 'Maquinaria',
@@ -34,7 +35,7 @@ const SECTOR_DEFAULTS: Record<CalculatorSector, SectorDefaults> = {
     leadsPerMonth: 40,
     averageTicket: 2000,
     noFollowUpRate: 45,
-    closeRate: 35,
+    closeRate: 30,
     ticketNote: 'Pedido medio de insumos, repuestos o material de campaña.',
   },
   fitosanitarios: {
@@ -67,7 +68,7 @@ const SECTOR_DEFAULTS: Record<CalculatorSector, SectorDefaults> = {
 const numberFormat = new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as unknown as Intl.NumberFormatOptions);
 const fmt = (n: number) => numberFormat.format(n);
 
-// Parte de las ventas perdidas que un seguimiento ordenado puede recuperar (supuesto prudente)
+// Parte de las ventas perdidas que un seguimiento ordenado puede recuperar (supuesto, sin fuente pública)
 const RECOVERY_RATE = 30;
 
 export default function Calculator({ onActionClick }: CalculatorProps) {
@@ -129,7 +130,7 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
               ))}
             </div>
             <p className="text-[11px] text-slate-400 mt-2">
-              Cargamos valores de partida habituales en su sector. Ajústelos a su empresa.
+              Cargamos una estimación de partida para su sector. Ajústela con los datos de su empresa.
             </p>
           </div>
 
@@ -318,9 +319,10 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
               </table>
             </div>
             <p>
-              Los valores de partida son orientativos y prudentes para el mercado agrícola español (2025-2026): precios
-              habituales de venta en cada sector y tasas de cierre de presupuestos B2B con un seguimiento básico. Cada
-              empresa es distinta: ajuste los mandos con sus propios datos. Es una estimación, no una promesa de resultados.
+              Los valores de partida son estimaciones de AGROFLOW™, no datos oficiales. Solo el coste por hectárea de
+              riego se apoya en referencias públicas (AEMO 2026 y Junta de Extremadura 2025); la superficie de 10 ha es un
+              supuesto. También son supuestos el % sin seguimiento y el {RECOVERY_RATE}% recuperable. Ajuste los mandos
+              con los datos de su empresa. Es una estimación, no una promesa de resultados.
             </p>
           </div>
         )}

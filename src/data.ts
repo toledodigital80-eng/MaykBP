@@ -3,15 +3,15 @@ import { Benefit, CaseStudy, FAQ } from './types';
 export const BENEFITS: Benefit[] = [
   {
     id: 'b1',
-    title: 'Ningún contacto se pierde',
-    description: 'Cada consulta de agricultores, distribuidores o cooperativas se registra automáticamente en una base de datos segura de la empresa, sin depender del bloc de notas de un vendedor o de un chat de WhatsApp personal.',
-    outcome: 'Cada interesado recibe respuesta y queda registrado en la empresa.'
+    title: 'Cada contacto, registrado',
+    description: 'El objetivo es que cada consulta de agricultores, distribuidores o cooperativas quede registrada en una base de datos segura de la empresa, sin depender del bloc de notas de un vendedor o de un chat de WhatsApp personal.',
+    outcome: 'Menos consultas sin respuesta y el historial en la empresa.'
   },
   {
     id: 'b2',
     title: 'Seguimiento de cada presupuesto',
-    description: 'Recordatorios automáticos para cada oferta enviada, de modo que ningún presupuesto de maquinaria, biofertilizantes o riego se quede sin llamada por falta de tiempo.',
-    outcome: 'Más presupuestos cerrados sin cargar más trabajo al equipo.'
+    description: 'Recordatorios automáticos para cada oferta enviada, pensados para que un presupuesto de maquinaria, biofertilizantes o riego no se quede sin llamada por falta de tiempo.',
+    outcome: 'Menos presupuestos olvidados sin cargar más trabajo al equipo.'
   },
   {
     id: 'b3',
@@ -23,13 +23,13 @@ export const BENEFITS: Benefit[] = [
     id: 'b4',
     title: 'Menos tareas repetitivas',
     description: 'Sus comerciales dejan de redactar correos rutinarios, agendar a mano por WhatsApp o pasar datos entre hojas de cálculo, y dedican ese tiempo a visitar y vender.',
-    outcome: 'Más horas de venta en el campo y menos en la oficina.'
+    outcome: 'Liberar tiempo de oficina para vender en el campo.'
   },
   {
     id: 'b5',
     title: 'Adaptado a las campañas del agro',
     description: 'Tenemos en cuenta los ciclos de siembra, las campañas de fitosanitarios y los plazos de decisión en la compra de maquinaria. El sistema se ajusta a la estacionalidad de sus productos.',
-    outcome: 'Cada contacto llega en el momento adecuado de la campaña.'
+    outcome: 'Contactos planificados según el momento de la campaña.'
   }
 ];
 
@@ -41,7 +41,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     scenario: 'Imagine un distribuidor que recoge contactos en ferias y los apunta en libretas. Cuando un agricultor pide presupuesto de un tractor o un apero, la oferta tarda días en salir y muchos contactos nunca reciben una llamada de seguimiento.',
     leak: 'Presupuestos de alto importe que se enfrían y acaban comprando a la competencia.',
     agroflowImpact: 'Registro de contactos en la propia feria desde el móvil, asignación inmediata al comercial de zona y avisos automáticos para llamar a los 3 y a los 7 días de enviar el presupuesto.',
-    highlight: 'Respuestas más rápidas y ningún presupuesto sin llamada de seguimiento.'
+    highlight: 'Objetivo: respuestas más rápidas y menos presupuestos sin seguimiento.'
   },
   {
     id: 'c2',

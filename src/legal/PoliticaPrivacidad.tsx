@@ -46,7 +46,6 @@ export default function PoliticaPrivacidad() {
       <h2>4. Base jurídica</h2>
       <ul>
         <li><strong>Consentimiento</strong> del interesado, otorgado al marcar la casilla del formulario (art. 6.1.a RGPD). Puede retirarse en cualquier momento sin que afecte a la licitud del tratamiento previo.</li>
-        <li><strong>Aplicación de medidas precontractuales</strong> adoptadas a petición del interesado (art. 6.1.b RGPD), al solicitar el diagnóstico.</li>
       </ul>
 
       <h2>5. Plazo de conservación</h2>
@@ -65,8 +64,13 @@ export default function PoliticaPrivacidad() {
       <ul>
         <li><strong>Airtable (Formagrid Inc.):</strong> almacenamiento de las solicitudes en el CRM y envío del aviso interno por correo.</li>
         <li><strong>GitHub, Inc. (GitHub Pages):</strong> alojamiento de la web. Registra datos técnicos de conexión, como la dirección IP, por motivos de seguridad.</li>
-        <li><strong>Google LLC (Google Fonts):</strong> al cargar la web, el navegador solicita las tipografías a los servidores de Google, que reciben la dirección IP del usuario.</li>
       </ul>
+
+      <p>
+        La web incluye enlaces a WhatsApp. Si el usuario los usa o elige ese canal de contacto, la conversación se
+        realiza a través de WhatsApp (Meta), que trata los datos según su propia política de privacidad. El aviso de
+        cada solicitud nueva llega también al correo electrónico del responsable.
+      </p>
 
       <h2>7. Transferencias internacionales</h2>
       <p>

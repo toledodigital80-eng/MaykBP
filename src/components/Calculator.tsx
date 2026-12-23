@@ -3,7 +3,7 @@ import { TrendingDown, ArrowRight, Info, CornerDownRight, ChevronDown } from 'lu
 import { CompanySector } from '../types';
 
 interface CalculatorProps {
-  onActionClick: (lostRevenue: number) => void;
+  onActionClick: (lostRevenue: number, sector: CalculatorSector) => void;
 }
 
 type CalculatorSector = Exclude<CompanySector, 'otro'>;
@@ -69,13 +69,17 @@ const numberFormat = new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as
 const fmt = (n: number) => numberFormat.format(n);
 
 // Parte de las ventas perdidas que un seguimiento ordenado puede recuperar (supuesto, sin fuente pública)
-const RECOVERY_RATE = 30;
+const DEFAULT_RECOVERY_RATE = 30;
+
+const fmtDeals = (n: number) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format(n);
 
 export default function Calculator({ onActionClick }: CalculatorProps) {
   const [sector, setSector] = useState<CalculatorSector>('maquinaria');
   const [leadsPerMonth, setLeadsPerMonth] = useState<number>(SECTOR_DEFAULTS.maquinaria.leadsPerMonth);
   const [averageTicket, setAverageTicket] = useState<number>(SECTOR_DEFAULTS.maquinaria.averageTicket);
   const [noFollowUpRate, setNoFollowUpRate] = useState<number>(SECTOR_DEFAULTS.maquinaria.noFollowUpRate);
+  const [closeRate, setCloseRate] = useState<number>(SECTOR_DEFAULTS.maquinaria.closeRate);
+  const [recoveryRate, setRecoveryRate] = useState<number>(DEFAULT_RECOVERY_RATE);
   const [showMethod, setShowMethod] = useState<boolean>(false);
 
   const defaults = SECTOR_DEFAULTS[sector];
@@ -85,13 +89,15 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
     setLeadsPerMonth(SECTOR_DEFAULTS[selected].leadsPerMonth);
     setAverageTicket(SECTOR_DEFAULTS[selected].averageTicket);
     setNoFollowUpRate(SECTOR_DEFAULTS[selected].noFollowUpRate);
+    setCloseRate(SECTOR_DEFAULTS[selected].closeRate);
   };
 
   const annualLeads = leadsPerMonth * 12;
-  const annualNoFollowUpLeads = Math.round(annualLeads * (noFollowUpRate / 100));
-  const estimatedLostDeals = Math.round(annualNoFollowUpLeads * (defaults.closeRate / 100));
-  const lostRevenue = estimatedLostDeals * averageTicket;
-  const potentialRecovery = Math.round(lostRevenue * (RECOVERY_RATE / 100));
+  // Se calcula sin redondeos intermedios; solo se redondea lo que se muestra
+  const annualNoFollowUpLeads = (annualLeads * noFollowUpRate) / 100;
+  const estimatedLostDeals = (annualNoFollowUpLeads * closeRate) / 100;
+  const lostRevenue = Math.round(estimatedLostDeals * averageTicket);
+  const potentialRecovery = Math.round((lostRevenue * recoveryRate) / 100);
 
   return (
     <div id="calculadora-perdidas" className="bg-white rounded-2xl border border-slate-200/80 shadow-xl overflow-hidden">
@@ -146,16 +152,16 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
               </div>
               <input
                 type="range"
-                min="5"
+                min="1"
                 max="200"
-                step="5"
+                step="1"
                 value={leadsPerMonth}
                 onChange={(e) => setLeadsPerMonth(Number(e.target.value))}
                 className="w-full accent-agro-600 cursor-ew-resize h-2 bg-slate-100 rounded-lg appearance-none"
                 aria-label="Presupuestos o consultas al mes"
               />
               <div className="flex justify-between text-[11px] text-slate-400 mt-1 font-mono">
-                <span>5</span>
+                <span>1</span>
                 <span>100</span>
                 <span>200</span>
               </div>
@@ -212,6 +218,30 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
                 Presupuestos enviados a los que nadie vuelve a llamar.
               </p>
             </div>
+
+            {[
+              { label: '5. % de cierre cuando hay seguimiento:', value: closeRate, set: setCloseRate, min: 5, max: 80 },
+              { label: '6. % de esas ventas que cree poder recuperar:', value: recoveryRate, set: setRecoveryRate, min: 5, max: 60 },
+            ].map((control) => (
+              <div key={control.label}>
+                <div className="flex justify-between items-center mb-1.5 gap-3">
+                  <span className="text-sm font-semibold text-slate-700">{control.label}</span>
+                  <span className="text-slate-900 font-mono font-bold bg-slate-100 px-2.5 py-0.5 rounded text-sm">
+                    {control.value}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={control.min}
+                  max={control.max}
+                  step="5"
+                  value={control.value}
+                  onChange={(e) => control.set(Number(e.target.value))}
+                  className="w-full accent-agro-600 cursor-ew-resize h-2 bg-slate-100 rounded-lg appearance-none"
+                  aria-label={control.label.replace(/^\d\. |:$/g, '')}
+                />
+              </div>
+            ))}
           </div>
         </div>
 
@@ -227,16 +257,16 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
                 Presupuestos al año sin seguimiento:
               </span>
               <span className="text-lg font-bold text-slate-800">
-                {fmt(annualNoFollowUpLeads)} oportunidades
+                {fmt(Math.round(annualNoFollowUpLeads))} oportunidades
               </span>
             </div>
 
             <div className="space-y-1">
               <span className="text-xs text-slate-500 block font-medium">
-                Ventas que se habrían cerrado con seguimiento ({defaults.closeRate}% en {defaults.label.toLowerCase()}):
+                Ventas que podrían haberse cerrado con seguimiento, según sus supuestos:
               </span>
               <span className="text-xl font-bold text-amber-700">
-                ~ {fmt(estimatedLostDeals)} ventas
+                ~ {fmtDeals(estimatedLostDeals)} ventas
               </span>
             </div>
 
@@ -263,13 +293,17 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
                 <span className="text-base font-bold">€ / año</span>
               </div>
               <p className="text-[11px] text-emerald-700/80 mt-1">
-                Suponiendo que solo se recupera el {RECOVERY_RATE}% de esas ventas.
+                Suponiendo que se recupera el {recoveryRate}% de esas ventas.
               </p>
             </div>
           </div>
 
+          <p className="text-[11px] text-slate-500 mt-4">
+            Cálculo orientativo con supuestos que puede cambiar. No son datos oficiales ni una promesa de resultados.
+          </p>
+
           <button
-            onClick={() => onActionClick(lostRevenue)}
+            onClick={() => onActionClick(lostRevenue, sector)}
             className="w-full mt-6 bg-agro-700 hover:bg-agro-800 text-white font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 shadow hover:shadow-md cursor-pointer text-sm"
           >
             <span>Quiero dejar de perder estas ventas</span>
@@ -296,7 +330,7 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
           <div className="px-6 pb-5 space-y-3 leading-relaxed">
             <p>
               <strong>Fórmula:</strong> presupuestos al mes × 12 × % sin seguimiento × % de cierre con seguimiento ×
-              importe medio. Lo recuperable es el {RECOVERY_RATE}% de ese resultado.
+              importe medio. Lo recuperable es el {recoveryRate}% de ese resultado.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[11px] bg-white rounded-lg border border-slate-200">
@@ -329,7 +363,7 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
                 estudio de costes del olivar de AEMO (julio de 2026)
               </a>{' '}
               calcula 3.082 €/ha para instalar riego en olivar intensivo; la instalación de partida, 10 ha a 2.500 €/ha, es
-              un supuesto. También son supuestos el % sin seguimiento y el {RECOVERY_RATE}% recuperable. Ajuste los mandos
+              un supuesto. También son supuestos el % sin seguimiento y el % recuperable. Ajuste los mandos
               con los datos de su empresa. Es una estimación, no una promesa de resultados.
             </p>
           </div>

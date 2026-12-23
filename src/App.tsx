@@ -31,7 +31,7 @@ import {
 } from 'lucide-react';
 
 import { BENEFITS, CASE_STUDIES, FAQS } from './data';
-import { LeadSubmission } from './types';
+import { LeadSubmission, CompanySector } from './types';
 import Calculator from './components/Calculator';
 import DiagnosticWizard from './components/DiagnosticWizard';
 import AgroflowDashboardPreview from './components/AgroflowDashboardPreview';
@@ -43,6 +43,7 @@ import heroImage from './assets/images/agroflow_hero_banner_1779466437412.png';
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [estimatedLostCost, setEstimatedLostCost] = useState<number | undefined>(undefined);
+  const [calculatorSector, setCalculatorSector] = useState<CompanySector | undefined>(undefined);
   const [activeTabCase, setActiveTabCase] = useState<string>('c1');
   const [activeFaq, setActiveFaq] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -82,8 +83,9 @@ export default function App() {
     setMobileMenuOpen(false);
   };
 
-  const handleCalculatorAction = (lostVal: number) => {
+  const handleCalculatorAction = (lostVal: number, sector: CompanySector) => {
     setEstimatedLostCost(lostVal);
+    setCalculatorSector(sector);
     scrollToSection('autodiagnostico');
     showToast(`Estimación: ${lostVal.toLocaleString('es-ES')} € al año. Complete el autodiagnóstico para revisarlo con Maykel.`);
   };
@@ -398,7 +400,7 @@ export default function App() {
               El Método AGROFLOW™
             </h2>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              No se trata de instalar un programa que nadie usa. Es un método sencillo en cinco pasos para que ninguna oportunidad comercial se quede por el camino.
+              No se trata de instalar un programa que nadie usa. Es un método sencillo en cinco pasos pensado para que se queden menos oportunidades comerciales por el camino.
             </p>
           </div>
 
@@ -700,6 +702,7 @@ export default function App() {
 
           <DiagnosticWizard 
             initialEstimatedLostRevenue={estimatedLostCost} 
+            initialSector={calculatorSector}
             onSubmitSuccess={handleLeadSuccess} 
           />
         </div>

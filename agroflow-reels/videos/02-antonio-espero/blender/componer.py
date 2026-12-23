@@ -1,4 +1,4 @@
-"""Une fondo + personajes, suaviza a 30 fps, añade cámara, hojas y color. Uso: python componer.py [A1,B1...]  -> out/v/<plano>.mp4; sin argumentos monta también ../proyecto/assets/animacion.mp4"""
+"""Une fondo + personajes, suaviza a 30 fps, añade cámara, hojas y color. Uso: python componer.py [A1,B1...]  -> out/v/<plano>.mp4; sin argumentos (o con «unir», solo unir) monta ../proyecto/assets/animacion.mp4"""
 import cv2, glob, math, os, random, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); O = H + '/out'; W, Hh = 1080, 1920; FIN = 36.1
 # plano: inicio, fin, zoom ini, zoom fin, centro del zoom (x, y), temblor
@@ -48,6 +48,6 @@ def plano(k):
         q.stdin.write(grade(a, i, k).astype('u1').tobytes())
     q.stdin.close(); q.wait(); os.remove(base); print(k, n30, flush=True)
 if __name__ == '__main__':
-    ks = sys.argv[1].split(',') if len(sys.argv) > 1 else list(P); [plano(k) for k in ks]
-    if len(sys.argv) < 2 or len(sys.argv) > 2:
+    ks = [] if 'unir' in sys.argv else sys.argv[1].split(',') if len(sys.argv) > 1 else list(P); [plano(k) for k in ks]
+    if len(sys.argv) < 2 or not ks:
         open(O + '/v/lista.txt', 'w').write(''.join(f"file '{k}.mp4'\n" for k in P)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', O + '/v/lista.txt', '-c:v', 'libx264', '-crf', '15', '-preset', 'medium', '-g', '15', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', H + '/../proyecto/assets/animacion.mp4'], check=True)

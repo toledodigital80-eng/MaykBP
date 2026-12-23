@@ -8,3 +8,5 @@ videos/*/animacion/out/
 videos/*/animacion3d/node_modules/
 videos/*/animacion3d/out/
 videos/*/proyecto/assets/animacion.mp4
+videos/*/blender/out/
+videos/*/blender/__pycache__/

@@ -19,7 +19,8 @@ interface SectorDefaults {
 }
 
 // Valores de partida: estimaciones de AGROFLOW, no datos oficiales. El usuario los ajusta con los mandos.
-// Ninguno está verificado en una fuente original.
+// Única referencia comprobada: AEMO (julio 2026) calcula 3.082 €/ha de instalación de riego en olivar intensivo.
+// El punto de partida de riego (10 ha a 2.500 €/ha) queda por debajo y es un supuesto.
 const SECTOR_DEFAULTS: Record<CalculatorSector, SectorDefaults> = {
   maquinaria: {
     label: 'Maquinaria',
@@ -318,7 +319,17 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
               </table>
             </div>
             <p>
-              Los valores de partida son estimaciones de AGROFLOW™, no datos oficiales. También son supuestos el % sin seguimiento y el {RECOVERY_RATE}% recuperable. Ajuste los mandos
+              Los valores de partida son estimaciones de AGROFLOW™, no datos oficiales. Como referencia, el{' '}
+              <a
+                href="https://www.aemo.es/slides/slide/estudio-aemo-2026-294/download"
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                estudio de costes del olivar de AEMO (julio de 2026)
+              </a>{' '}
+              calcula 3.082 €/ha para instalar riego en olivar intensivo; la instalación de partida, 10 ha a 2.500 €/ha, es
+              un supuesto. También son supuestos el % sin seguimiento y el {RECOVERY_RATE}% recuperable. Ajuste los mandos
               con los datos de su empresa. Es una estimación, no una promesa de resultados.
             </p>
           </div>

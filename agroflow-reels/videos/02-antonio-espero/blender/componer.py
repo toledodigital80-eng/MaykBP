@@ -15,7 +15,7 @@ def leaf(im, x, y, s, a, flip, col, blur):
 rng = np.random.default_rng(1); GR = [cv2.resize(rng.normal(0, 1, (Hh // 2 * 2 // 2, W // 2)).astype('f4'), (W, Hh)) for _ in range(6)]
 yy, xx = np.mgrid[0:Hh, 0:W]; VG = (1 - .20 * np.clip(((xx / W - .5) ** 2 * 1.6 + (yy / Hh - .5) ** 2) * 2.2 - .12, 0, 1)).astype('f4')[..., None]
 def grade(a, i, k):
-    a = 1 - (1 - np.clip(a / 255, 0, 1)) ** {'A1': 1.45, 'A2': 1.2, 'C3': 1.15, 'F': 1.15}.get(k, 1.0); l = a.mean(-1, keepdims=True); a = l + (a - l) * 1.10; t = np.array((.965, 1.0, 1.035), 'f4'); a = a * (1 + (t - 1) * (1 if k != 'E' else .5)); a = a + (a * a * (3 - 2 * a) - a) * .22
+    a = 1 - (1 - np.clip(a / 255, 0, 1)) ** {'A1': 1.45, 'A2': 1.2, 'C3': 1.15, 'F': 1.15}.get(k, 1.0); l = a.mean(-1, keepdims=True); a = l + (a - l) * {'A1': .86, 'A2': .95}.get(k, 1.06); t = np.array((.965, 1.0, 1.035), 'f4'); a = a * (1 + (t - 1) * (1 if k != 'E' else .5)); a = a + (a * a * (3 - 2 * a) - a) * .22
     return np.clip((a * VG + GR[i % 6][..., None] * .009) * 255, 0, 255)
 def plano(k):
     t0, t1, z0, z1, cx, cy, tb = P[k]; n30 = round(t1 * 30) - round(t0 * 30); base = f'{O}/v/{k}_b.mp4'

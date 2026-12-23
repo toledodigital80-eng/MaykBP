@@ -27,8 +27,8 @@ jobs:
       - run: npm run lint
       - run: npm run build
         env:
-          VITE_FORMSPREE_ENDPOINT: ${{ vars.VITE_FORMSPREE_ENDPOINT }}
-          # No es secreta: acaba en el JS público. La variable de GitHub, si existe, tiene prioridad.
+          # No son secretas: acaban en el JS público. Las variables de GitHub, si existen, tienen prioridad.
+          VITE_FORMSPREE_ENDPOINT: ${{ vars.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xdezpplj' }}
           VITE_AIRTABLE_WEBHOOK_URL: ${{ vars.VITE_AIRTABLE_WEBHOOK_URL || 'https://hooks.airtable.com/workflows/v1/genericWebhook/appXyHBvh2D87qmQE/wfle3Jdu3AsN17hrN/wtrMJE4aeB9zT2T7S' }}
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -214,7 +214,7 @@ export default function App() {
                 </span>
               </h1>
               <p className="text-slate-300 text-base md:text-lg max-w-xl leading-relaxed">
-                Soy {TITULAR.nombre}, Ingeniero Agrónomo especializado en marketing digital e IA. Ayudo a empresas de maquinaria, distribución, fitosanitarios, biofertilizantes y riego a <strong>generar más oportunidades comerciales</strong> con sistemas de captación, seguimiento, automatización e inteligencia artificial, sin complicar el trabajo de sus comerciales.
+                Soy {TITULAR.nombre}, especialista en marketing digital e IA para el sector agrícola. Ayudo a empresas de maquinaria, distribución, fitosanitarios, biofertilizantes y riego a <strong>generar más oportunidades comerciales</strong> con sistemas de captación, seguimiento, automatización e inteligencia artificial, sin complicar el trabajo de sus comerciales.
               </p>
             </div>
 
@@ -644,7 +644,7 @@ export default function App() {
               {
                 step: 'Paso 1',
                 title: 'Autodiagnóstico',
-                desc: `Responda el autodiagnóstico de abajo. ${TITULAR.nombre}, Ingeniero Agrónomo, revisará personalmente sus respuestas.`,
+                desc: `Responda el autodiagnóstico de abajo. ${TITULAR.nombre} revisará personalmente sus respuestas.`,
                 detail: 'Duración: 2 minutos.'
               },
               {
@@ -778,7 +778,7 @@ export default function App() {
               ¿Sus ventas dependen de la memoria de su equipo?
             </h2>
             <p className="text-slate-300 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-              Reserve su Diagnóstico Comercial Agro Gratuito de 30-45 minutos con {TITULAR.nombre}, Ingeniero Agrónomo, y descubra dónde se le escapan las oportunidades esta campaña.
+              Reserve su Diagnóstico Comercial Agro Gratuito de 30-45 minutos con {TITULAR.nombre} y descubra dónde se le escapan las oportunidades esta campaña.
             </p>
           </div>
 
@@ -822,7 +822,7 @@ export default function App() {
               AGROFLOW<span className="text-agro-500 font-bold">™</span>
             </span>
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Sistemas de captación, seguimiento, automatización e IA para empresas agrícolas en España. Por {TITULAR.nombre}, Ingeniero Agrónomo.
+              Sistemas de captación, seguimiento, automatización e IA para empresas agrícolas en España. Por {TITULAR.nombre}.
             </p>
             <p className="text-xs text-slate-400">
               <a href={`mailto:${TITULAR.email}`} className="hover:text-white">{TITULAR.email}</a>

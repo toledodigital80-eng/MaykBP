@@ -539,7 +539,7 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialS
                       Hola <strong>{name}</strong>, hemos registrado su autoevaluación comercial de la empresa <strong>{company}</strong> con una puntuación de ({scoreSum}/{maxScore}).
                     </p>
                     <p className="text-slate-600 max-w-lg mx-auto text-sm">
-                      {TITULAR.nombre}, Ingeniero Agrónomo, revisará sus respuestas y le contactará en menos de 24 horas laborables al teléfono <strong>{phone}</strong> (o al correo {email}) para concretar el día y la hora de la videollamada de diagnóstico.
+                      {TITULAR.nombre} revisará sus respuestas y le contactará en menos de 24 horas laborables al teléfono <strong>{phone}</strong> (o al correo {email}) para concretar el día y la hora de la videollamada de diagnóstico.
                     </p>
                   </div>
                   <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl max-w-sm mx-auto text-xs text-slate-500">

@@ -12,5 +12,5 @@ export const TITULAR = {
   marca: 'AGROFLOW™',
   actividad: 'Consultoría comercial y automatización de procesos de venta para empresas del sector agrícola',
   web: 'https://www.agroflowes.com/',
-  ultimaActualizacion: '18 de octubre de 2026',
+  ultimaActualizacion: '22 de diciembre de 2026',
 };

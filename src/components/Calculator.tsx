@@ -19,8 +19,7 @@ interface SectorDefaults {
 }
 
 // Valores de partida: estimaciones de AGROFLOW, no datos oficiales. El usuario los ajusta con los mandos.
-// Solo el coste por hectárea de riego se apoya en referencias públicas (AEMO 2026 y Junta de Extremadura 2025);
-// las 10 ha de la instalación tipo son un supuesto.
+// Ninguno está verificado en una fuente original.
 const SECTOR_DEFAULTS: Record<CalculatorSector, SectorDefaults> = {
   maquinaria: {
     label: 'Maquinaria',
@@ -319,9 +318,7 @@ export default function Calculator({ onActionClick }: CalculatorProps) {
               </table>
             </div>
             <p>
-              Los valores de partida son estimaciones de AGROFLOW™, no datos oficiales. Solo el coste por hectárea de
-              riego se apoya en referencias públicas (AEMO 2026 y Junta de Extremadura 2025); la superficie de 10 ha es un
-              supuesto. También son supuestos el % sin seguimiento y el {RECOVERY_RATE}% recuperable. Ajuste los mandos
+              Los valores de partida son estimaciones de AGROFLOW™, no datos oficiales. También son supuestos el % sin seguimiento y el {RECOVERY_RATE}% recuperable. Ajuste los mandos
               con los datos de su empresa. Es una estimación, no una promesa de resultados.
             </p>
           </div>

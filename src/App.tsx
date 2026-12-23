@@ -31,7 +31,7 @@ import {
 } from 'lucide-react';
 
 import { BENEFITS, CASE_STUDIES, FAQS } from './data';
-import { LeadSubmission } from './types';
+import { LeadSubmission, CompanySector } from './types';
 import Calculator from './components/Calculator';
 import DiagnosticWizard from './components/DiagnosticWizard';
 import AgroflowDashboardPreview from './components/AgroflowDashboardPreview';
@@ -43,6 +43,7 @@ import heroImage from './assets/images/agroflow_hero_banner_1779466437412.png';
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [estimatedLostCost, setEstimatedLostCost] = useState<number | undefined>(undefined);
+  const [calculatorSector, setCalculatorSector] = useState<CompanySector | undefined>(undefined);
   const [activeTabCase, setActiveTabCase] = useState<string>('c1');
   const [activeFaq, setActiveFaq] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -82,8 +83,9 @@ export default function App() {
     setMobileMenuOpen(false);
   };
 
-  const handleCalculatorAction = (lostVal: number) => {
+  const handleCalculatorAction = (lostVal: number, sector: CompanySector) => {
     setEstimatedLostCost(lostVal);
+    setCalculatorSector(sector);
     scrollToSection('autodiagnostico');
     showToast(`Estimación: ${lostVal.toLocaleString('es-ES')} € al año. Complete el autodiagnóstico para revisarlo con Maykel.`);
   };
@@ -212,7 +214,7 @@ export default function App() {
                 </span>
               </h1>
               <p className="text-slate-300 text-base md:text-lg max-w-xl leading-relaxed">
-                Soy {TITULAR.nombre}, Ingeniero Agrónomo especializado en marketing digital e IA. Ayudo a empresas de maquinaria, distribución, fitosanitarios, biofertilizantes y riego a <strong>generar más oportunidades comerciales</strong> con sistemas de captación, seguimiento, automatización e inteligencia artificial, sin complicar el trabajo de sus comerciales.
+                Soy {TITULAR.nombre}, especialista en marketing digital e IA para el sector agrícola. Ayudo a empresas de maquinaria, distribución, fitosanitarios, biofertilizantes y riego a <strong>generar más oportunidades comerciales</strong> con sistemas de captación, seguimiento, automatización e inteligencia artificial, sin complicar el trabajo de sus comerciales.
               </p>
             </div>
 
@@ -398,7 +400,7 @@ export default function App() {
               El Método AGROFLOW™
             </h2>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              No se trata de instalar un programa que nadie usa. Es un método sencillo en cinco pasos para que ninguna oportunidad comercial se quede por el camino.
+              No se trata de instalar un programa que nadie usa. Es un método sencillo en cinco pasos pensado para que se queden menos oportunidades comerciales por el camino.
             </p>
           </div>
 
@@ -642,7 +644,7 @@ export default function App() {
               {
                 step: 'Paso 1',
                 title: 'Autodiagnóstico',
-                desc: `Responda el autodiagnóstico de abajo. ${TITULAR.nombre}, Ingeniero Agrónomo, revisará personalmente sus respuestas.`,
+                desc: `Responda el autodiagnóstico de abajo. ${TITULAR.nombre} revisará personalmente sus respuestas.`,
                 detail: 'Duración: 2 minutos.'
               },
               {
@@ -700,6 +702,7 @@ export default function App() {
 
           <DiagnosticWizard 
             initialEstimatedLostRevenue={estimatedLostCost} 
+            initialSector={calculatorSector}
             onSubmitSuccess={handleLeadSuccess} 
           />
         </div>
@@ -775,7 +778,7 @@ export default function App() {
               ¿Sus ventas dependen de la memoria de su equipo?
             </h2>
             <p className="text-slate-300 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-              Reserve su Diagnóstico Comercial Agro Gratuito de 30-45 minutos con {TITULAR.nombre}, Ingeniero Agrónomo, y descubra dónde se le escapan las oportunidades esta campaña.
+              Reserve su Diagnóstico Comercial Agro Gratuito de 30-45 minutos con {TITULAR.nombre} y descubra dónde se le escapan las oportunidades esta campaña.
             </p>
           </div>
 
@@ -819,7 +822,7 @@ export default function App() {
               AGROFLOW<span className="text-agro-500 font-bold">™</span>
             </span>
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Sistemas de captación, seguimiento, automatización e IA para empresas agrícolas en España. Por {TITULAR.nombre}, Ingeniero Agrónomo.
+              Sistemas de captación, seguimiento, automatización e IA para empresas agrícolas en España. Por {TITULAR.nombre}.
             </p>
             <p className="text-xs text-slate-400">
               <a href={`mailto:${TITULAR.email}`} className="hover:text-white">{TITULAR.email}</a>

@@ -20,7 +20,7 @@ export default function AgroflowDashboardPreview() {
   const pipelineStages = [
     { name: 'Nueva solicitud (Ferias / Web / Llamadas)', count: automationActive ? 12 : 28, value: (automationActive ? 12 : 28) * avgDealValue, color: 'bg-indigo-500' },
     { name: 'Estudio Técnico / Presupuesto enviado', count: automationActive ? 25 : 39, value: (automationActive ? 25 : 39) * avgDealValue, color: 'bg-amber-500' },
-    { name: 'Seguimiento Automático Activo', count: automationActive ? 43 : 0, value: (automationActive ? 43 : 0) * avgDealValue, color: 'bg-emerald-500 animate-pulse' },
+    { name: 'Seguimiento Automático Activo', count: automationActive ? 27 : 0, value: (automationActive ? 27 : 0) * avgDealValue, color: 'bg-emerald-500 animate-pulse' },
     { name: 'Negociación / Cierre', count: automationActive ? 16 : 29, value: (automationActive ? 16 : 29) * avgDealValue, color: 'bg-agro-650' },
     { name: 'Cerrado - Ganado', count: closedDeals, value: closedValue, color: 'bg-emerald-600 font-bold' },
   ];
@@ -82,28 +82,28 @@ export default function AgroflowDashboardPreview() {
             <div className="text-2xl font-black font-display text-emerald-400 mt-1 flex items-baseline gap-1">
               <span>{closedDeals}</span>
               {automationActive && (
-                <span className="text-xs text-emerald-400 font-semibold">(+{rescuedDeals} rescatados)</span>
+                <span className="text-xs text-emerald-400 font-semibold">(+{rescuedDeals} en el ejemplo)</span>
               )}
             </div>
             <span className="text-[10px] text-slate-400 mt-1 block">Tasa conversión: <b className="text-white">{conversionRate}%</b></span>
           </div>
 
           <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase font-bold">Facturación protegida</span>
+            <span className="text-[10px] font-mono text-slate-400 block uppercase font-bold">Importe aceptado</span>
             <div className="text-2xl font-black font-display text-white mt-1">
               {closedValue.toLocaleString('es-ES')} €
             </div>
             <span className="text-[10px] text-emerald-400 mt-1 block font-mono">
-              {automationActive ? `+${(rescuedDeals * avgDealValue).toLocaleString('es-ES')} € recuperados` : 'Esperando activación'}
+              {automationActive ? `+${(rescuedDeals * avgDealValue).toLocaleString('es-ES')} € en el ejemplo` : 'Esperando activación'}
             </span>
           </div>
 
           <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase font-bold">Eficiencia del comercial</span>
+            <span className="text-[10px] font-mono text-slate-400 block uppercase font-bold">Sin segundo contacto</span>
             <div className="text-2xl font-black font-display text-amber-400 mt-1">
-              {automationActive ? '94%' : '48%'}
+              {automationActive ? 0 : 14}
             </div>
-            <span className="text-[10px] text-slate-400 mt-1 block">Tasa de respuesta a ofertas</span>
+            <span className="text-[10px] text-slate-400 mt-1 block">Presupuestos del ejemplo</span>
           </div>
         </div>
 
@@ -156,14 +156,16 @@ export default function AgroflowDashboardPreview() {
             </h5>
 
             <div className="space-y-3.5 text-xs">
-              <div className="border-l-2 border-emerald-500 pl-3 py-0.5 space-y-1">
+              <div className={`border-l-2 ${automationActive ? 'border-emerald-500' : 'border-slate-700'} pl-3 py-0.5 space-y-1`}>
                 <div className="flex justify-between text-[10px] text-slate-400 font-mono">
                   <span>Suministros Huesca</span>
                   <span>Hace 5 min</span>
                 </div>
-                <p className="text-slate-200 font-medium">WhatsApp automático de seguimiento entregado.</p>
+                <p className="text-slate-200 font-medium">
+                  {automationActive ? 'WhatsApp de seguimiento enviado.' : 'Llamada anotada a mano, sin fecha de seguimiento.'}
+                </p>
                 <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-bold font-mono">
-                  RESIDUAL SALVADO
+                  {automationActive ? 'CON SEGUIMIENTO' : 'SIN AVISO'}
                 </span>
               </div>
 
@@ -215,8 +217,8 @@ export default function AgroflowDashboardPreview() {
               </div>
               <p className="text-[11px] text-slate-300 leading-normal">
                 {automationActive 
-                  ? "Flujos óptimos. El 100% de la fuerza comercial tiene agendado su contacto semanal obligatorio sin despistes."
-                  : "Detectada fuga sistemática: 14 presupuestos cerrarán el mes sin que ningún comercial intente un segundo contacto por saturación diaria."}
+                  ? "En este ejemplo, cada presupuesto abierto tiene un contacto agendado."
+                  : "En este ejemplo, 14 presupuestos cerrarán el mes sin un segundo contacto."}
               </p>
             </div>
           </div>
@@ -225,9 +227,9 @@ export default function AgroflowDashboardPreview() {
 
       {/* Control explanation for users */}
       <div className="bg-slate-950 px-5 py-3 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
-        <span>Diseño de control exclusivo AGROFLOW™</span>
+        <span>Cifras inventadas para mostrar el panel: no son resultados de clientes ni una previsión.</span>
         <span className="text-emerald-400 font-semibold cursor-pointer select-none" onClick={() => setAutomationActive(!automationActive)}>
-          {automationActive ? '👉 Pulse para simular la pérdida de ventas' : '👉 Active para rescatar oportunidades perdidas'}
+          {automationActive ? '👉 Ver el panel sin seguimiento' : '👉 Ver el panel con seguimiento'}
         </span>
       </div>
     </div>

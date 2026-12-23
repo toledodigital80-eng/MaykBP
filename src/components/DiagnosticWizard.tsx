@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, ChevronLeft, Calendar, Info, ShieldCheck, Milestone, AlertTriangle } from 'lucide-react';
 import { DIAGNOSTIC_QUESTIONS } from '../data';
@@ -8,10 +8,11 @@ import { TITULAR } from '../legal/titular';
 
 interface DiagnosticWizardProps {
   initialEstimatedLostRevenue?: number;
+  initialSector?: CompanySector;
   onSubmitSuccess: (lead: LeadSubmission) => void;
 }
 
-export default function DiagnosticWizard({ initialEstimatedLostRevenue, onSubmitSuccess }: DiagnosticWizardProps) {
+export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialSector, onSubmitSuccess }: DiagnosticWizardProps) {
   const [currentStep, setCurrentStep] = useState<number>(0);
   // Índice de la opción elegida en cada pregunta
   const [answers, setAnswers] = useState<number[]>([]);
@@ -23,6 +24,10 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, onSubmit
   const [phone, setPhone] = useState<string>('');
   const [company, setCompany] = useState<string>('');
   const [sector, setSector] = useState<CompanySector>('maquinaria');
+  // El sector elegido en la calculadora llega ya marcado en el formulario
+  useEffect(() => {
+    if (initialSector) setSector(initialSector);
+  }, [initialSector]);
   const [role, setRole] = useState<string>('Gerente / Socio');
   const [province, setProvince] = useState<string>('');
   const [followUpChannel, setFollowUpChannel] = useState<FollowUpChannel | ''>('');
@@ -78,7 +83,7 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, onSubmit
         title: 'Pérdida Crítica de Oportunidades',
         color: 'text-rose-600 bg-rose-50 border-rose-200',
         barColor: 'bg-red-500',
-        intro: 'Su empresa sufre una fuga continua de facturación. La ausencia de un CRM centrado en el agro y la dependencia del azar o WhatsApps personales de los comerciales hacen que más de la mitad de sus presupuestos presentados queden en el olvido.',
+        intro: 'Su empresa puede estar perdiendo ventas. Sus respuestas indican poco registro y seguimiento, así que es probable que haya presupuestos que se quedan sin respuesta.',
         recommendation: 'Es prioritario unificar el registro comercial de ferias y llamadas dentro del mismo mes para evitar perder oportunidades ya captadas.'
       };
     } else if (scoreSum <= 10) {
@@ -87,8 +92,8 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, onSubmit
         title: 'Riesgo Comercial Moderado',
         color: 'text-amber-700 bg-amber-50 border-amber-200',
         barColor: 'bg-amber-500',
-        intro: 'Tienen un negocio agrícola sólido, pero el proceso comercial depende del esfuerzo manual de cada vendedor. Si un comercial se retira de la empresa o no tiene tiempo para rellenar informes, la trazabilidad del cliente se pierde por completo.',
-        recommendation: 'Le sugerimos estructurar un flujo automático de llamadas de cortesía y centralizar presupuestos para liberar un 30% del papeleo.'
+        intro: 'Tienen un negocio agrícola sólido, pero el proceso comercial depende del esfuerzo manual de cada vendedor. Si un comercial se retira de la empresa o no tiene tiempo para rellenar informes, la trazabilidad del cliente puede perderse.',
+        recommendation: 'Le sugerimos estructurar un flujo automático de llamadas de cortesía y centralizar presupuestos para reducir tareas manuales.'
       };
     } else if (scoreSum <= 16) {
       return {
@@ -96,7 +101,7 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, onSubmit
         title: 'Operación Comercial Estable',
         color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
         barColor: 'bg-emerald-500',
-        intro: 'Sus procesos funcionan y el equipo comercial responde diligentemente. Sin embargo, hay un margen importante de optimización mediante automatizaciones automáticas de presupuestos post-campaña y dashboards en tiempo real para gerencia.',
+        intro: 'Sus procesos funcionan y el equipo comercial responde diligentemente. Sin embargo, hay un margen importante de optimización mediante automatizaciones de presupuestos post-campaña y dashboards en tiempo real para gerencia.',
         recommendation: 'Un panel de ventas agro automatizado le daría mayor poder de previsibilidad y control sobre los presupuestos pendientes.'
       };
     } else {
@@ -534,7 +539,7 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, onSubmit
                       Hola <strong>{name}</strong>, hemos registrado su autoevaluación comercial de la empresa <strong>{company}</strong> con una puntuación de ({scoreSum}/{maxScore}).
                     </p>
                     <p className="text-slate-600 max-w-lg mx-auto text-sm">
-                      {TITULAR.nombre}, Ingeniero Agrónomo, revisará sus respuestas y le contactará en menos de 24 horas laborables al teléfono <strong>{phone}</strong> (o al correo {email}) para concretar el día y la hora de la videollamada de diagnóstico.
+                      {TITULAR.nombre} revisará sus respuestas y le contactará en menos de 24 horas laborables al teléfono <strong>{phone}</strong> (o al correo {email}) para concretar el día y la hora de la videollamada de diagnóstico.
                     </p>
                   </div>
                   <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl max-w-sm mx-auto text-xs text-slate-500">

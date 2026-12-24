@@ -35,6 +35,10 @@ def color(a, i, k):
     g = des(np.clip(a - 165, 0, 90), 26, 4); a = a + g * .42; b = cv2.GaussianBlur(a, (0, 0), 1.3); a = np.clip(a + (a - b) * .45, 0, 255) / 255; e = LUZ.get(k, 1)
     if e != 1: a = 1 - cv2.pow(1 - np.clip(a, 0, .9999), e)
     l = a.mean(-1, keepdims=True); a = l + (a - l) * 1.0; a = a * (1 + (np.array((.965, 1.0, 1.025), 'f4') - 1) * np.clip(l * 1.6, 0, 1)); a = np.clip(a, 0, 1); a = a + (a * a * (3 - 2 * a) - a) * .16; return np.clip((a * VG + GR[i % 7][..., None] * (.013 - .006 * l)) * 255, 0, 255).astype('u1')
+def tez(c):
+    """Piel algo menos anaranjada: solo toca los tonos carne de la capa de personajes (premultiplicada)."""
+    x = c[..., :3]; h = cv2.cvtColor(np.clip(x / 255, 0, 1).astype('f4'), cv2.COLOR_BGR2HSV); w = (np.clip((16 - np.abs(h[..., 0] - 20)) / 9, 0, 1) * np.clip((h[..., 1] - .12) / .15, 0, 1))[..., None]; l = (x @ np.array((.0722, .7152, .2126), 'f4'))[..., None]
+    c[..., :3] = np.clip(l + (x - l) * (1 - .10 * w) + l * w * np.array((.0084, -.0021, .0014), 'f4'), 0, 255); return c
 class Plano:
     def __init__(s, k, prueba=False):
         s.k = k; s.t0, s.t1, *s.z = P[k]; s.n = round(s.t1 * 30) - round(s.t0 * 30); r = random.Random(k)
@@ -61,7 +65,7 @@ class Plano:
             if w > 0: a, c0 = s._placa(j); b = cv2.remap(a, Xv * a.shape[1] - .5, Yv * a.shape[0] - .5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); r = r + (b + (S - (c0 if c0 is not None else S)) * (1 - al)) * w
         return np.clip(r, 0, 255)
     def _capa(s, j):
-        if j not in s.cc: a = rd(s.cp[j], cv2.IMREAD_UNCHANGED).astype('f4'); a[..., :3] *= a[..., 3:] / 255; h = cv2.GaussianBlur(a[..., 3], (0, 0), 1.7) / 255; h = np.clip(5 * h * (1 - h), 0, 1)[..., None]; a = a * (1 - h) + cv2.GaussianBlur(a, (0, 0), .85) * h; s.cc = {q: v for q, v in s.cc.items() if abs(q - j) <= 5}; s.cc[j] = a      # color premultiplicado: sin halos
+        if j not in s.cc: a = rd(s.cp[j], cv2.IMREAD_UNCHANGED).astype('f4'); a[..., :3] *= a[..., 3:] / 255; a = tez(a); h = cv2.GaussianBlur(a[..., 3], (0, 0), 1.7) / 255; h = np.clip(5 * h * (1 - h), 0, 1)[..., None]; a = a * (1 - h) + cv2.GaussianBlur(a, (0, 0), .85) * h; s.cc = {q: v for q, v in s.cc.items() if abs(q - j) <= 5}; s.cc[j] = a      # color premultiplicado: sin halos
         return s.cc[j]
     def capa(s, i):
         """Capa de personajes en i; entre dos calculados casi iguales, interpola con flujo óptico."""

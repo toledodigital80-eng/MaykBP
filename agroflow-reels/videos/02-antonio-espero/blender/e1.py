@@ -1,4 +1,4 @@
-"""Plano de la oficina (E1): python e1.py foto [i...] | serie [parte/total]"""
+"""Plano de la oficina (E1): python e1.py foto [i...] | serie [inicio/paso] [fin]"""
 import sys, os, math, time; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bpy; from mathutils import Vector; import oficina as O
 OUT = os.environ.get('SALIDA', HERE + '/out'); ESC = float(os.environ.get('ESC', '1')); SPP = int(os.environ.get('SPP', '0'))
@@ -11,7 +11,7 @@ def reloj():
     from bpy_extras.object_utils import world_to_camera_view as v; bpy.context.view_layer.update(); q = [v(S, cam, est.agujas[0].parent.matrix_world @ Vector((x, y, z))) for x in (-.085, .085) for y in (-.03, .04) for z in (-.09, .105)]; return max(min(p.x for p in q) - .02, 0), min(max(p.x for p in q) + .02, 1), max(min(p.y for p in q) - .012, 0), min(max(p.y for p in q) + .012, 1)
 N = 135; DIAS = 3; modo = sys.argv[1]; os.makedirs(OUT + '/e1', exist_ok=True)
 if modo == 'foto': L = [int(x) for x in sys.argv[2:]] or [22, 95]
-else: a, b = (int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/')); L = range(a, N, b)
+else: a, b = (int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/')); L = range(a, int(sys.argv[3]) if len(sys.argv) > 3 else N, b)
 for i in L:
     f = f'{OUT}/foto_e1_{i:03d}.png' if modo == 'foto' else f'{OUT}/e1/{i:04d}.png'
     if modo != 'foto' and os.path.exists(f): continue

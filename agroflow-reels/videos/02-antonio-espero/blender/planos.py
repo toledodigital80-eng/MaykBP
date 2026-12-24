@@ -1,9 +1,9 @@
-"""Los planos del vídeo 2: cámara, luz y actuación. Uso: python planos.py <placa|capa|todo|foto> <plano> [t...]"""
+"""Los planos del vídeo 2: cámara, luz y actuación. Uso: python planos.py <placa|capa|todo|foto|plan> <plano,plano...> [t...]"""
 import sys, os, time, math; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bpy
 from mathutils import Vector, Matrix, noise
 from reparto import *; import finca as F, cielos, cv2
-OUT = os.environ.get('SALIDA', os.path.join(HERE, 'out')); FPS = 15
+OUT = os.environ.get('SALIDA', os.path.join(HERE, 'out')); FPS = 30
 ss = lambda a, b, t: (lambda x: x * x * (3 - 2 * x))(min(max((t - a) / (b - a), 0), 1))
 lerp = lambda a, b, k: tuple(x + (y - x) * k for x, y in zip(a, b))
 wob = lambda t, s, f=.5: noise.noise((t * f, s * 7.3, 1.7))
@@ -23,15 +23,17 @@ CUTS = dict(
   MANOS=dict(t=(21.3, 22.5), H=.36, d=2, az=0, f=-1.10, hc=1.06, sol=(30, -30), hz=(.78, .76, .70), dof=0),
   D3=dict(t=(21.3, 22.5), H=2.05, d=4.6, az=0, f=.47, hc=1.35, sol=(30, -30), hz=(0.66, 0.74, 0.8), dof=9, sujeto=(.05, 0)),
   D4=dict(t=(22.5, 23.7), H=1.15, d=2.9, az=60, f=.505, hc=1.52, sol=(30, 5), hz=(0.66, 0.74, 0.8), dof=5.6, sujeto=(-.34, 0)),
-  F=dict(t=(28.2, 36.1), H=2.9, d=5.5, az=180, f=.665, hc=1.35, sol=(6, 4), hz=(1.0, 0.6, 0.32), dof=0, st=.15, luz=1.15),
+  F=dict(t=(28.2, 36.1), H=2.9, d=5.5, az=180, f=.665, hc=1.35, sol=(6, 4), hz=(.66, .36, .30), hs=.40, dof=0, st=.17, luz=1.25, rel=.32),
 )
 def base_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True); W = F.finca(); S = bpy.context.scene; r = S.render
-    r.engine = 'CYCLES'; c = S.cycles; c.device = 'CPU'; c.use_denoising = True; c.max_bounces = 5; c.transparent_max_bounces = 12; c.sample_clamp_indirect = 4; r.use_persistent_data = True; c.caustics_reflective = c.caustics_refractive = False
+    r.engine = 'CYCLES'; c = S.cycles; c.device = 'CPU'; c.use_light_tree = False; c.use_denoising = True; c.max_bounces = 4; c.transparent_max_bounces = 12; c.sample_clamp_indirect = 4; r.use_persistent_data = True; c.caustics_reflective = c.caustics_refractive = False
     S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = .55
     ca = bpy.data.cameras.new('c'); W['cam'] = bpy.data.objects.new('c', ca); S.collection.objects.link(W['cam']); S.camera = W['cam']; ca.sensor_fit = 'VERTICAL'; ca.sensor_height = 36; ca.clip_end = 3000; ca.clip_start = .05
     a = W["a"] = antonio(); c = W['c'] = comercial(); W['tel'], W['pant'], W['pb'], W['pnt'] = movil(); W['pb'].inputs['Emission Color'].default_value = (.55, .75, .60, 1)
     pant_tex(W); m, _, b = mat('mostaza', Roughness=.55); b.inputs['Base Color'].default_value = (.62, .33, .03, 1); W['carp'] = box('carpeta', (.235, .022, .32), m, .003); W['toma'], W['vol'], _ = F.toma((-.06, -.50))
+    l = bpy.data.lights.new('relleno', 'AREA'); l.size = 1.3; o = W['rell'] = bpy.data.objects.new('relleno', l); S.collection.objects.link(o); o.visible_camera = False; bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
+    for o in [a.rig, c.rig, W['tel'], W['carp']] + a.objs2 + c.objs2: o.rotation_mode = 'QUATERNION'
     return W
 def pant_tex(W):
     """Pantalla sin texto: conversación con el último mensaje sin respuesta."""
@@ -49,6 +51,8 @@ def camara(W, P, who):
     e = who.H['eye_l'].z; H, d = P['H'], P['d']; az = math.radians(P['az']); X, Y = P.get('sujeto', (0, 0)); cam = W['cam']; c = cam.data
     cam.location = (X + math.sin(az) * d, Y - math.cos(az) * d, P['hc']); cam.rotation_euler = (math.pi / 2, 0, az); c.lens = 36 * d / H; c.shift_y = (e - P['hc']) / H - .5 + P['f']; c.shift_x = P.get('sx', 0)
     c.dof.use_dof = bool(P['dof']); c.dof.focus_distance = d - .1; c.dof.aperture_fstop = P['dof'] or 8
+    # relleno suave junto a la cámara, por el lado contrario al sol: abre la sombra de la visera
+    sd = -1 if math.sin(math.radians(P['sol'][1] - P['az'])) > 0 else 1; r = Vector((math.cos(az), math.sin(az), 0)); q = cam.location + r * (.58 * d * sd) + Vector((0, 0, .20 * d)); W['rell'].location = q; W['rell'].rotation_euler = (q - Vector((X, Y, e - .1))).to_track_quat('Z', 'Y').to_euler(); W['rell'].data.size = .13 * d; W['rell'].data.energy = P.get('rel', .55) * math.pi * d * d; W['rell'].data.color = (1, .97, .93)
 def stand(p, sway=0, t=0, w=.115, drop=.012, yaw=0):
     """Postura de pie con peso y respiración."""
     br = math.sin(t * 1.9 + len(p.name)); p.solve(Matrix.Translation((sway, 0, -drop)))
@@ -104,7 +108,7 @@ def actua(W, k, t):
         hz = c.H['hand_l'].z - .15; c.hand('r', (-.27, -.05 - .20 * sw, hz + .05 * abs(sw)), (0, -.3 - .2 * sw, -1), (1, .1, 0), (-.4, .9, -.3), (.2, .3, .35, .4, .45)); c.hand('l', (.215, -.17 + .02 * sw, hz + .19), (-.25, -.75, -.62), (-1, 0, .1), (.5, .9, -.5), (.3, .75, .75, .8, .8)); carp = 'l'
         c.face = dict(sonrisa=.55, parpado=blink(t, 18.9, 19.7)); cw = Matrix.Translation((.05, y, F.ground_h(.05, y)))
     elif k == 'D2':
-        A_ = True; stand(a, 0, t); s = ss(.05, .3, u); f = ss(.55, .95, u); cabeza(a, 14 - 16 * s, 3 * f, -12 + 16 * s + n(3, 2)); a.look(4 * s, -8 + 8 * s); a.face = dict(sorpresa=.9 * s * (1 - f * .8), abre=.45 * s * (1 - f), sonrisa=.75 * f, triste=.7 * (1 - s), parpado=blink(t, 20.75)); reposo(a, t)
+        A_ = True; stand(a, 0, t); s = ss(.05, .3, u); f = ss(.55, .95, u); cabeza(a, 14 - 16 * s, 3 * f, -12 + 16 * s + n(3, 2)); a.look(4 * s, -8 + 8 * s); a.face = dict(sorpresa=1.0 * s * (1 - f * .65), abre=.26 * s * (1 - f), o=.30 * s * (1 - f), sonrisa=.12 * s + .73 * f, triste=.7 * (1 - s), parpado=blink(t, 20.24, 21.12)); reposo(a, t)
     elif k in ('D3', 'D4', 'MANOS'):
         A_ = C_ = True; gap = .43; aw = Matrix.Translation((-gap, 0, 0)) @ Matrix.Rotation(math.radians(90 - 14), 4, 'Z'); cw = Matrix.Translation((gap, 0, 0)) @ Matrix.Rotation(math.radians(-90 + 14), 4, 'Z')
         r = ss(-.1, .42, u) if k == 'D3' else 1; sh = math.sin((t - 21.75) * 11) * .028 * ss(21.75, 21.9, t) * (1 - .45 * ss(23.0, 23.6, t)); zc = 1.04 + sh
@@ -138,15 +142,15 @@ def luz(P, t=0):
     u = min(max((t - 13.0) / 2.5, 0), 1); F.ON['otono'].outputs[0].default_value = .5 * u; f = (u * 2 + .12) % 1; dia = f / .68
     if dia < 1: e = math.sin(dia * math.pi); w = 1 - e; F.cielo(5 + 45 * e, -75 + 150 * dia, hz=(.74 + .2 * w, .74 - .1 * w, .72 - .3 * w), strength=.05 + .07 * min(1, e * 2.5), hs=.12 + .43 * min(1, e * 2), sun=min(1, .15 + e * 2))
     else:
-        n = math.sin((f - .68) / .32 * math.pi); F.cielo(38, 30, hz=(.10, .15, .30), strength=.022, hs=.08); so = F.ON['sol'].data; so.color = (.45, .62, 1); so.energy = .3 + .5 * n
+        n = math.sin((f - .68) / .32 * math.pi); F.cielo(38, 30, hz=(.10, .15, .30), strength=.050, hs=.13); so = F.ON['sol'].data; so.color = (.42, .60, 1); so.energy = .8 + 1.5 * n
 P_ = dict(suelo=True); AG = dict(incl=32, largo=.068, sep=.019, alto=0, dedos=[(10, 14, 22), (16, 44, 34), (18, 48, 36), (20, 50, 38), (22, 50, 38)])
 def entorno(W, modo):
-    """placa: solo el paisaje. capa: solo personajes con recorte; el suelo recoge sus sombras."""
-    capa = modo == 'capa'; S = bpy.context.scene; S.render.film_transparent = True; pis = capa and P_['suelo']
+    """placa: solo el paisaje, con el cielo liso. capa: solo personajes con recorte; en D1 el suelo recoge sus sombras."""
+    capa = modo == 'capa'; S = bpy.context.scene; S.render.film_transparent = capa; S.render.use_border = capa; pis = capa and P_['suelo']; W['rell'].hide_render = not capa
     for g in (W['suelo'], W['lejos']): g.is_shadow_catcher = pis; g.is_holdout = capa and not pis
     for o in W['arb'].objects: o.is_holdout = capa; o.visible_camera = not capa
     for o in W['det'].objects: o.is_holdout = capa; o.visible_camera = not capa or pis; o.hide_render = capa and not pis or o in W['caidas'] and not P_.get('oto')
-    W['colinas'].is_holdout = capa; W['colinas'].hide_render = capa; [setattr(o, 'hide_render', True) for o in W['arb'].objects if P_['suelo'] and capa]; c = S.cycles; c.use_adaptive_sampling = True; c.adaptive_threshold = .08 if capa else .015; c.adaptive_min_samples = 8
+    W['colinas'].is_holdout = capa; W['colinas'].hide_render = capa; [setattr(o, 'hide_render', True) for o in W['arb'].objects if P_['suelo'] and capa]; c = S.cycles; c.use_adaptive_sampling = not capa; c.adaptive_threshold = .015
 def limpia(W, P):
     """Quita los árboles que se cruzan entre la cámara y el personaje."""
     cam = W['cam'].location; X, Y = P.get('sujeto', (0, 0)); d = Vector((X - cam.x, Y - cam.y)); L = d.length; d /= L
@@ -156,33 +160,98 @@ def limpia(W, P):
     el, sa = (math.radians(x) for x in P['sol']); d = Vector((math.sin(sa), -math.cos(sa)))
     for ix, iy, a, b in W['trees']:
         q = Vector((a.location.x - X, a.location.y - Y)); s = q.dot(d); lat = (q - d * s).length; tapa = s > -1 and s * math.tan(el) < 5 and lat < 2.7; a.visible_shadow = b.visible_shadow = not tapa
-def render(f, sz, spp): S = bpy.context.scene; S.render.resolution_x, S.render.resolution_y = sz; S.cycles.samples = spp; S.render.image_settings.color_mode = 'RGBA' if S.render.film_transparent else 'RGB'; S.render.filepath = f; t = time.time(); bpy.ops.render.render(write_still=True); print(os.path.basename(f), round(time.time() - t, 1), 's', flush=True)
+def render(f, sz, spp):
+    S = bpy.context.scene; S.render.resolution_x, S.render.resolution_y = sz; S.cycles.samples = spp; S.render.image_settings.color_mode = 'RGBA' if S.render.film_transparent else 'RGB'; t = time.time(); tmp = f + f'.{os.getpid()}.png'; S.render.filepath = tmp; bpy.ops.render.render(write_still=True); os.replace(tmp, f); print(os.path.basename(f), round(time.time() - t, 1), 's', flush=True)
+
+# ---------- movimiento ----------
+nfr = lambda k: round(CUTS[k]['t'][1] * 30) - round(CUTS[k]['t'][0] * 30)
+GE = dict(parpado=.010, abre=.020, o=.008, e=.008, sonrisa=.008, sorpresa=.006, cenio=.004, triste=.005, aprieta=.004)
+def marcas(W, todo=False):
+    """Puntos del mundo que delatan el movimiento de quien está en escena, y su gesto."""
+    q, g = [], {}
+    for p in (W['a'], W['c']):
+        if p.bodyo.hide_render: continue
+        w = p.world; e = p.H['eye_l']; h = p.D('head'); bs = p.order if todo else ('hand_l', 'hand_r', 'lowerarm_l', 'lowerarm_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'head', 'neck_01'); q += [w @ (p.D(b) @ p.H[b]) for b in bs if not b.startswith(('eye', 'Root'))] + [w @ (p.D(b) @ p.T[b]) for sd in 'lr' for b in (f'middle_03_{sd}', f'thumb_03_{sd}', f'pinky_03_{sd}')]
+        q += [w @ (h @ Vector(v)) for v in ((e.x, e.y - .03, e.z), (-e.x, e.y - .03, e.z), (0, e.y - .10, e.z + .06), (0, e.y + .08, e.z + .14))]; g.update({(p.name, x): p.face.get(x, 0) * v for x, v in GE.items()}); g.update({(p.name, 'ojo', i): .012 * x for i, x in enumerate(p.Q.get('eye_l', Matrix.Identity(3)).to_euler())})
+    return q, g
+def plan(W, k):
+    """Qué fotogramas (a 30 fps) se calculan: todos donde hay movimiento; donde casi no lo hay, uno de cada 2 o 4."""
+    P = CUTS[k]; n = nfr(k); mv = []; a = None
+    for i in range(n):
+        actua(W, k, P['t'][0] + i / 30); b = marcas(W)
+        if a: mv.append(max(max((x - y).length for x, y in zip(a[0], b[0])), sum(abs(a[1][z] - b[1][z]) for z in b[1])) * 1920 / P['H'])
+        a = b
+    L = [0]
+    while L[-1] < n - 1: i = L[-1]; L.append(i + next(x for x in (4, 2, 1) if x == 1 or i + x < n and sum(mv[i:i + x]) <= (4 if x == 4 else 8) and (k != 'C1' or x < 4)))
+    return L, mv + [0]
+def animados(W):
+    """Datos que se mueven y admiten claves: (id, ruta)."""
+    r = []
+    for p in (W['a'], W['c']):
+        if p.bodyo.hide_render: continue
+        r += [(pb, 'rotation_quaternion') for pb in p.rig.pose.bones] + [(o, x) for o in [p.rig] + p.objs2 for x in ('location', 'rotation_quaternion')] + [(b, 'value') for o in p.objs if o.data.shape_keys for b in o.data.shape_keys.key_blocks[1:]]
+    r += [(o, x) for o in (W['tel'], W['carp']) if not o.hide_render for x in ('location', 'rotation_quaternion')]; return r + ([(W['vol'], 'rotation_euler')] if not W['toma'].hide_render else [])
+def claves(W, k, t):
+    """Desenfoque de movimiento real: la pose se anima entre t-1/30 y t+1/30 y el obturador abre a la mitad."""
+    ant = {}
+    for f, tt in ((0, t - 1 / 30), (2, t + 1 / 30)):
+        actua(W, k, tt)
+        for i, (o, x) in enumerate(animados(W)):
+            if x == 'rotation_quaternion':
+                q = getattr(o, x).copy()
+                if i in ant and q.dot(ant[i]) < 0: q.negate(); setattr(o, x, q)
+                ant[i] = q
+            o.keyframe_insert(x, frame=f)
+    actua(W, k, t); S = bpy.context.scene; S.frame_set(1); S.render.use_motion_blur = True; S.render.motion_blur_shutter = .5
+def sin_claves(W):
+    for d in {(o.id_data) for o, x in animados(W)}: d.animation_data_clear()
+    bpy.context.scene.render.use_motion_blur = False
+def borde(W, P):
+    """Solo se calcula el rectángulo que ocupan los personajes (y su sombra en D1)."""
+    cam = W['cam']; az = math.radians(P['az']); r = Vector((math.cos(az), math.sin(az), 0)); fw = Vector((-math.sin(az), math.cos(az), 0)); H, d = P['H'], P['d']; q = [(p, .17) for p in marcas(W, True)[0]]
+    if not W['toma'].hide_render: q += [(Vector((-.06 + x, -.5, z)), .1) for x in (-.2, .2) for z in (0, 1.1)]
+    if P_['suelo']: e, a = (math.radians(x) for x in P['sol']); s = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); q += [(p - s * (p.z / s.z), .2) for p, _ in list(q)]
+    xs, ys = [], []
+    for p, m in q: v = p - cam.location; z = max(v.dot(fw), .3); u = H * z / d; x = v.dot(r) / (u * 9 / 16) + .5 - cam.data.shift_x; y = v.z / u + .5 - cam.data.shift_y; xs += [x - m / u * 16 / 9, x + m / u * 16 / 9]; ys += [y - m / u, y + m / u]
+    R = bpy.context.scene.render; R.border_min_x, R.border_max_x, R.border_min_y, R.border_max_y = max(min(xs), 0), min(max(xs), 1), max(min(ys), 0), min(max(ys), 1)
+def mascara(W, f, sz, spp=48):
+    """Rojo: troncos. Verde: hojas. Azul: cielo. Sin luces, con el mismo desenfoque de cámara; sirve para el cielo y el viento."""
+    S = bpy.context.scene; vl = bpy.context.view_layer; v = S.view_settings; m = bpy.data.materials.get('MASC')
+    if not m:
+        m = bpy.data.materials.new('MASC'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); e = nt.nodes.new('ShaderNodeEmission'); i = nt.nodes.new('ShaderNodeObjectInfo'); nt.links.new(i.outputs['Color'], e.inputs[0]); nt.links.new(e.outputs[0], o.inputs[0])
+        for o in bpy.data.objects: o.color = (0, 0, 0, 1)
+        for _, _, a, b in W['trees']: a.color = (1, 0, 0, 1); b.color = (0, 1, 0, 1)
+    fo = F.ON['fondo'].inputs[0]; ant = v.view_transform, v.look, v.exposure, tuple(fo.default_value); v.look = 'None'; v.view_transform = 'Raw'; v.exposure = 0; fo.default_value = (0, 0, 1, 1); vl.material_override = m; render(f, sz, spp); vl.material_override = None; v.view_transform, v.look, v.exposure = ant[0], ant[1], ant[2]; fo.default_value = ant[3]
 def prepara(W, k): P = CUTS[k]; P_['suelo'] = k == 'D1'; P_['oto'] = .30 if k >= 'C2' else 0; camara(W, P, W['c'] if k == 'D1' else W['a']); luz(P); limpia(W, P); return P
+GRANDE = ('A1', 'C1', 'D1', 'D3', 'F')      # planos abiertos: personajes a 1080x1920; en los cortos sobra con 864x1536
 if __name__ == '__main__':
     modo, ks, ts = sys.argv[1], sys.argv[2].split(','), [float(x) for x in sys.argv[3:]]; W = base_scene(); os.makedirs(OUT, exist_ok=True); esc = float(os.environ.get('ESC', '1')); sz = lambda b: (int(b * 9 * esc) // 2 * 2, int(b * 16 * esc) // 2 * 2); spp = int(os.environ.get('SPP', '0'))
     for k in ks:
-        P = prepara(W, k)
-        ojo = (W['c'] if k == 'D1' else W['a']).H['eye_l'].z
-        if modo == 'foto':
-            for t in ts or [sum(P['t']) / 2]: entorno(W, 'x'); luz(P, t); actua(W, k, t); f = f'{OUT}/foto_{k}_{t:.2f}.png'; render(f, sz(60), spp or 16); cv2.imwrite(f, cielos.pon(cv2.imread(f, cv2.IMREAD_UNCHANGED), k, P, ojo, t).astype("u1"))
-        gente = W['a'].objs + W['c'].objs + W['a'].objs2 + W['c'].objs2 + [W['tel'], W['pant'], W['carp']]
-        if modo in ('placa', 'todo'):
+        P = prepara(W, k); fondo = F.ON['fondo'].inputs[0]; ojo = (W['c'] if k == 'D1' else W['a']).H['eye_l'].z; gente = W['a'].objs + W['c'].objs + W['a'].objs2 + W['c'].objs2 + [W['tel'], W['pant'], W['carp']]; t0 = P['t'][0]; tm = sum(P['t']) / 2; cb = sz(120 if k in GRANDE else 96); pz = sz(132 if k in GRANDE + ('B1',) else 104); L, mv = plan(W, k); open(f'{OUT}/ojo_{k}.txt', 'w').write(str(ojo))
+        if modo == 'plan': print(k, nfr(k), len(L), sum(max(mv[max(i - 1, 0):i + 1]) > 6 for i in L), 'movidos', flush=True); continue
+        if modo == 'foto': L = [min(round((t - t0) * 30), nfr(k) - 1) for t in ts or [tm]]
+        if modo != 'capa':
             entorno(W, 'placa'); limpia(W, P)
             for o in gente: o.visible_camera = False      # invisibles, pero dan sombra
             if k == 'C1':
                 os.makedirs(f'{OUT}/placa_C1', exist_ok=True)
-                for i in range(0, 39, 3):
-                    f = f'{OUT}/placa_C1/{i:04d}.png'
-                    if not os.path.exists(f): t = 13 + i / FPS; luz(P, t); actua(W, k, t); render(f, sz(80), 24)
+                for i in (L if modo == 'foto' else list(range(0, nfr(k), 2)) + [nfr(k) - 1]):
+                    f = f'{OUT}/placa_C1/{i:04d}.png'; t = t0 + i / 30
+                    if not os.path.exists(f): luz(P, t); actua(W, k, t); fondo.default_value = (*cielos.medio(k, P, ojo, t), 1); render(f, sz(80), spp or 12)
             elif not os.path.exists(f'{OUT}/placa_{k}.png'):
-                actua(W, k, sum(P['t']) / 2)
+                actua(W, k, tm); fondo.default_value = (*cielos.medio(k, P, ojo, tm), 1)
                 if k == 'D1': [setattr(o, 'hide_render', True) for o in gente]
-                render(f'{OUT}/placa_{k}.png', sz(120), spp or 64)
+                render(f'{OUT}/placa_{k}.png', pz, spp or 28)
+            if not os.path.exists(f'{OUT}/masc_{k}.png'): mascara(W, f'{OUT}/masc_{k}.png', pz, 28)
             for o in gente: o.visible_camera = True
-        if modo in ('capa', 'todo'):
-            limpia(W, P); entorno(W, 'capa'); paso = 2 if k == 'F' else 1; n = 60 if k == 'F' else round((P['t'][1] - P['t'][0]) * FPS) + 1; os.makedirs(f'{OUT}/capa_{k}', exist_ok=True)
-            for i in range(n):
-                f = f'{OUT}/capa_{k}/{i:04d}.png'; t = P['t'][0] + i * paso / FPS
-                if not os.path.exists(f):
-                    if k == 'C1': luz(P, t)
-                    actua(W, k, t); render(f, sz(72), 12)
+        if modo != 'placa':
+            limpia(W, P); entorno(W, 'capa'); os.makedirs(f'{OUT}/capa_{k}', exist_ok=True); open(f'{OUT}/capa_{k}/lista.txt', 'w').write(' '.join(map(str, L)))
+            for i in L:
+                f = f'{OUT}/capa_{k}/{i:04d}.png'; t = t0 + i / 30
+                if os.path.exists(f): continue
+                if k == 'C1': luz(P, t); x = min(max((t - 13.0) / 2.5, 0), 1); x = (x * 2 + .12) % 1 / .68; W['rell'].data.energy = P.get('rel', .55) * math.pi * P['d'] ** 2 * (.12 + .88 * min(1, 2.4 * math.sin(min(x, 1) * math.pi)))
+                rap = max(mv[max(i - 1, 0):i + 1]) > 6; claves(W, k, t) if rap else actua(W, k, t); borde(W, P); render(f, cb, spp or 8)
+                if rap: sin_claves(W)
+        if modo == 'foto':
+            import componer as Z; Z.O = OUT; pl = Z.Plano(k, True)
+            for i in L: cv2.imwrite(f'{OUT}/foto_{k}_{i:04d}.png', pl.cuadro(i))

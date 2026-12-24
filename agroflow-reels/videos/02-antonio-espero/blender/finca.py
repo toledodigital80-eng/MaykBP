@@ -153,18 +153,18 @@ def finca(seed=3):
     for q in range(2): e = .5; k = .16 + .05 * q; hs.append(mesh_obj(f'caida{q}', [(-e, 0, .02), (-.18, k, .10), (.2, k * .9, .12), (e, 0, .04 + .1 * q), (.2, -k * .9, .10), (-.18, -k, .12), (0, 0, .0)], [(0, 6, 1), (1, 6, 2), (2, 6, 3), (3, 6, 4), (4, 6, 5), (5, 6, 0)], ON['hojasca'], False))
     n = 15000; x, y = g.uniform(-12, 12, n), g.triangular(-20, 1, 28, n); side = np.abs((x % 6) - 3); ok = g.random(n) < np.exp(-(side / 1.7) ** 2) + .10; x, y = x[ok], y[ok]; W['caidas'] = siembra_inst('caidas', hs, np.stack([x, y, H(x, y) + .006], 1), g.uniform(.045, .085, len(x)), det, True, 5)
     # goteros
-    g, nt, b = mat('goma', Roughness=.5); b.inputs['Base Color'].default_value = (.015, .015, .016, 1)
+    g, nt, b = mat('goma', Roughness=.8, Specular_IOR_Level=.2); b.inputs['Base Color'].default_value = (.015, .015, .016, 1)
     for ix in range(-2, 3):
         cu = bpy.data.curves.new('goteo', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .009; cu.materials.append(g); q = cu.splines.new('POLY'); q.points.add(160); X = ix * 6 + 3
         for i, pt in enumerate(q.points): y = -40 + i * .6; x = X + .42 + noise.noise((y * .3, ix, 0)) * .12; pt.co = (x, y, ground_h(x, y) + .02, 1)
         det.objects.link(bpy.data.objects.new('goteo', cu))
     # colinas
     m, nt, b = mat('colina', Roughness=1); c = mix(nt, 'MIX', noise_col(nt, .012, 8, .42, .60, None), (.30, .20, .10), (.050, .072, .030)); c = mix(nt, 'MULTIPLY', noise_col(nt, .16, 4, .50, .56, None), c, (.38, .46, .40)); nt.links.new(c, b.inputs['Base Color']); haze(nt, m, .50)
-    vs = []; NA, NR = 420, 34
+    vs = []; NA, NR = 2600, 44
     for r in range(NR):
-        R = 230 + r * 36
+        R = 230 + r * 27.6
         for a in range(NA + 1):
-            t = a / NA * 2 * math.pi; x, y = math.cos(t) * R, math.sin(t) * R; k = r / (NR - 1); vs.append((x, y, -4 + 74 * k ** 1.15 * (.55 + .95 * noise.fractal((x * .0030, y * .0030, 1), .9, 2.1, 6) + .2)))
+            t = a / NA * 2 * math.pi; x, y = math.cos(t) * R, math.sin(t) * R; k = r / (NR - 1); vs.append((x, y, -4 + 74 * k ** 1.15 * (.55 + .95 * noise.fractal((x * .0030, y * .0030, 1), .9, 2.1, 5) + .2) + k * (1.5 * noise.noise((x * .10, y * .10, 3)) + 1.0 * max(0, noise.noise((x * .33, y * .33, 7))))))      # perfil con matorral
     W['colinas'] = mesh_obj('colinas', vs, [(r * (NA + 1) + a, r * (NA + 1) + a + 1, (r + 1) * (NA + 1) + a + 1, (r + 1) * (NA + 1) + a) for r in range(NR - 1) for a in range(NA)], m)
     W['det'] = det; W['arb'] = arb; return W
 
@@ -190,8 +190,10 @@ def cielo(elev, az, sun=1.0, strength=.12, dust=1.0, hz=(.75, .72, .68), hs=.55)
     """Cielo físico; az = grados, 0 = sol detrás de la cámara que mira a +Y (sol en -Y)."""
     S = bpy.context.scene; w = S.world or bpy.data.worlds.new('cielo'); S.world = w
     if not w.node_tree: w.use_nodes = True
-    nt = w.node_tree; sk = nt.nodes.get('SKY'); bg = next(n for n in nt.nodes if n.type == 'BACKGROUND')
+    nt = w.node_tree; sk = nt.nodes.get('SKY'); bg = nt.nodes.get('LUZ') or next(n for n in nt.nodes if n.type == 'BACKGROUND')
     if not sk:
+        # la cámara ve un color liso (el cielo fotográfico se pone al componer); la luz viene del cielo físico
+        bg.name = 'LUZ'; fo = nt.nodes.new('ShaderNodeBackground'); fo.name = 'FONDO'; lp = nt.nodes.new('ShaderNodeLightPath'); ms = nt.nodes.new('ShaderNodeMixShader'); out = next(n for n in nt.nodes if n.type == 'OUTPUT_WORLD'); nt.links.new(lp.outputs['Is Camera Ray'], ms.inputs[0]); nt.links.new(bg.outputs[0], ms.inputs[1]); nt.links.new(fo.outputs[0], ms.inputs[2]); nt.links.new(ms.outputs[0], out.inputs[0]); ON['fondo'] = fo
         sk = nt.nodes.new('ShaderNodeTexSky'); sk.name = 'SKY'; sk.sun_disc = False
         # nubes altas
         tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sp.inputs[0]); mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'; mx.inputs[1].default_value = .04; nt.links.new(sp.outputs[2], mx.inputs[0])

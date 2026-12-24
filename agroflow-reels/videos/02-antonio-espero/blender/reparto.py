@@ -61,7 +61,7 @@ def antonio():
     p = Persona('antonio', T, 'skin_old_caucasian_male_bare.jpg', (.86, .66, .53), 'eyes_brown.png', EXPR); p.hairs = []; p.objs2 = []
     ropa.camisa_antonio(p); p.proxy('shoes_shoes04', tex_mat('botas', 'outfit_shoes04.jpg', 'outfit_shoes04_normal.jpg', rough=.7, val=.8), 1, shapes=False)
     p.eyes(); p.proxy('teeth_teeth_base', tex_mat('dientes', 'teeth_teeth_base.png', tint=(1, .93, .82), rough=.3, val=1.7), 0); p.proxy('eyelashes_eyelashes01', tex_mat('pest', 'eyelashes_eyelashes01.png', alpha=True), 0)
-    p.skinmat = K.piel(p, p.skin[0], dict(tono=(.86, .765, .70), sat=.80, arrugas=.9, barba=((.50, .47, .45), .62), rojez=.6, manchas=60, ojera=.45, boca=(-57, -65.5, -73.5, -86, -101), brazo=(.80, .66, .58), seed=3))
+    p.skinmat = K.piel(p, p.skin[0], dict(tono=(.86, .765, .70), sat=.80, arrugas=.9, barba=((.50, .47, .45), .62), rojez=.6, manchas=60, ojera=.45, boca=(-57, -65.5, -73.5, -86, -101), brazo=(.80, .69, .62), seed=3))
     p.body(2); K.gorra(p); K.pelo_antonio(p, p.capline); K.cejas(p, [(p.canas[0][0], .42), (p.canas[2][0], .48), (p.canas[1][0], .10)], 1500, .0115, .000075, 14, 8, 4, 1.15); K.bigote(p); K.barba(p, [(p.canas[0][0], .55), (p.canas[2][0], .45)], 7000, .0016, .00004); return p
 
 def comercial():

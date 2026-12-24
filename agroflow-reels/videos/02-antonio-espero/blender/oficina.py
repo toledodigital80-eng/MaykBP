@@ -130,4 +130,4 @@ def oficina():
         if f > .74: v = Vector((-math.cos(.30) * math.cos(.47), -math.sin(.30) * math.cos(.47), math.sin(.47))); so.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
         l.energy = 12.5 * s if f <= .74 else 1.5 * n; l.color = (1, .58 + .30 * q, .28 + .48 * q) if f <= .74 else (.42, .60, 1); la.energy = 9 + 19 * s; la.color = (.50 + .30 * s, .64 + .22 * s, 1); lr.energy = 4.0 + 4.5 * s; lr.color = (.62 + .38 * s, .74 + .18 * s, 1 - .18 * s); bg.inputs[0].default_value = (.24 + .16 * s, .32 + .10 * s, .50 - .06 * s, 1); bg.inputs[1].default_value = .24 + .04 * s
         H[1].rotation_euler[1] = dia * 5 * 2 * math.pi; H[0].rotation_euler[1] = dia * 5 * 2 * math.pi / 12 + 4
-    return estado
+    estado.agujas = H; return estado

@@ -39,6 +39,12 @@ def tez(c):
     """Piel algo menos anaranjada: solo toca los tonos carne de la capa de personajes (premultiplicada)."""
     x = c[..., :3]; h = cv2.cvtColor(np.clip(x / 255, 0, 1).astype('f4'), cv2.COLOR_BGR2HSV); w = (np.clip((16 - np.abs(h[..., 0] - 20)) / 9, 0, 1) * np.clip((h[..., 1] - .12) / .15, 0, 1))[..., None]; l = (x @ np.array((.0722, .7152, .2126), 'f4'))[..., None]
     c[..., :3] = np.clip(l + (x - l) * (1 - .10 * w) + l * w * np.array((.0084, -.0021, .0014), 'f4'), 0, 255); return c
+def limpia(a):
+    """Color premultiplicado (sin halos), borde suave y pelo oscuro sin grano ni reflejo azul del cielo."""
+    a[..., :3] *= a[..., 3:] / 255; a = tez(a); B = lambda x, r: cv2.GaussianBlur(x, (0, 0), r); al = a[..., 3] / 255; r = np.abs(al - cv2.medianBlur(al, 3)); g = np.clip(B(r, 2.2) * 9 - .25, 0, 1)[..., None]
+    a = a + (cv2.medianBlur(a, 3) - a) * np.clip(r * 4, 0, 1)[..., None]; a = a * (1 - g) + B(a, 1.8) * g; al = a[..., 3] / 255; h = B(al, 1.7); e = np.clip(5 * h * (1 - h), 0, 1)[..., None]      # g: zonas con grano (pelo fino, cristal de las gafas)
+    v = B(a[..., :3].max(-1), 2.5) / np.maximum(B(a[..., 3], 2.5), 1); d = np.clip((.46 - v) / .14, 0, 1)[..., None]; a = a * (1 - e) + (B(a, .85) * (1 - d) + B(a, 1.45) * d) * e
+    x = a[..., :3]; az = np.clip((x[..., 0] - x[..., 2]) / np.maximum(x[..., 0], 8) * 4 - .3, 0, 1) * np.clip(2.6 - 2.6 * des(al, 12, 4), 0, 1); l = (x @ np.array((.0722, .7152, .2126), 'f4'))[..., None]; a[..., :3] = x + (l * np.array((1.0, .97, .98), 'f4') - x) * (az[..., None] * d * .85); return a
 class Plano:
     def __init__(s, k, prueba=False):
         s.k = k; s.t0, s.t1, *s.z = P[k]; s.n = round(s.t1 * 30) - round(s.t0 * 30); r = random.Random(k)
@@ -65,7 +71,7 @@ class Plano:
             if w > 0: a, c0 = s._placa(j); b = cv2.remap(a, Xv * a.shape[1] - .5, Yv * a.shape[0] - .5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); r = r + (b + (S - (c0 if c0 is not None else S)) * (1 - al)) * w
         return np.clip(r, 0, 255)
     def _capa(s, j):
-        if j not in s.cc: a = rd(s.cp[j], cv2.IMREAD_UNCHANGED).astype('f4'); a[..., :3] *= a[..., 3:] / 255; a = tez(a); h = cv2.GaussianBlur(a[..., 3], (0, 0), 1.7) / 255; h = np.clip(5 * h * (1 - h), 0, 1)[..., None]; a = a * (1 - h) + cv2.GaussianBlur(a, (0, 0), .85) * h; s.cc = {q: v for q, v in s.cc.items() if abs(q - j) <= 5}; s.cc[j] = a      # color premultiplicado: sin halos
+        if j not in s.cc: s.cc = {q: v for q, v in s.cc.items() if abs(q - j) <= 5}; s.cc[j] = limpia(rd(s.cp[j], cv2.IMREAD_UNCHANGED).astype('f4'))
         return s.cc[j]
     def capa(s, i):
         """Capa de personajes en i; entre dos calculados casi iguales, interpola con flujo óptico."""

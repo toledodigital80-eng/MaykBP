@@ -44,7 +44,7 @@ def dorado(a):
     """Hojas al atardecer: del verde lima al dorado, a juego con el cielo."""
     H, S, V = cv2.split(cv2.cvtColor(np.clip(a / 255, 0, 1).astype('f4'), cv2.COLOR_BGR2HSV)); w = cv2.GaussianBlur(np.clip((H - 42) / 14, 0, 1) * np.clip((140 - H) / 30, 0, 1) * np.clip((S - .18) / .2, 0, 1), (0, 0), 1.2)
     return cv2.cvtColor(cv2.merge((H - 19 * w * np.clip((H - 30) / 40, 0, 1), S * (1 - .10 * w), V * (1 - .14 * w))), cv2.COLOR_HSV2BGR) * 255
-TEL = dict(B2=((.262, .480, .376, .530), (.262, .530, .385, .600), (.300, .5945, .352, .618)), B3=((.140, .505, .290, .728), (.165, .690, .262, .722)))         # zonas de la pantalla y, la última, la esquina que asoma tras la muñeca
+TEL = dict(B2=((.262, .480, .376, .530), (.262, .530, .385, .600), (.300, .5945, .352, .618)), B3=((.140, .590, .290, .728), (.165, .690, .262, .722)))         # zonas de la pantalla y, la última, la esquina que asoma tras la muñeca
 def telefono(a, k):
     """Con el móvil en la oreja no se ve la pantalla encendida: la palma la cubre. También borra la esquina que atraviesa la muñeca."""
     h, w = a.shape[:2]; o = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); B = lambda m, r: cv2.GaussianBlur(m, (0, 0), r)[..., None]; M = []
@@ -65,7 +65,7 @@ class Plano:
         s.k = k; s.t0, s.t1, *s.z = P[k]; s.n = round(s.t1 * 30) - round(s.t0 * 30); r = random.Random(k)
         s.hojas = [(r.random() * W, r.random() * Hh, r.uniform(13, 30), r.random() * 6, r.uniform(1.5, 3.6), r.uniform(230, 430), r.uniform(.8, 3.2)) for _ in range({'C1': 26, 'C2': 9, 'C3': 5, 'D1': 7, 'F': 4}.get(k, 0))]
         s.motas = [(r.random() * W, r.random() * Hh, r.uniform(1.0, 5.5) ** 1.15, r.random() * 6, r.uniform(-14, 26), r.uniform(-20, 9), r.uniform(.15, .5)) for _ in range({'E': 95, 'A2': 16, 'C2': 16, 'C3': 14, 'F': 26, 'A1': 14, 'B1': 8, 'B2': 8, 'B3': 8, 'D2': 8, 'D4': 8}.get(k, 0))]
-        if k == 'E': s.e = sorted(glob.glob(O + '/e1/*.png')); s.ce = {}; return
+        if k == 'E': s.e = sorted(glob.glob(O + '/e1/*.png')); return
         s.cam = CUTS[k]; s.ojo = float(open(f'{O}/ojo_{k}.txt').read()); m = rd(f'{O}/masc_{k}.png').astype('f4') / 255; s.a = 1 - m[..., 0]; hj, tr = m[..., 1], m[..., 2]; u = m.shape[1] / 1080; s.g = np.clip(des(hj, 14 * u) * 1.6, 0, 1) * (1 - .8 * np.clip(des(tr, 6 * u) * 1.5, 0, 1))
         s.pl = {num(f): f for f in glob.glob(O + '/placa_C1/*.png')} if k == 'C1' else {0: f'{O}/placa_{k}.png'}; s.cache = {}; fs = {num(f): f for f in glob.glob(f'{O}/capa_{k}/*.png') if re.search(r'/\d+\.png$', f)}; L = [int(x) for x in open(f'{O}/capa_{k}/lista.txt').read().split()]
         if prueba: L = [i for i in L if i in fs]
@@ -95,16 +95,9 @@ class Plano:
     def entre(s, a, b, q):
         gr = lambda c: np.clip(c[..., :3].mean(-1) + 128 * (1 - c[..., 3] / 255), 0, 255).astype('u1'); D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); ga, gb = gr(a), gr(b); f, r = D.calc(ga, gb, None), D.calc(gb, ga, None); h, w = ga.shape; gy, gx = np.mgrid[0:h, 0:w].astype('f4')
         f0 = -(1 - q) * q * f + q * q * r; f1 = (1 - q) ** 2 * f - q * (1 - q) * r; m = lambda c, u: cv2.remap(c, gx + u[..., 0], gy + u[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); return m(a, f0) * (1 - q) + m(b, f1) * q
-    def oficina(s, i):
-        def lee(j):
-            if j not in s.ce: s.ce = {q: v for q, v in s.ce.items() if abs(q - j) <= 2}; s.ce[j] = rd(s.e[j], cv2.IMREAD_UNCHANGED).astype('f4')
-            return s.ce[j]
-        a = lee(i); m = a[..., 3] > 250
-        if m.all(): return a[..., :3]
-        m = cv2.GaussianBlur(cv2.erode(cv2.copyMakeBorder(m.astype('u1'), 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=1), np.ones((9, 9), 'u1'))[1:-1, 1:-1].astype('f4'), (0, 0), 2)[..., None]; r = s.entre(lee(i - 1), lee(i + 1), .5)[..., :3]; return r * (1 - m) + a[..., :3] * m      # reloj calculado sobre lo interpolado
     def cuadro(s, i, final=True):
         t = i / 30
-        if s.k == 'E': a = cv2.resize(s.oficina(i), (W, Hh), interpolation=cv2.INTER_LANCZOS4)
+        if s.k == 'E': a = cv2.resize(rd(s.e[i]).astype('f4'), (W, Hh), interpolation=cv2.INTER_LANCZOS4)
         else:
             a = s.fondo(i); lum = a[600:1500].mean() / 110; vuela = lambda hs: [leaf(a, (x + math.sin(t * w_ + ph) * 45 + t * 90) % W, (y + t * v) % Hh, r, ph + math.sin(t * w_) * 1.2, math.cos(t * w_ * 1.7 + ph), tuple(q * min(max(lum, .45), 1.1) for q in (52, 142, 196)), bl) for x, y, r, ph, w_, v, bl in hs]; vuela(s.hojas if s.k in ('C2', 'C3') else s.hojas[::2]); z, bx, by = s.camara(i); c = s.capa(i); h, w = c.shape[:2]; e = W / w; M = np.float32([[z * e, 0, bx + (z * e - 1) / 2], [0, z * e, by + (z * e - 1) / 2]]); c = np.clip(cv2.warpAffine(c, M, (W, Hh), flags=cv2.INTER_LANCZOS4 if e > 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT), 0, 255); al = c[..., 3:] / 255
             en = des(a, 22, 4) * al * np.clip(1 - 1.25 * des(al[..., 0], 5)[..., None], 0, 1) * .30; a = np.minimum(c[..., :3], 255 * al) + a * (1 - al); a = a + en * (1 - a / 255)      # la luz del fondo muerde un poco el borde

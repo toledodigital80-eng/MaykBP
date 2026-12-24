@@ -54,6 +54,10 @@ def telefono(a, k):
     n, L, st, ce = cv2.connectedComponentsWithStats(M.pop()); cu = dict(B2=(370, 1177, 1.125), B3=(231, 1399, .64))[k]; e = np.isin(L, [i for i in range(1, n) if st[i, 4] > 5 and (ce[i][0] / w * 1080 - cu[0]) * cu[2] + ce[i][1] / h * 1920 - cu[1] < -14 and st[i, 0] > x0 * w + 1 and st[i, 1] > y0 * h + 1 and st[i, 0] + st[i, 2] < x1 * w - 1 and st[i, 1] + st[i, 3] < y1 * h - 1]).astype('u1'); e = B(cv2.dilate(e, o(5)).astype('f4'), .7); m = cv2.dilate(cv2.morphologyEx(np.maximum.reduce(M), cv2.MORPH_CLOSE, o(7)), o(7)); y, x = np.nonzero(m)
     if len(y): z = (slice(max(y.min() - 14, 0), y.max() + 14), slice(max(x.min() - 14, 0), x.max() + 14)); c = np.clip(a[z][..., :3], 0, 255).astype('u1'); q = cv2.GaussianBlur(cv2.inpaint(c, m[z], 4, cv2.INPAINT_TELEA).astype('f4'), (0, 0), 1.6); f = B(m[z].astype('f4'), .8); a[z][..., :3] = a[z][..., :3] * (1 - f) + q * f
     a[..., 3:] = a[..., 3:] * (1 - e); return a
+def sombra(a):
+    """D1: el suelo recoge la sombra de quien camina, pero también las que ya trae el fondo (piedras, gomas) y el canto del recuadro. Deja solo la suya."""
+    al = a[..., 3]; n = (a[..., :3].max(-1) < 4) & (al < 250); q = cv2.dilate((~n).astype('u1'), np.ones((15, 15), 'u1')) > 0; q[1200:] = False; n &= ~q; w = n.astype('f4')
+    g = np.clip((cv2.GaussianBlur(al * w, (0, 0), 7) / np.maximum(cv2.GaussianBlur(w, (0, 0), 7), .05) - 28) / 32, 0, 1); a[..., 3] = np.where(n, al * g * g * (3 - 2 * g), al); return a
 def limpia(a):
     """Color premultiplicado (sin halos), borde suave y pelo oscuro sin grano ni reflejo azul del cielo."""
     a[..., :3] *= a[..., 3:] / 255; a = tez(a); B = lambda x, r: cv2.GaussianBlur(x, (0, 0), r); al = a[..., 3] / 255; r = np.abs(al - cv2.medianBlur(al, 3)); g = np.clip(B(r, 2.2) * 9 - .25, 0, 1)[..., None]
@@ -86,7 +90,7 @@ class Plano:
             if w > 0: a, c0 = s._placa(j); b = cv2.remap(a, Xv * a.shape[1] - .5, Yv * a.shape[0] - .5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); r = r + (b + (S - (c0 if c0 is not None else S)) * (1 - al)) * w
         return np.clip(r, 0, 255)
     def _capa(s, j):
-        if j not in s.cc: s.cc = {q: v for q, v in s.cc.items() if abs(q - j) <= 5}; a = rd(s.cp[j], cv2.IMREAD_UNCHANGED).astype('f4'); s.cc[j] = limpia(telefono(a, s.k) if s.k in TEL else a)
+        if j not in s.cc: s.cc = {q: v for q, v in s.cc.items() if abs(q - j) <= 5}; a = rd(s.cp[j], cv2.IMREAD_UNCHANGED).astype('f4'); s.cc[j] = limpia(telefono(a, s.k) if s.k in TEL else sombra(a) if s.k == 'D1' else a)
         return s.cc[j]
     def capa(s, i):
         """Capa de personajes en i; entre dos calculados casi iguales, interpola con flujo óptico."""

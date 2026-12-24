@@ -12,3 +12,16 @@
 - Movimiento: mira el móvil y lo baja con un suspiro (A); se lleva el móvil a la oreja, habla gesticulando, asiente al «te lo mando esta semana» y cuelga contento (B); cada mañana levanta el móvil, mira y lo baja, más abatido cada día (C); el comercial entra caminando, Antonio se sorprende, sonríe y se dan un apretón de manos que se mueve (D).
 - Plano final: Antonio grande, de espaldas, mirando el atardecer; la firma ya no le tapa.
 - Fotogramas revisados de cerca (caras) y con subtítulos. Check: 0 avisos. Audio −14,8 LUFS, pico −1,4 dBFS.
+
+## Versión en Blender (la que se publica)
+
+Los apartados de arriba son de la versión dibujada. Esta es 3D realista hecha con código (`../blender/`), con la misma voz, los mismos subtítulos y los mismos textos.
+
+- `hyperframes check --safe-zone reels`: 0 errores y 0 avisos; contraste de texto 21 de 21.
+- Revisión automática de los 1080 fotogramas: sin parpadeos, saltos, fotogramas rotos, líneas ni fotogramas en negro. El día y la noche acelerados y las sombras de la persiana cambian deprisa a propósito.
+- Revisión a ojo: tiras y fotogramas sueltos de los 14 planos, los 23 grupos de subtítulos y el cierre. No se ha visto reproducido de principio a fin.
+- Corregido: dedos dobles y manchas al mover las manos, mitad de los fotogramas de la oficina mal interpolados, una planta que atravesaba los archivadores, una línea en el cielo y sombras repetidas en el suelo cuando llega el comercial, un borrón bajo la visera en la llamada, y la firma, que tocaba la gorra.
+- Textos dentro de la imagen: «PRESUPUESTO», «SIN ENVIAR» y «Llamar a Antonio» en la oficina.
+- Música: la pista se apagaba en el segundo 27 y el cierre quedaba casi mudo. `montar_musica.py` repite dos compases y el acorde final cae al terminar la voz; con la voz suena igual que antes y al final sube 9 dB.
+- Audio: −14,0 LUFS integrados, pico −1,6 dBFS. Medido, no escuchado.
+- Exportar: `bash exportar.sh`.

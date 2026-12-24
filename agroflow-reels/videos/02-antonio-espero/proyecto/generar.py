@@ -122,7 +122,7 @@ hosts = [
 ]
 audios = [
     f'<audio id="voz" class="clip" src="assets/voz.mp3" data-start="0" data-duration="{VOZ}" data-track-index="3" data-volume="1"></audio>',
-    f'<audio id="musica" class="clip" src="assets/musica.mp3" data-start="0" data-duration="{DUR}" data-track-index="4" data-volume="0.2"></audio>',
+    f'<audio id="musica" class="clip" src="assets/musica-36s.mp3" data-start="0" data-duration="{DUR}" data-track-index="4" data-volume="0.56"></audio>',
 ]
 # un roce suave en cada cambio de plano (barrido de pincel) y una campanilla en la llamada a la acción
 for k, s in enumerate([4.3, 12.7, 17.7, 23.4]):

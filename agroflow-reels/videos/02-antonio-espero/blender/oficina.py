@@ -65,12 +65,6 @@ def oficina():
             w = rng.choice((.075, .075, .052)); r = rng.random()
             if r < .12: x += rng.uniform(.10, .22); continue
             a = box('arch', (w, .26, .315), rng.choice(col), .003); lean = rng.uniform(4, 9) if r < .22 else 0; put(a, (x + w / 2, 1.385, z + .158), (0, lean, 0)); put(box('lomo', (w * .62, .002, .11), lom, .0005), (0, -.131, .055), (0, 0, 0), a); toro(.011, .0025, aro, (0, -.131, -.095), (90, 0, 0), a); x += w + .004 + lean * .004
-    # planta seca en la balda central
-    mac = M('maceta', (.36, .15, .08), .8, False); hj = M('hojaseca', (.20, .21, .07), .7, False); P0 = vacio('planta', (.42, 1.33, .058)); put(cyl('mac', .052, .10, mac, .068), (0, 0, .05), par=P0)
-    for i in range(26):
-        a = rng.random() * 6.28; L = rng.uniform(.10, .22); s = [(math.cos(a) * L * t * (.35 + .8 * t), math.sin(a) * L * t * (.35 + .8 * t), .09 + L * 1.15 * t - .16 * t ** 3 * rng.uniform(.4, 1.3)) for t in [j / 7 for j in range(8)]]; n = (-math.sin(a), math.cos(a)); vs = []
-        for j, p in enumerate(s): ww = .010 * math.sin((j + .6) / 8 * math.pi); vs += [(p[0] - n[0] * ww, p[1] - n[1] * ww, p[2]), (p[0] + n[0] * ww, p[1] + n[1] * ww, p[2])]
-        o = mesh_obj('hj', vs, [(2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2) for j in range(7)], hj); o.parent = P0
     # teléfono de sobremesa
     neg = M('plastico', (.020, .021, .024), .40, grano=1400, mx=.92); gri = M('tecla', (.60, .60, .57), .5, mx=.9); neg2 = M('plastico2', (.045, .047, .052), .35, mx=.9); E = vacio('tel', (-.125, .04, 0), (0, 0, 14))
     prof = [(-.118, .0), (-.118, .020), (-.10, .027), (.03, .054), (.098, .070), (.118, .062), (.118, .0)]; vs = [(x, y, z) for x in (-.105, .100) for y, z in prof]; k = len(prof)

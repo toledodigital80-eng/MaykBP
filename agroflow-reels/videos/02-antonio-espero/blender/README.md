@@ -14,8 +14,9 @@ Versión 3D realista hecha solo con código: Blender 5.3 (módulo `bpy` de PyPI)
 
     python3.13 -m venv v && v/bin/pip install bpy pillow numpy opencv-python-headless
     V=v/bin/python bash fotos.sh A1,B2,D3      # hoja de prueba rápida en out/prueba/h.jpg
-    V=v/bin/python bash render.sh              # render completo: unas 5 h con 4 núcleos y 9 GB; se puede parar y relanzar
+    V=v/bin/python bash render.sh              # render completo: unas 6 h con 4 núcleos y 9 GB (la oficina, hora y media); se puede parar y relanzar
     V=v/bin/python bash render.sh D2           # rehace solo un plano (antes, borra sus archivos en out/final)
     SALIDA=out/final v/bin/python componer.py  # vuelve a componer y deja la pista en ../proyecto/assets/animacion.mp4
+    bash ../proyecto/exportar.sh               # subtítulos, voz y música: deja ../final.mp4
 
 Los datos de `assets/` son CC0 (ver `assets/LICENSE.txt`).

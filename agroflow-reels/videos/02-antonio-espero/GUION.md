@@ -29,7 +29,7 @@ Subtítulos grandes palabra a palabra durante todo el vídeo (hyperframes).
 
 ## Música
 
-Cálida, cercana y acústica (guitarra y piano suaves), que sube al final para la llamada a la acción. Creative Claw.
+Cálida, cercana y acústica (guitarra y piano suaves), que sube al final para la llamada a la acción. Creative Claw. La pista original se apagaba en el segundo 27: `proyecto/montar_musica.py` la alarga para que llegue al cierre.
 
 ## Coste estimado
 

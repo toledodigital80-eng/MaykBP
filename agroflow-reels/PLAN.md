@@ -5,7 +5,7 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 | # | Publicación | Carpeta | Material | Estado |
 | --- | --- | --- | --- | --- |
 | 1 | Lun 4 ene | `01-presupuesto-sin-llamar` | clip.mp4 | Falta el clip original, sin subtítulos ni gráficos |
-| 2 | Jue 7 ene | `02-antonio-espero` | voz (Voz AGROFLOW) | Terminado en 3D realista con Blender, solo con código (`blender/`), con personajes, finca y oficina rehechos el 24 dic: `final.mp4` y `post.txt`. Las versiones anteriores siguen en `animacion/` (dibujada) y `animacion3d/` |
+| 2 | Jue 7 ene | `02-antonio-espero` | voz (Voz AGROFLOW) | **Aprobado el 24 dic**, listo para publicar: `final.mp4` y `post.txt`. 3D realista con Blender, solo con código (`blender/`). Las versiones anteriores siguen en `animacion/` (dibujada) y `animacion3d/` |
 | 3 | Vie 8 ene | `03-tres-fugas` | voz (Voz AGROFLOW) | Guion pendiente |
 | 4 | Lun 11 ene | `04-consulta-de-ayer` | clip.mp4 | Falta el clip |
 | 5 | Mié 13 ene | `05-clientes-50-km` | voz (Voz AGROFLOW) | Guion pendiente |

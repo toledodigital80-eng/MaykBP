@@ -90,7 +90,7 @@ def actua(W, k, t):
         ear = H @ Vector((-.112, a.H['head'].y - .040, e.z - .125)); R = H.to_3x3(); a.hand('r', ear, R @ Vector((.10, .30, 1)), R @ Vector((1, .10, -.08)), (-.45, -.25, -1), (.5, .85, .9, .95, 1.0))
         g = hab * (.5 + .5 * math.sin(t * 4.1)) ; lz = a.H['hand_l'].z
         a.hand('l', (.27 - .06 * g, -.25 - .07 * g + n(8, .03, .9), lz + .07 + .09 * g), (-.62, -.62, .10 + .30 * g), (-.30, -.10, .95), (.8, .5, -.8), [(4 + 6 * x, 10 + 8 * x, 12) if i == 0 else (y0 * (1 - .45 * x), y1 * (1 - .3 * x), y2) for x in (g,) for i, (y0, y1, y2) in enumerate(((0, 0, 0), (10, 20, 9), (17, 25, 11), (23, 28, 13), (28, 30, 14)))])
-        v = hab * max(0, math.sin(t * 13.5) * .6 + wob(t, 9, 7) * .9 + .25); a.face = dict(abre=min(v, 1) * .40, o=hab * max(0, wob(t, 10, 4)) * .55, e=hab * max(0, wob(t, 11, 5)) * .25, sonrisa=.40 * hab + .8 * fel, sorpresa=hab * (.16 + .30 * max(0, wob(t, 12, 1.2) * 2)), parpado=max(blink(t, 8.2, 9.6, 11.0, 12.3), .08)); a.rot('spine_03', 0, 0, n(13, 5))
+        v = hab * max(0, math.sin(t * 13.5) * .6 + wob(t, 9, 7) * .9 + .25); a.face = dict(abre=min(v, 1) * .40, o=hab * max(0, wob(t, 10, 4)) * .55, e=hab * max(0, wob(t, 11, 5)) * .25, ilusion=.45 + .32 * hab + .50 * fel, sorpresa=hab * (.04 + .22 * max(0, wob(t, 12, 1.2) * 2)), parpado=max(blink(t, 8.2, 9.6, 11.0, 12.3), .08)); a.rot('spine_03', 0, 0, n(13, 5))
     elif k == 'C1':
         A_ = tel = True; stand(a, 0, t); lv = [ss(.05, .35, u) * (1 - ss(.75, 1.0, u)), ss(1.15, 1.45, u) * (1 - ss(1.95, 2.25, u))]; K = sum(lv); sad = ss(0, 2.5, u); a.rot('spine_02', 5 * sad, 0, 0); a.rot('spine_03', 6 * sad, 0, 0)
         cabeza(a, 3 + 12 * K + 6 * sad, 0, 3 + n(3, 6, 1)); a.look(0, -12 * K); a.face = dict(triste=.3 + .6 * sad, cenio=.4 * K, parpado=.15); mira_movil(W, a, K, t)
@@ -108,7 +108,7 @@ def actua(W, k, t):
         hz = c.H['hand_l'].z - .15; c.hand('r', (-.27, -.05 - .20 * sw, hz + .05 * abs(sw)), (0, -.3 - .2 * sw, -1), (1, .1, 0), (-.4, .9, -.3), (.2, .3, .35, .4, .45)); c.hand('l', (.215, -.17 + .02 * sw, hz + .19), (-.25, -.75, -.62), (-1, 0, .1), (.5, .9, -.5), (.3, .75, .75, .8, .8)); carp = 'l'
         c.face = dict(sonrisa=.55, parpado=blink(t, 18.9, 19.7)); cw = Matrix.Translation((.05, y, F.ground_h(.05, y)))
     elif k == 'D2':
-        A_ = True; stand(a, 0, t); s = ss(.05, .3, u); f = ss(.55, .95, u); cabeza(a, 14 - 16 * s, 3 * f, -12 + 16 * s + n(3, 2)); a.look(4 * s, -8 + 8 * s); a.face = dict(sorpresa=1.0 * s * (1 - f * .65), abre=.26 * s * (1 - f), o=.30 * s * (1 - f), sonrisa=.12 * s + .73 * f, triste=.7 * (1 - s), parpado=blink(t, 20.24, 21.12)); reposo(a, t)
+        A_ = True; stand(a, 0, t); s = ss(.05, .3, u); f = ss(.55, .95, u); cabeza(a, 14 - 16 * s, 3 * f, -12 + 16 * s + n(3, 2)); a.look(4 * s, -8 + 8 * s); a.face = dict(sorpresa=1.0 * s * (1 - f * .65), abre=.26 * s * (1 - f), o=.30 * s * (1 - f), ilusion=.12 * s + .78 * f, triste=.7 * (1 - s), parpado=blink(t, 20.24, 21.12)); reposo(a, t)
     elif k in ('D3', 'D4', 'MANOS'):
         A_ = C_ = True; gap = .43; aw = Matrix.Translation((-gap, 0, 0)) @ Matrix.Rotation(math.radians(90 - 14), 4, 'Z'); cw = Matrix.Translation((gap, 0, 0)) @ Matrix.Rotation(math.radians(-90 + 14), 4, 'Z')
         r = ss(-.1, .42, u) if k == 'D3' else 1; sh = math.sin((t - 21.75) * 11) * .028 * ss(21.75, 21.9, t) * (1 - .45 * ss(23.0, 23.6, t)); zc = 1.04 + sh
@@ -119,7 +119,7 @@ def actua(W, k, t):
             p.hand('r', pos, Vector((0, -.2, -1)).lerp(R @ f_, r), Vector((1, 0, 0)).lerp(R @ palm, r), (-.6, .7, -1), cie)
         a.hand('l', (.29, -.03, a.H['hand_l'].z - .165), (0, -.15, -1), (-1, .15, 0), (.4, .8, -.4), (.2, .28, .34, .4, .45)); c.hand('l', (.215, -.17, c.H['hand_l'].z + .04), (-.25, -.75, -.62), (-1, 0, .1), (.5, .9, -.5), (.3, .75, .75, .8, .8)); carp = 'l'
         nod = math.sin((t - 22.4) * 8) * 4 * ss(22.4, 22.6, t) * (1 - ss(23.1, 23.3, t)); hb = max(0, math.sin(t * 12) * .5 + wob(t, 9, 6) * .8 + .1)
-        cabeza(a, 1 + nod, 0, 10 + n(3, 4)); cabeza(c, 3, 0, 8 + n(4, 4)); a.look(2, 0); c.look(2, 0); a.face = dict(sonrisa=.95, parpado=max(blink(t, 22.1, 23.3), .1)); c.face = dict(sonrisa=.7, abre=hb * .45, parpado=blink(t, 21.9, 22.9))
+        cabeza(a, 1 + nod, 0, 10 + n(3, 4)); cabeza(c, 3, 0, 8 + n(4, 4)); a.look(2, 0); c.look(2, 0); a.face = dict(ilusion=.95, parpado=max(blink(t, 22.1, 23.3), .1)); c.face = dict(sonrisa=.7, abre=hb * .45, parpado=blink(t, 21.9, 22.9))
     elif k == 'F':
         A_ = True; stand(a, .012 * math.sin(u * .55), t, w=.15); a.rot('spine_03', 1.2 * math.sin(u * 1.25), 0, 0); cabeza(a, -3 + n(1, 2, .3), 0, 6 * math.sin(u * .45) + n(3, 3, .3))
         for sd, sg in (('l', 1), ('r', -1)): a.hand(sd, (sg * .215, .035, a.H['pelvis'].z + .10), (-sg * .55, -.65, -.45), (-sg, .25, -.1), (sg * 1, .55, .0), (.3, .35, .4, .45, .5), .3)
@@ -165,7 +165,7 @@ def render(f, sz, spp):
 
 # ---------- movimiento ----------
 nfr = lambda k: round(CUTS[k]['t'][1] * 30) - round(CUTS[k]['t'][0] * 30)
-GE = dict(parpado=.010, abre=.020, o=.008, e=.008, sonrisa=.008, sorpresa=.006, cenio=.004, triste=.005, aprieta=.004)
+GE = dict(parpado=.010, abre=.020, o=.008, e=.008, sonrisa=.008, ilusion=.008, sorpresa=.006, cenio=.004, triste=.005, aprieta=.004)
 def marcas(W, todo=False):
     """Puntos del mundo que delatan el movimiento de quien está en escena, y su gesto."""
     q, g = [], {}
@@ -193,7 +193,7 @@ def animados(W):
     r += [(o, x) for o in (W['tel'], W['carp']) if not o.hide_render for x in ('location', 'rotation_quaternion')]; return r + ([(W['vol'], 'rotation_euler')] if not W['toma'].hide_render else [])
 def claves(W, k, t):
     """Desenfoque de movimiento real: la pose se anima entre t-1/30 y t+1/30 y el obturador abre a la mitad."""
-    ant = {}
+    ant = {}; W['a'].sin_pelo = W['c'].sin_pelo = True
     for f, tt in ((0, t - 1 / 30), (2, t + 1 / 30)):
         actua(W, k, tt)
         for i, (o, x) in enumerate(animados(W)):
@@ -202,7 +202,7 @@ def claves(W, k, t):
                 if i in ant and q.dot(ant[i]) < 0: q.negate(); setattr(o, x, q)
                 ant[i] = q
             o.keyframe_insert(x, frame=f)
-    actua(W, k, t); S = bpy.context.scene; S.frame_set(1); S.render.use_motion_blur = True; S.render.motion_blur_shutter = .5
+    W['a'].sin_pelo = W['c'].sin_pelo = False; actua(W, k, t); S = bpy.context.scene; S.frame_set(1); S.render.use_motion_blur = True; S.render.motion_blur_shutter = .5
 def sin_claves(W):
     for d in {(o.id_data) for o, x in animados(W)}: d.animation_data_clear()
     bpy.context.scene.render.use_motion_blur = False

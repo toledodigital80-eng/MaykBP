@@ -198,7 +198,8 @@ class Persona:
     # ---- pose ----
     def begin(s):
         s.Q = {}; s.face = {}; s.world = Matrix.Identity(4)
-    def rot(s, b, *a): s.Q[b] = (E(*a) if len(a) != 1 else a[0]) @ s.Q.get(b, Matrix.Identity(3))
+    def rot(s, b, *a):
+        s.Q[b] = (E(*a) if len(a) != 1 else a[0]) @ s.Q.get(b, Matrix.Identity(3)); s._D = {k: m for k, m in getattr(s, '_D', {}).items() if not s._below(k, b)}      # lo que cuelga de este hueso se recalcula
     def D(s, b):
         """Transformación (espacio del personaje) del hueso b con la pose actual."""
         if b is None: return s.rootm

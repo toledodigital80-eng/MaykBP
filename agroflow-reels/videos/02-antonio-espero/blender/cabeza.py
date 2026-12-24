@@ -57,7 +57,7 @@ def pinta_rostro(p, textura, cfg):
     A = cfg['arrugas']; L = p.labio = cfg['boca']      # z de: base nariz, borde labio sup., comisura, surco, mentón
     if A > 0:
         for i, zf in enumerate((38, 46.5, 55, 63)): linea([(-44, zf - 5), (-24, zf + 1.5), (0, zf - 1.5), (24, zf + 1.5), (44, zf - 5)], .50 * A, .75, (1,))
-        for dx in (5.5, 9.5): linea([(dx, 27), (dx - 1.2, 17), (dx - .5, 8)], .55 * A, .8)
+        for dx in (5.5, 9.5): linea([(dx, 27), (dx - 1.2, 17), (dx - .5, 8)], .20 * A, .8)      # entrecejo suave: el ceño lo pone el gesto
         linea([(-9, 5), (0, 3.4), (9, 5)], .35 * A, .7, (1,)); linea([(-8, 1), (0, -.8), (8, 1)], .25 * A, .6, (1,))
         for (z1, z2, l) in ((12, 19, 21), (6, 8.5, 25), (.5, 0, 27), (-5, -8, 25), (-10, -17, 20)): linea([(48, z1 * .55 - 1), (48 + l * .5, (z1 + z2) / 2 + .8), (48 + l, z2)], .42 * A, .62)
         for k in range(3): linea([(14 + k * 2, -9 - k * 4), (28, -14.5 - k * 4.6), (45 + k, -9 - k * 4.6)], (.42 - .1 * k) * A, .75)
@@ -123,7 +123,7 @@ def siembra(p, cuenta, region, seed=1):
     c = cuero(p); rng = np.random.default_rng(seed); co, N = c['co'], c['N']; T = np.array([[f[0], f[k], f[k + 1]] for f in c['F'] for k in range(1, len(f) - 1) if not c['ore'][f].any()]); A = np.linalg.norm(np.cross(co[T[:, 1]] - co[T[:, 0]], co[T[:, 2]] - co[T[:, 0]]), axis=1); R, Nn, V = [], [], []; tot = 0
     for _ in range(400):
         i = rng.choice(len(T), 20000, p=A / A.sum()); r = np.sqrt(rng.random(20000)); s = rng.random(20000); w = np.stack([1 - r, r * (1 - s), r * s], 1); q = (co[T[i]] * w[..., None]).sum(1); d = region(np.degrees(ang(p, q)), (q[:, 2] - c['ez']) * 1000, q[:, 0] * 1000, q[:, 1] * 1000); ok = rng.random(20000) < d; q = q[ok]
-        R.append(q); nn = (N[T[i][ok]] * w[ok][..., None]).sum(1); Nn.append(nn / np.linalg.norm(nn, axis=1)[:, None]); V.append(T[i][ok, 0]); tot += len(q)
+        R.append(q); nn = (N[T[i][ok]] * w[ok][..., None]).sum(1); Nn.append(nn / np.linalg.norm(nn, axis=1)[:, None]); V.append(np.concatenate([T[i][ok], w[ok]], 1)); tot += len(q)
         if tot >= cuenta: break
     return np.concatenate(R)[:cuenta], np.concatenate(Nn)[:cuenta], np.concatenate(V)[:cuenta]
 
@@ -243,7 +243,7 @@ def gorra(p):
     for q in range(Q):
         t = q / (Q - 1)
         for k in range(K):
-            f = k / (K - 1) * 2 - 1; a = f * am; e = g(a, .012); L = .071 * max(1 - abs(f) ** 2.6, 0) ** .55; y = e.y - L * t + .004 * (1 - t); x = e.x * (1 + .06 * t * (1 - f * f)); T = t * L / .071; zc = e.z - .001 - .013 * T - .007 * T * T - .030 * (abs(x) / .078) ** 2 * T ** .8; V.append(Vector((x, y, zc))); VU.append((k / (K - 1), t))
+            f = k / (K - 1) * 2 - 1; a = f * am; e = g(a, .012); L = .071 * max(1 - abs(f) ** 2.6, 0) ** .55; y = e.y - L * t + .004 * (1 - t); x = e.x * (1 + .06 * t * (1 - f * f)); T = t * L / .071; zc = e.z - .001 - .004 * T - .005 * T * T - .024 * (abs(x) / .078) ** 2 * T ** .8; V.append(Vector((x, y, zc))); VU.append((k / (K - 1), t))
     Vw, Vh = 2048, 1024; ff = (np.arange(Vw) + .5) / Vw * 2 - 1; q_ = 1 - (np.arange(Vh) + .5) / Vh; Lm = .071 * np.maximum(1 - np.abs(ff) ** 2.6, 0) ** .55; dd = (1 - q_)[:, None] * Lm[None]; stv = sum(punto(dd - d0, .00045, ff[None] * .085 + d0 * 3) for d0 in (.004, .0125, .021, .0295, .038, .0465)); rng = np.random.default_rng(12)
     def nv(s): f = cv2.GaussianBlur(rng.normal(0, 1, (Vh, Vw)).astype('f4'), (0, 0), s); return f / f.std()
     bor = np.clip(np.exp(-(dd / .0024) ** 2) * (.85 + .35 * nv(5)), 0, 1); cv = ver[None, None] * (1 + .14 * (nv(50) * .6 + nv(14) * .4)[..., None]); cv = cv * (1 - bor[..., None] * .6) + cla * bor[..., None] * .6; cv = cv * (1 - stv[..., None] * .2) + np.array(lin('8A8E74')) * stv[..., None] * .5; hv = np.clip(.5 + stv * .22 - sum(np.exp(-((dd - d0) / .0013) ** 2) for d0 in (.004, .0125, .021, .0295, .038, .0465)) * .14 + nv(9) * .015, 0, 1)

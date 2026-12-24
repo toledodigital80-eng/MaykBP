@@ -11,6 +11,7 @@ def both(n, w): return {n.replace('*', x): w for x in 'lr'}
 E2 = lambda n, w: {n.replace('*', 'left'): w, n.replace('*', 'right'): w}
 EXPR = {
   'sonrisa': {'mouth-corner-puller': 1.0, 'mouth-elevation': .15, **E2('eye-*-slit', .22), 'mouth-part-later': .1},
+  'ilusion': {'mouth-corner-puller': .95, 'mouth-elevation': .25, **E2('eye-*-slit', .30), **E2('eyebrows-*-extern-up', .55), **E2('eyebrows-*-up', .25), **{f'cheek/{d}-cheek-trans-up': .45 for d in 'lr'}, **{f'cheek/{d}-cheek-volume-incr': .35 for d in 'lr'}},
   'triste': {'mouth-depression': .8, **E2('eyebrows-*-inner-up', .9), **E2('eye-*-slit', .15)},
   'cenio': {**E2('eyebrows-*-down', .8), 'nose-compression': .2},
   'sorpresa': {**E2('eyebrows-*-up', 1.0), **E2('eye-*-opened-up', .7)},
@@ -21,13 +22,36 @@ EXPR = {
   'parpado': {**E2('eye-*-closure', 1.0)},
 }
 
+def _piel_viva(p, dl):
+    """Piel con el gesto actual: puntos, normales y giro local de cada vértice respecto al reposo."""
+    c = K.cuero(p); co, n = c['co'], c['n']
+    if not hasattr(p, 'tri'):      # triángulos de la cara, una sola vez
+        T = np.array([(f[0], f[k], f[k + 1]) for f in c['F'] for k in range(1, len(f) - 1) if co[f[0]][1] < p.H['head'].y + .01]); e1, e2 = co[T[:, 1]] - co[T[:, 0]], co[T[:, 2]] - co[T[:, 0]]; m = np.cross(e1, e2); A = np.linalg.norm(m, axis=1); k = A > 1e-9; T, e1, e2, m, A = T[k], e1[k], e2[k], m[k], A[k]
+        p.tri = T, A, np.linalg.inv(np.stack([e1, e2, m / A[:, None]], 2)); p.caras = [f for f in c['F'] if co[f[0]][1] < p.H['head'].y + .01]
+    T, A, inv = p.tri; q = co + dl; e1, e2 = q[T[:, 1]] - q[T[:, 0]], q[T[:, 2]] - q[T[:, 0]]; m = np.cross(e1, e2); m /= np.maximum(np.linalg.norm(m, axis=1), 1e-12)[:, None]; J = np.stack([e1, e2, m], 2) @ inv
+    def reparte(x): s = np.zeros((len(co), *x.shape[1:])); w = np.zeros(len(co)); [(np.add.at(s, T[:, i], x * A.reshape(-1, *[1] * (x.ndim - 1))), np.add.at(w, T[:, i], A)) for i in range(3)]; return s / np.maximum(w, 1e-12).reshape(-1, *[1] * (x.ndim - 1))
+    for _ in range(3): J = reparte(J)[T].mean(1)      # giro suave entre hebras vecinas
+    return q, reparte(m), reparte(J), BVHTree.FromPolygons([Vector(v) for v in q[:n]], p.caras)
+
 def update_hairs(p):
+    """Bigote, cejas y barba siguen a la piel: cada hebra se mueve y gira con el triángulo donde nace y nunca queda debajo."""
     if not p.hairs: return
-    d = {k: v for k, v in p.face.items() if abs(v) > .005 and k in p.ex}
-    dl = sum(to_bl(p.ex[k]) * v for k, v in d.items()) if d else None
-    for o, pts, vi in p.hairs:
-        q = pts if dl is None or vi is None else pts + dl[vi][:, None]
-        o.data.position_data.foreach_set('vector', np.asarray(q, 'f4').ravel()); o.data.update_tag()
+    d = {k: round(v, 4) for k, v in p.face.items() if abs(v) > .005 and k in p.ex}
+    if not getattr(p, 'sin_pelo', False) and d != getattr(p, 'gesto', None):
+        p.gesto = d; viva = _piel_viva(p, sum(to_bl(p.ex[k]) * v for k, v in d.items())) if d else None
+        for o, pts, vi in p.hairs:
+            if vi is None: continue
+            q = pts
+            if viva:
+                co, N, J, bvh = viva; i, w = vi[:, :3].astype(int), vi[:, 3:]; r0 = (K.cuero(p)['co'][i] * w[..., None]).sum(1); r1 = (co[i] * w[..., None]).sum(1); n = (N[i] * w[..., None]).sum(1); n /= np.linalg.norm(n, axis=1)[:, None]; u, _, v = np.linalg.svd((J[i] * w[..., None, None]).sum(1)); G = u @ v
+                q = r1[:, None] + np.einsum('nij,nkj->nki', G, pts - r0[:, None])
+                if 'bigote' in o.name:      # la mejilla que sube al sonreír no lo tapa
+                    alto = np.zeros(len(q))
+                    for k in range(1, q.shape[1]):
+                        for j in range(len(q)):
+                            P0 = Vector(q[j, k]); D = Vector(n[j]); h = bvh.ray_cast(P0 + D * .016, -D, .032); alto[j] = max(alto[j] * .85, (h[0] - P0).dot(D) + .0007 if h[0] else 0)
+                        q[:, k] += n * alto[:, None]
+            o.data.position_data.foreach_set('vector', np.asarray(q, 'f4').ravel()); o.data.update_tag()
     for o in p.objs2: o.matrix_world = p.world @ p.D(o['bone'])
 
 def surf(p):

@@ -29,16 +29,21 @@ def mota(im, x, y, r, a):
     m = np.zeros((2 * q, 2 * q), 'f4'); cv2.circle(m, (int((x - x0) * 16), int((y - y0) * 16)), int(r * 16), 1, -1, cv2.LINE_AA, 4); z = im[y0:y0 + 2 * q, x0:x0 + 2 * q]; l = z.mean() / 255; im[y0:y0 + 2 * q, x0:x0 + 2 * q] = z + (np.array((205, 232, 255), 'f4') - z) * (cv2.GaussianBlur(m, (0, 0), max(r * .22, .7)) * a * min(l * l * 3.2, 1))[..., None]
 rng = np.random.default_rng(1); GR = [cv2.resize(rng.normal(0, 1, (Hh * 2 // 3, W * 2 // 3)).astype('f4'), (W, Hh), interpolation=cv2.INTER_CUBIC) for _ in range(7)]
 yy, xx = np.mgrid[0:Hh, 0:W].astype('f4'); VG = (1 - .22 * np.clip(((xx / W - .5) ** 2 * 1.6 + (yy / Hh - .5) ** 2) * 2.2 - .12, 0, 1)).astype('f4')[..., None]
+ND = np.clip((yy[:, :1] - 620) / 710, 0, 1); ND = (.53 + .47 * ND * ND * (3 - 2 * ND))[..., None]      # filtro degradado del cierre: cielo más oscuro sin perder el color, para que el texto se lea
 ruido = lambda a, h, w: cv2.resize(rng.uniform(-1, 1, (a, max(a * 9 // 16, 2))).astype('f4'), (w, h), interpolation=cv2.INTER_CUBIC)
 def color(a, i, k):
     """Acabado: halo en las luces, contraste suave, tono cálido y grano."""
     g = des(np.clip(a - 165, 0, 90), 26, 4); a = a + g * .42; b = cv2.GaussianBlur(a, (0, 0), 1.3); a = np.clip(a + (a - b) * .45, 0, 255) / 255; e = LUZ.get(k, 1)
     if e != 1: a = 1 - cv2.pow(1 - np.clip(a, 0, .9999), e)
-    l = a.mean(-1, keepdims=True); a = l + (a - l) * 1.0; a = a * (1 + (np.array((.965, 1.0, 1.025), 'f4') - 1) * np.clip(l * 1.6, 0, 1)); a = np.clip(a, 0, 1); a = a + (a * a * (3 - 2 * a) - a) * .16; return np.clip((a * VG + GR[i % 7][..., None] * (.013 - .006 * l)) * 255, 0, 255).astype('u1')
+    l = a.mean(-1, keepdims=True); a = l + (a - l) * 1.0; a = a * (1 + (np.array((.965, 1.0, 1.025), 'f4') - 1) * np.clip(l * 1.6, 0, 1)); a = np.clip(a, 0, 1); a = a + (a * a * (3 - 2 * a) - a) * .16; return np.clip((a * (VG * ND if k == 'F' else VG) + GR[i % 7][..., None] * (.013 - .006 * l)) * 255, 0, 255).astype('u1')
 def tez(c):
     """Piel algo menos anaranjada: solo toca los tonos carne de la capa de personajes (premultiplicada)."""
     x = c[..., :3]; h = cv2.cvtColor(np.clip(x / 255, 0, 1).astype('f4'), cv2.COLOR_BGR2HSV); w = (np.clip((16 - np.abs(h[..., 0] - 20)) / 9, 0, 1) * np.clip((h[..., 1] - .12) / .15, 0, 1))[..., None]; l = (x @ np.array((.0722, .7152, .2126), 'f4'))[..., None]
     c[..., :3] = np.clip(l + (x - l) * (1 - .10 * w) + l * w * np.array((.0084, -.0021, .0014), 'f4'), 0, 255); return c
+def dorado(a):
+    """Hojas al atardecer: del verde lima al dorado, a juego con el cielo."""
+    H, S, V = cv2.split(cv2.cvtColor(np.clip(a / 255, 0, 1).astype('f4'), cv2.COLOR_BGR2HSV)); w = cv2.GaussianBlur(np.clip((H - 42) / 14, 0, 1) * np.clip((140 - H) / 30, 0, 1) * np.clip((S - .18) / .2, 0, 1), (0, 0), 1.2)
+    return cv2.cvtColor(cv2.merge((H - 19 * w * np.clip((H - 30) / 40, 0, 1), S * (1 - .10 * w), V * (1 - .14 * w))), cv2.COLOR_HSV2BGR) * 255
 TEL = dict(B2=((.262, .480, .376, .530), (.262, .530, .385, .600), (.300, .5945, .352, .618)), B3=((.140, .505, .290, .728), (.165, .690, .262, .722)))         # zonas de la pantalla y, la última, la esquina que asoma tras la muñeca
 def telefono(a, k):
     """Con el móvil en la oreja no se ve la pantalla encendida: la palma la cubre. También borra la esquina que atraviesa la muñeca."""
@@ -68,7 +73,7 @@ class Plano:
         s.cp = {i: fs[i] for i in L}; s.L = L; s.cc = {}; s.fi = [ruido(a, 96, 54) for a in (6, 9, 7, 11)]; s.fl = ruido(40, 240, 135); s.prueba = prueba
     def _placa(s, j):
         if j not in s.cache:
-            a = rd(s.pl[j]).astype('f4'); al = s.a if s.a.shape == a.shape[:2] else cv2.resize(s.a, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA); w = np.clip(1 - al * 12, 0, 1); s.cache = {q: v for q, v in s.cache.items() if abs(q - j) <= 2}; s.cache[j] = (a, (a * w[..., None]).sum((0, 1)) / max(w.sum(), 1e-3) if w.sum() > 50 else None)
+            a = rd(s.pl[j]).astype('f4'); a = dorado(a) if s.k == 'F' else a; al = s.a if s.a.shape == a.shape[:2] else cv2.resize(s.a, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA); w = np.clip(1 - al * 12, 0, 1); s.cache = {q: v for q, v in s.cache.items() if abs(q - j) <= 2}; s.cache[j] = (a, (a * w[..., None]).sum((0, 1)) / max(w.sum(), 1e-3) if w.sum() > 50 else None)
         return s.cache[j]
     def camara(s, i):
         """Zoom y pulso de la cámara: x' = z·x + b, en píxeles del vídeo."""

@@ -91,19 +91,19 @@ cta_js += [
     f"tl.fromTo('#firma', {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: .45, ease: 'power2.out' }}, {32.9 - CTA_START:.2f});",
 ]
 cta_css = f"""
-#velo {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,38,26,.78) 0%, rgba(16,38,26,.55) 45%, rgba(16,38,26,0) 72%); }}
+#velo {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,38,26,.22) 0%, rgba(16,38,26,.14) 42%, rgba(16,38,26,0) 66%); }}
 #q {{ position:absolute; left:70px; right:70px; top:330px; text-align:center; font-size:86px; font-weight:900; line-height:1.08; letter-spacing:-1px;
   text-shadow:0 6px 26px rgba(0,0,0,.5); }}
 .qw {{ display:inline-block; opacity:0; }}
 .qw.clave {{ color:{C['trigo']}; }}
-#pastilla {{ position:absolute; left:110px; right:110px; top:680px; padding:34px 0; border-radius:40px; text-align:center; opacity:0;
+#pastilla {{ position:absolute; left:110px; right:110px; top:668px; padding:34px 0; border-radius:40px; text-align:center; opacity:0;
   background:{C['trigo']}; color:{C['noche']}; font-size:66px; font-weight:900; white-space:nowrap; box-shadow:0 24px 60px rgba(0,0,0,.35); }}
-#revisamos {{ position:absolute; left:290px; right:290px; top:850px; padding:8px 0 12px; border-radius:30px; background:rgba(16,38,26,.8); text-align:center; font-family:'Lato',sans-serif; font-weight:900; font-size:52px; color:{C['crema']}; opacity:0;
+#revisamos {{ position:absolute; left:290px; right:290px; top:836px; padding:8px 0 12px; border-radius:30px; background:rgba(16,38,26,.8); text-align:center; font-family:'Lato',sans-serif; font-weight:900; font-size:52px; color:{C['crema']}; opacity:0;
   text-shadow:0 4px 18px rgba(0,0,0,.5); }}
-#firma {{ position:absolute; left:70px; right:70px; top:965px; padding:34px 20px 38px; border-radius:36px; text-align:center; opacity:0; background:rgba(16,38,26,.82); }}
-#linea {{ width:120px; height:6px; margin:0 auto 24px; border-radius:3px; background:{C['hoja']}; }}
+#firma {{ position:absolute; left:70px; right:70px; top:942px; padding:24px 20px 28px; border-radius:36px; text-align:center; opacity:0; background:rgba(16,38,26,.82); }}
+#linea {{ width:120px; height:6px; margin:0 auto 18px; border-radius:3px; background:{C['hoja']}; }}
 #f1 {{ font-family:'Lato',sans-serif; font-weight:900; font-size:50px; color:{C['crema']}; }}
-#f2 {{ margin-top:12px; font-size:58px; font-weight:800; }}
+#f2 {{ margin-top:8px; font-size:58px; font-weight:800; }}
 """
 cta_body = f"""
 <div id="velo"></div>

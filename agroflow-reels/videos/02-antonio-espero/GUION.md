@@ -1,6 +1,8 @@
 # Vídeo 2 · Antonio esperó tres semanas una llamada
 
-Pendiente de aprobación. Voz: Voz AGROFLOW (Creative Claw). Duración prevista: unos 40 s.
+Aprobado y producido. Voz: Voz AGROFLOW (Creative Claw). Duración final: 36 s.
+
+El storyboard de abajo es el que se aprobó, pensado para animación pintada. La versión final es 3D realista con Blender y tiene 14 planos con la misma historia. En la oficina se leen «Presupuesto / Sin enviar» y «Llamar a Antonio».
 
 ## Guion de la voz
 

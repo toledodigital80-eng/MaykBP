@@ -60,9 +60,29 @@ def suelo():
     g = np.linspace(-1, 1, 360); g = np.sign(g) * np.abs(g) ** 2.6 * 260; xx, yy = np.meshgrid(g, g); d = np.minimum(np.minimum(xx - X[0], X[-1] - xx), np.minimum(yy - Y[0], Y[-1] - yy)); zz = .09 * np.exp(-(np.abs((xx % 6) - 3) / .7) ** 2) - np.clip(d * 2, 0, .5); n = len(g); i = np.arange((n - 1) * n).reshape(n - 1, n)[:, :-1].ravel()
     lejos = malla('suelo', np.stack([xx.ravel(), yy.ravel(), zz.ravel()], 1), np.stack([i, i + 1, i + n + 1, i + n], 1), m); return bpy.data.objects['suelo_cerca'], lejos
 
+def tronco(G_, seed):
+    """Funde tronco y ramas principales en una sola pieza: cruz redondeada, base con raíces, nudos y corteza agrietada."""
+    V, Q, T = [], [], []; N = 20
+    for t, (pts, rs) in enumerate(G_):
+        pts, rs = list(pts), list(rs); d = (pts[1] - pts[0]).normalized()
+        if t == 0: e = (pts[-1] - pts[-2]).normalized(); r = rs[-1]; pts += [pts[-1] + e * r * k for k in (.35, .65, .88)]; rs += [r * .94, r * .74, r * .42]
+        else: pts = [pts[0] - d * .10, pts[0] - d * .02, pts[0] + d * .08, *pts[1:]]; rs = [rs[0] * .95, rs[0] * 1.38, rs[0] * 1.20, *rs[1:]]
+        b0 = len(V); m = len(pts)
+        for i, (p, r) in enumerate(zip(pts, rs)):
+            e = (pts[min(i + 1, m - 1)] - pts[max(i - 1, 0)]).normalized(); u = Vector((1, .01, 0)); u = (u - e * u.dot(e)).normalized(); w = e.cross(u)
+            for k in range(N): a = k / N * 2 * math.pi; q = r * (1 + (.55 * math.exp(-max(p.z, 0) / .10) * max(0, math.cos(a * 2.5 + seed)) ** 2 if t == 0 else 0)); V.append(p + (u * math.cos(a) + w * math.sin(a)) * q)
+        V += [pts[0], pts[-1]]; c0, c1 = len(V) - 2, len(V) - 1
+        for k in range(N):
+            j = (k + 1) % N; T += [(c0, b0 + j, b0 + k), (c1, b0 + (m - 1) * N + k, b0 + (m - 1) * N + j)]; Q += [(b0 + i * N + k, b0 + i * N + j, b0 + (i + 1) * N + j, b0 + (i + 1) * N + k) for i in range(m - 1)]
+    o = malla('tr', V, [np.array(Q), np.array(T)], ON['tronco']); m = o.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = .0095; k = o.modifiers.new('s', 'SMOOTH'); k.factor = .5; k.iterations = 16
+    ev = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); n = len(me.vertices); co, no = np.empty(n * 3, 'f4'), np.empty(n * 3, 'f4'); me.vertices.foreach_get('co', co); me.vertices.foreach_get('normal', no); f = np.empty(len(me.loops), 'i4'); me.loops.foreach_get('vertex_index', f); f = f.reshape(-1, 4); ev.to_mesh_clear(); old = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(old)
+    co, no = co.reshape(-1, 3), no.reshape(-1, 3); z = np.clip(co[:, 2], 0, 2); g = np.clip(1.15 - z * .55, .35, 1); s = seed * 3.1
+    b = np.array([noise.noise((x * 7 + s, y * 7, c * 5)) + .5 * noise.noise((x * 17, y * 17 + s, c * 9)) for x, y, c in co]); r1 = np.array([abs(noise.noise((x * 34 + .8 * noise.noise((x * 9, y * 9, c * 9)), y * 34 + s, c * 5.5))) for x, y, c in co]); r2 = np.array([abs(noise.noise((x * 75, y * 75 + s, c * 13))) for x, y, c in co])
+    return co + no * ((b * .013 + np.clip(r1, 0, .28) * .030 - .004 + np.clip(r2, 0, .25) * .010) * g)[:, None], f
+
 def almendro(seed, h=4.2):
     """Almendro en vaso: cruz baja, ramas principales abiertas, brotes largos y hojas en espiral."""
-    rng = random.Random(seed); V, F, UV, S_ = [], [], [], []
+    rng = random.Random(seed); V, F, UV, S_, G_ = [], [], [], [], []
     def tube(pts, rs, n, v0):
         b0 = len(V); L = v0; per = max(1, round(rs[0] * 2 * math.pi / .16))
         ls = [v0]
@@ -76,7 +96,7 @@ def almendro(seed, h=4.2):
         n = [5, 7, 6, 6, 7][lvl]; pts, rs = [p], [r]; cur = Vector((rng.gauss(0, 1), rng.gauss(0, 1), 0)) * [.05, .07, .09, .10, .07][lvl]; up = [.0, .06, .05, .05, .075][lvl]
         for i in range(n): d = (d + cur / 2 + Vector((rng.gauss(0, .05), rng.gauss(0, .05), rng.gauss(0, .04) + up))).normalized(); p = p + d * ln / n; pts.append(p); rs.append(r * (1 - [.22, .45, .5, .55, .75][lvl] * (i + 1) / n))
         if lvl == 0: rs[0] *= 1.45; rs[1] *= 1.12
-        tube(pts, rs, [16, 10, 7, 5, 3][lvl], rng.random() * 3)
+        v0 = rng.random() * 3; G_.append((pts, rs)) if lvl < 2 else tube(pts, rs, [16, 10, 8, 5, 3][lvl], v0)
         if lvl >= 2: S_.append((pts, lvl))
         if lvl == 4: return
         k = [4, 5, 5, 6][lvl]
@@ -84,7 +104,7 @@ def almendro(seed, h=4.2):
             q = 1.0 if lvl == 0 or j == 0 else rng.uniform(.28, .98); i = min(int(q * n), n - 1); f = q * n - i; t = pts[i].lerp(pts[i + 1], f); az = (j + rng.random() * .7) / k * 2 * math.pi; dd = (pts[i + 1] - pts[i]).normalized(); o = dd.orthogonal().normalized(); sp = [.95, .75, .80, .75][lvl] * (rng.uniform(.8, 1.15) if j or lvl == 0 else .35); nd = (dd + (Matrix.Rotation(az, 3, dd) @ o) * sp).normalized()
             if nd.z < -.15: nd.z *= .3
             grow(t, nd.normalized(), [1.15, .80, .56, .52][lvl] * rng.uniform(.75, 1.2) * h / 4.2, rs[i] * [.62, .52, .48, .42][lvl], lvl + 1)
-    grow(Vector((0, 0, -.12)), Vector((rng.gauss(0, .09), rng.gauss(0, .09), 1)), .95, .105, 0); me = malla(f'almendro{seed}', V, np.array(F), ON['corteza'], UV)
+    grow(Vector((0, 0, -.12)), Vector((rng.gauss(0, .09), rng.gauss(0, .09), 1)), .95, .105, 0); VT, FT = tronco(G_, seed); nf = len(F); me = malla(f'almendro{seed}', np.concatenate([np.array(V, 'f4'), VT]), np.concatenate([np.array(F), FT + len(V)]), ON['corteza'], UV + [(0, 0)] * (len(FT) * 4)); me.data.materials.append(ON['tronco']); me.data.polygons.foreach_set('material_index', np.repeat([0, 1], [nf, len(FT)]).astype('i4'))
     # hojas lanceoladas, dobladas por el nervio, en espiral a lo largo de cada brote
     g = np.random.default_rng(seed); B, D, T = [], [], []
     for pts, lvl in S_:
@@ -97,6 +117,8 @@ def almendro(seed, h=4.2):
 
 def mats():
     m, nt, b = mat('corteza', Roughness=.95, Specular_IOR_Level=.15); tc = nt.nodes.new('ShaderNodeUVMap'); tc.uv_map = 'uv'; f = foto_tex(nt, 'corteza.jpg', tc.outputs[0]); h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = .30; h.inputs['Value'].default_value = .62; nt.links.new(f, h.inputs['Color']); c = mix(nt, 'MULTIPLY', 1.0, h.outputs[0], (.95, .78, .66)); c = mix(nt, 'MULTIPLY', noise_col(nt, 5, 6, .42, .66, None), c, (.45, .42, .42)); nt.links.new(c, b.inputs['Base Color']); nt.links.new(normal_foto(nt, foto_tex(nt, 'corteza_normal.jpg', tc.outputs[0], True), 1.6), b.inputs['Normal']); haze(nt, m); ON['corteza'] = m
+    m, nt, b = mat('tronco', Roughness=.96, Specular_IOR_Level=.12); v = escala(nt, 1.9); f = foto_tex(nt, 'corteza.jpg', v, False, True); h = nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = .30; h.inputs['Value'].default_value = .72; nt.links.new(f, h.inputs['Color']); c = mix(nt, 'MULTIPLY', 1.0, h.outputs[0], (.96, .80, .68)); c = mix(nt, 'MULTIPLY', noise_col(nt, 5, 6, .42, .66, None), c, (.50, .46, .45)); g = nt.nodes.new('ShaderNodeNewGeometry'); r = nt.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value = .44; r.inputs[2].default_value = .52; r.inputs[3].default_value = 1; r.inputs[4].default_value = 0; nt.links.new(g.outputs['Pointiness'], r.inputs[0]); c = mix(nt, 'MULTIPLY', r.outputs[0], c, (.30, .26, .25)); nt.links.new(c, b.inputs['Base Color'])
+    bw = nt.nodes.new('ShaderNodeRGBToBW'); nt.links.new(foto_tex(nt, 'corteza.jpg', v, False, True), bw.inputs[0]); bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .8; bu.inputs['Distance'].default_value = .012; nt.links.new(bw.outputs[0], bu.inputs['Height']); nt.links.new(bu.outputs[0], b.inputs['Normal']); haze(nt, m); ON['tronco'] = m
     m, nt, b = mat('hoja', Roughness=.42, Specular_IOR_Level=.45); g = nt.nodes.new('ShaderNodeNewGeometry')
     c = mix(nt, 'MIX', g.outputs['Random Per Island'], (.060, .108, .024), (.165, .215, .060)); c = mix(nt, 'MIX', noise_col(nt, 1.1, 3, .45, .70, None), c, (.20, .225, .055)); y = nt.nodes.new('ShaderNodeValue'); y.outputs[0].default_value = 0; ON['otono'] = y
     # amarillean hoja a hoja según el valor OTOÑO

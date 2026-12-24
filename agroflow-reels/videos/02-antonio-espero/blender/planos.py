@@ -227,7 +227,7 @@ GRANDE = ('A1', 'C1', 'D1', 'D3', 'F')      # planos abiertos: personajes a 1080
 if __name__ == '__main__':
     modo, ks, ts = sys.argv[1], sys.argv[2].split(','), [float(x) for x in sys.argv[3:]]; W = base_scene(); os.makedirs(OUT, exist_ok=True); esc = float(os.environ.get('ESC', '1')); sz = lambda b: (int(b * 9 * esc) // 2 * 2, int(b * 16 * esc) // 2 * 2); spp = int(os.environ.get('SPP', '0'))
     for k in ks:
-        P = prepara(W, k); fondo = F.ON['fondo'].inputs[0]; ojo = (W['c'] if k == 'D1' else W['a']).H['eye_l'].z; gente = W['a'].objs + W['c'].objs + W['a'].objs2 + W['c'].objs2 + [W['tel'], W['pant'], W['carp']]; t0 = P['t'][0]; tm = sum(P['t']) / 2; cb = sz(120 if k in GRANDE else 96); pz = sz(132 if k in GRANDE + ('B1',) else 104); L, mv = plan(W, k); open(f'{OUT}/ojo_{k}.txt', 'w').write(str(ojo))
+        P = prepara(W, k); fondo = F.ON['fondo'].inputs[0]; ojo = (W['c'] if k == 'D1' else W['a']).H['eye_l'].z; gente = W['a'].objs + W['c'].objs + W['a'].objs2 + W['c'].objs2 + [W['tel'], W['pant'], W['carp'], W['toma'], *W['toma'].children_recursive]; t0 = P['t'][0]; tm = sum(P['t']) / 2; cb = sz(120 if k in GRANDE else 96); pz = sz(132 if k in GRANDE + ('B1',) else 104); L, mv = plan(W, k); open(f'{OUT}/ojo_{k}.txt', 'w').write(str(ojo))
         if modo == 'plan': print(k, nfr(k), len(L), sum(max(mv[max(i - 1, 0):i + 1]) > 6 for i in L), 'movidos', flush=True); continue
         if modo == 'foto': L = [min(round((t - t0) * 30), nfr(k) - 1) for t in ts or [tm]]
         if modo != 'capa':

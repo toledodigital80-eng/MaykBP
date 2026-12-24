@@ -24,3 +24,17 @@ mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 
 Characters exported by Ara 3D Gen may be used in commercial and non-commercial
 projects without attribution.
+
+Skies and photo textures (all CC0 1.0), taken from the npm package
+aframe-enviropacks and cropped/resized here:
+
+  cielos/amanecer, tarde     Poly Haven, "Winter Lake 01"
+  cielos/dia, dia2           Poly Haven, "Abandoned Tank Farm 02"
+  cielos/ocaso               Poly Haven, "The Sky Is On Fire"
+  cielos/noche               Poly Haven, "Dikhololo Night"
+  textures/corteza*          Poly Haven, "Bark Brown 02"
+  textures/tierra*           Poly Haven, "Rock 05"
+  textures/madera            ambientCG, "Wood027"
+
+textures/presupuesto, nota and esfera are drawn by papeles.py. They use the
+typefaces Inter and Caveat, both under the SIL Open Font License 1.1.

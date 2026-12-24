@@ -43,6 +43,7 @@ class Plano:
         if k == 'E': s.e = sorted(glob.glob(O + '/e1/*.png')); s.ce = {}; return
         s.cam = CUTS[k]; s.ojo = float(open(f'{O}/ojo_{k}.txt').read()); m = rd(f'{O}/masc_{k}.png').astype('f4') / 255; s.a = 1 - m[..., 0]; hj, tr = m[..., 1], m[..., 2]; u = m.shape[1] / 1080; s.g = np.clip(des(hj, 14 * u) * 1.6, 0, 1) * (1 - .8 * np.clip(des(tr, 6 * u) * 1.5, 0, 1))
         s.pl = {num(f): f for f in glob.glob(O + '/placa_C1/*.png')} if k == 'C1' else {0: f'{O}/placa_{k}.png'}; s.cache = {}; fs = {num(f): f for f in glob.glob(f'{O}/capa_{k}/*.png') if re.search(r'/\d+\.png$', f)}; L = [int(x) for x in open(f'{O}/capa_{k}/lista.txt').read().split()]
+        if prueba: L = [i for i in L if i in fs]
         if set(L) - set(fs): raise SystemExit(f'faltan {len(set(L) - set(fs))} fotogramas de {k}')
         s.cp = {i: fs[i] for i in L}; s.L = L; s.cc = {}; s.fi = [ruido(a, 96, 54) for a in (6, 9, 7, 11)]; s.fl = ruido(40, 240, 135); s.prueba = prueba
     def _placa(s, j):

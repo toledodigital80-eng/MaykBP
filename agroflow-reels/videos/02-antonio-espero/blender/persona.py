@@ -114,7 +114,7 @@ class Persona:
         v[:, 1] -= v[B['groups']['body']][:, 1].min()
         s.v = v; s.ex = {e: sum(target(('expression/units/caucasian/' if '/' not in q else '') + q) * w for q, w in d.items()) for e, d in exprs.items()}
         s.objs = []; s.hide = set()
-        s._rig(); s.skinmat = skin_mat(name + '_piel', skin, tint); s.eyetex = eyes
+        s.uvname = 'uv'; s._rig(); s.skinmat = skin if hasattr(skin, 'node_tree') else None; s.skin = (skin, tint); s.eyetex = eyes
     # esqueleto
     def _rig(s):
         d = json.load(open(os.path.join(A, 'rig/rig.game_engine.json'))); d = d.get('bones', d); G = base()['groups']; bv = to_bl(s.v)
@@ -147,7 +147,7 @@ class Persona:
     def _obj(s, name, co, faces, uvs, fuv, W, m, shapes=None, sub=1, smooth=True):
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(c) for c in co], [], faces); 
         if uvs is not None:
-            l = me.uv_layers.new(); l.data.foreach_set('uv', np.asarray(uvs)[np.concatenate([np.asarray(f) for f in fuv])].ravel())
+            l = me.uv_layers.new(name='uv'); l.data.foreach_set('uv', np.asarray(uvs)[np.concatenate([np.asarray(f) for f in fuv])].ravel())
         me.validate(); me.materials.append(m); me.shade_smooth()
         o = bpy.data.objects.new(s.name + '_' + name, me); bpy.context.scene.collection.objects.link(o); o.parent = s.rig
         for k, a in W.items():
@@ -178,10 +178,17 @@ class Persona:
         sh = {e: to_bl(fit(p, s.v + d)) for e, d in s.ex.items()} if shapes and tweak is None else None
         return s._obj(name, co, faces, p['uvs'].reshape(-1, 2), fuv, W, m, sh, sub)
     def body(s, sub=1):
+        s.skinmat = s.skinmat or skin_mat(s.name + '_piel', *s.skin)
         B = base(); co = to_bl(s.v); ez = s.H['neck_01'].z; vis = (np.abs(co[:, 0]) < .075) & (co[:, 1] < s.H['neck_01'].y - .02) & (co[:, 2] > ez - .20); k = [i for i, f in enumerate(B['faces']) if any(vis[x] or x not in s.hide for x in f)]
         n = max(B['groups']['body']) + 1
         s.bodyo = s._obj('cuerpo', co[:n], [B['faces'][i] for i in k], B['vt'], [B['fuv'][i] for i in k], {a: w[:n] for a, w in s.W.items()}, s.skinmat, {e: to_bl(s.v + d)[:n] for e, d in s.ex.items()}, sub)
-        return s.bodyo
+        at = s.bodyo.data.attributes; at.new('reposo', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', co[:n].astype('f4').ravel()); br = np.clip(sum(a for k, a in s.W.items() if k.startswith(('lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')))[:n], 0, 1); at.new('brazo', 'FLOAT', 'POINT').data.foreach_set('value', br.astype('f4'))
+        nud = np.zeros(n); punta = np.zeros(n)      # nudillos y yemas: más rojos
+        for sd in 'lr':
+            for f in ('thumb', 'index', 'middle', 'ring', 'pinky'):
+                for j in (1, 2, 3): nud = np.maximum(nud, np.exp(-(np.linalg.norm(co[:n] - np.array(s.H[f'{f}_0{j}_{sd}']), axis=1) / (.013 if j > 1 else .016)) ** 2))
+                punta = np.maximum(punta, np.exp(-(np.linalg.norm(co[:n] - np.array(s.T[f'{f}_03_{sd}']), axis=1) / .016) ** 2))
+        at.new('nudillo', 'FLOAT', 'POINT').data.foreach_set('value', np.maximum(nud, punta * .8).astype('f4')); return s.bodyo
     def eyes(s):
         # globo con córnea: textura del iris y capa brillante
         m, nt, b = mat(s.name + '_ojo', Roughness=.12, Coat_Weight=.3, Coat_Roughness=.03, Specular_IOR_Level=.4); t = img(nt, s.eyetex); nt.links.new(t.outputs[0], b.inputs['Base Color'])
@@ -235,9 +242,9 @@ class Persona:
         c = side0.normalized()
         for i, fn in enumerate(['thumb', 'index', 'middle', 'ring', 'pinky']):
             for j in (1, 2, 3):
-                b = f'{fn}_0{j}_{sd}'; a = curl[i] * (75 if fn != 'thumb' else 35)
+                b = f'{fn}_0{j}_{sd}'; q_ = curl[i]; a = q_[j - 1] if isinstance(q_, tuple) else q_ * (75 if fn != 'thumb' else 35)
                 axis = c * -sg if fn != 'thumb' else f0
-                if fn == 'thumb': a *= (.5 if j == 1 else 1); axis = (c * .2 * sg - f0 * -0.0 + p0 * 0 + f0 * sg * -.8).normalized() if j == 1 else (p0.cross(side0).normalized() * 0 + (H[f'thumb_03_{sd}'] - H[f'thumb_02_{sd}']).cross(p0)).normalized()
+                if fn == 'thumb': a *= (.5 if j == 1 and not isinstance(q_, tuple) else 1); axis = (c * .2 * sg - f0 * -0.0 + p0 * 0 + f0 * sg * -.8).normalized() if j == 1 else (p0.cross(side0).normalized() * 0 + (H[f'thumb_03_{sd}'] - H[f'thumb_02_{sd}']).cross(p0)).normalized()
                 s.Q[b] = Matrix.Rotation(math.radians(a), 3, axis)
         s._D = {k: m for k, m in s._D.items() if not s._below(k, 'lowerarm_' + sd)}
     def foot(s, sd, tgt, pitch=0, yaw=0):

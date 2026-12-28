@@ -30,6 +30,8 @@ jobs:
           # Formspree está desactivado hasta tener su contrato de encargado del tratamiento (ver README).
           # No es secreta: acaba en el JS público. La variable de GitHub, si existe, tiene prioridad.
           VITE_AIRTABLE_WEBHOOK_URL: ${{ vars.VITE_AIRTABLE_WEBHOOK_URL || 'https://hooks.airtable.com/workflows/v1/genericWebhook/appXyHBvh2D87qmQE/wfle3Jdu3AsN17hrN/wtrMJE4aeB9zT2T7S' }}
+          # Token de Cloudflare Web Analytics. Tampoco es secreto: va en el HTML público.
+          VITE_CLOUDFLARE_ANALYTICS_TOKEN: ${{ vars.VITE_CLOUDFLARE_ANALYTICS_TOKEN || '5c949d607c7a4f2e9c6a3ebdfeb5daf6' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

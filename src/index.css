@@ -43,6 +43,11 @@
 }
 
 @layer base {
+  /* Alto de la cabecera fija, para que no tape el título del apartado */
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
   body {
     font-family: var(--font-sans);
     color: #1A1C18; /* Ink */

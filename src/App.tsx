@@ -165,14 +165,16 @@ export default function App() {
           </button>
         </div>
 
-        {/* Mobile Nav menu */}
+        {/* Menú móvil: no animar "height" aquí. Al medirla, Motion restaura la posición de la página
+            y cancela el desplazamiento al apartado. Flota para que al cerrarse no se mueva el contenido. */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div 
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden border-t border-slate-200 bg-white"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="md:hidden absolute top-full inset-x-0 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-y border-slate-200 bg-white shadow-lg"
             >
               <div className="px-4 py-5 space-y-3 flex flex-col">
                 <button onClick={() => scrollToSection('problematica')} className="text-left font-semibold text-slate-700 py-1.5 border-b border-slate-100 hover:text-agro-600">El Problema de Base</button>

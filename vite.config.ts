@@ -14,7 +14,7 @@ function cloudflareAnalytics(token: string | undefined): Plugin {
         {
           tag: 'script',
           attrs: {
-            defer: true,
+            type: 'module',
             src: 'https://static.cloudflareinsights.com/beacon.min.js',
             'data-cf-beacon': JSON.stringify({token}),
           },

@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Blender: fotogramas intermedios del render
+blender/salida/*_frames*/
+blender/salida/*_prueba_*.png
+*.blend1
+__pycache__/

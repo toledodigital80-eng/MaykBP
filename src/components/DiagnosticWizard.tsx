@@ -507,7 +507,7 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialS
 
                       {/* Información básica sobre protección de datos (art. 11 LOPDGDD) */}
                       <p className="text-[10px] leading-relaxed text-slate-500 bg-white border border-slate-200 rounded-md p-2.5">
-                        <strong>Responsable:</strong> {TITULAR.nombre}. <strong>Finalidad:</strong> atender su solicitud de diagnóstico y contactar con usted. <strong>Legitimación:</strong> su consentimiento. <strong>Destinatarios:</strong> no se ceden datos a terceros; Airtable y Formspree los tratan por cuenta del responsable. <strong>Derechos:</strong> acceso, rectificación, supresión y otros, como se explica en la{' '}
+                        <strong>Responsable:</strong> {TITULAR.nombre}. <strong>Finalidad:</strong> atender su solicitud de diagnóstico y contactar con usted. <strong>Legitimación:</strong> su consentimiento. <strong>Destinatarios:</strong> no se ceden datos a terceros; Airtable los almacena como encargado del tratamiento. <strong>Derechos:</strong> acceso, rectificación, supresión y otros, como se explica en la{' '}
                         <a href="#privacidad" target="_blank" rel="noopener" className="underline hover:text-agro-700">política de privacidad</a>.
                       </p>
 

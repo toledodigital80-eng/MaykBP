@@ -3,10 +3,9 @@
 Landing de captación de AGROFLOW™ (ingeniería comercial para empresas agrícolas en España),
 portada desde Google AI Studio a un proyecto **Vite + React + Tailwind** listo para **GitHub Pages**.
 
-Cada solicitud del autodiagnóstico se envía en paralelo a:
-
-- **Formspree** → te llega por email y confirma a la web que la solicitud se ha recibido.
-- **Airtable** (base *AGROFLOW CRM*, tabla **Leads**) → mediante el webhook de una automatización.
+Cada solicitud del autodiagnóstico se envía a **Airtable** (base *AGROFLOW CRM*, tabla **Leads**)
+mediante el webhook de una automatización. El código también admite **Formspree** (copia por email y
+confirmación de que la solicitud ha llegado), ahora desactivado.
 
 ## Desarrollo local
 
@@ -20,7 +19,11 @@ npm run build && npm run preview
 Si no defines ninguna variable, en `npm run dev` el lead solo se muestra en la consola; en una web compilada
 el formulario muestra un error.
 
-## 1. Formspree (email)
+## 1. Formspree (email) — desactivado
+
+No lo actives en la web publicada hasta tener su contrato de encargado del tratamiento (art. 28 RGPD).
+Al activarlo, añade Formspree a la Política de Privacidad y al texto del formulario, y
+`VITE_FORMSPREE_ENDPOINT` al paso `npm run build` de `.github/workflows/deploy.yml`.
 
 1. Crea un formulario en <https://formspree.io> con el email donde quieres recibir los leads.
 2. Copia el endpoint (`https://formspree.io/f/xxxxxxx`) → variable `VITE_FORMSPREE_ENDPOINT`.
@@ -60,8 +63,8 @@ formulario (`URLSearchParams`) porque es el único de los dos que el navegador p
 
 1. En el repositorio: **Settings → Pages → Source: GitHub Actions**.
 2. **Settings → Secrets and variables → Actions → Variables**: no hace falta crear nada.
-   Las URLs de Formspree y del webhook de Airtable ya vienen configuradas en `.github/workflows/deploy.yml`
-   (crea `VITE_FORMSPREE_ENDPOINT` o `VITE_AIRTABLE_WEBHOOK_URL` solo si quieres cambiarlas).
+   La URL del webhook de Airtable ya viene configurada en `.github/workflows/deploy.yml`
+   (crea `VITE_AIRTABLE_WEBHOOK_URL` solo si quieres cambiarla).
 3. Haz push a `main` (o ejecuta el workflow *Deploy to GitHub Pages* a mano). La web quedará en
    `https://<usuario>.github.io/<repositorio>/`.
 

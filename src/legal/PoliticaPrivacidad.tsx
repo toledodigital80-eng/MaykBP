@@ -63,7 +63,6 @@ export default function PoliticaPrivacidad() {
       </p>
       <ul>
         <li><strong>Airtable (Formagrid Inc.):</strong> almacenamiento de las solicitudes en el CRM y envío del aviso interno por correo.</li>
-        <li><strong>Formspree:</strong> recepción de una copia de cada solicitud, confirmación de que ha llegado y envío de esa copia por correo al responsable. Recibe también datos técnicos de conexión, como la dirección IP.</li>
         <li><strong>GitHub, Inc. (GitHub Pages):</strong> alojamiento de la web. Registra datos técnicos de conexión, como la dirección IP, por motivos de seguridad.</li>
       </ul>
 

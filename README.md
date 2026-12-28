@@ -59,7 +59,16 @@ Después de crear el registro, la misma automatización envía un email de aviso
 El webhook solo acepta `application/json` o `application/x-www-form-urlencoded`; la landing envía
 formulario (`URLSearchParams`) porque es el único de los dos que el navegador permite sin CORS.
 
-## 3. Publicar en GitHub Pages
+## 3. Estadísticas de visitas (Cloudflare Web Analytics)
+
+El token del sitio va en `VITE_CLOUDFLARE_ANALYTICS_TOKEN` (`.github/workflows/deploy.yml`). Si está vacío, la web
+se publica sin estadísticas; en ese caso, quita también a Cloudflare de la Política de Privacidad.
+
+- Los datos se ven en <https://dash.cloudflare.com> → **Web Analytics**.
+- El sitio de Cloudflare debe incluir a los visitantes de la UE; si se excluyen, no se cuentan las visitas de España.
+- Cloudflare no registra los parámetros UTM. La campaña de cada solicitud se ve en Airtable (campo Notas).
+
+## 4. Publicar en GitHub Pages
 
 1. En el repositorio: **Settings → Pages → Source: GitHub Actions**.
 2. **Settings → Secrets and variables → Actions → Variables**: no hace falta crear nada.

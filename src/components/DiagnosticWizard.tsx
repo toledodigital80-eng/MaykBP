@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Check, ChevronLeft, Calendar, Info, ShieldCheck, Milestone, AlertTriangle } from 'lucide-react';
 import { DIAGNOSTIC_QUESTIONS } from '../data';
 import { LeadSubmission, CompanySector, FollowUpChannel } from '../types';
-import { submitLead, PROVINCES } from '../lib/submitLead';
+import { submitLead, PROVINCES, SubmitResult } from '../lib/submitLead';
+import { whatsappUrl } from './WhatsAppButton';
 import { TITULAR } from '../legal/titular';
 
 interface DiagnosticWizardProps {
@@ -34,6 +35,8 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialS
   const [consent, setConsent] = useState<boolean>(false);
   const [honeypot, setHoneypot] = useState<string>('');
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [sendFailed, setSendFailed] = useState(false);
+  const [submitResult, setSubmitResult] = useState<SubmitResult>('confirmed');
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState<boolean>(false);
 
@@ -66,6 +69,7 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialS
     setIsCompleted(false);
     setSubmitted(false);
     setSubmitError(null);
+    setSendFailed(false);
   };
 
   const scoreSum = answers.reduce(
@@ -118,9 +122,14 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialS
 
   const report = getHealthReport();
 
+  const whatsappHref = whatsappUrl(
+    `Hola Maykel, soy ${name.trim()}, de ${company.trim()}. He solicitado el diagnóstico comercial en la web y quiero asegurarme de que le ha llegado.`
+  );
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
+    setSendFailed(false);
     if (!name.trim() || !email.trim() || !phone.trim() || !company.trim()) {
       setSubmitError('Por favor, rellene todos los campos requeridos.');
       return;
@@ -153,11 +162,13 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialS
     setSubmitting(true);
     try {
       // Bots que rellenan el campo oculto: simulamos éxito sin enviar nada
-      if (!honeypot) await submitLead(lead);
+      const result = honeypot ? 'confirmed' : await submitLead(lead);
+      setSubmitResult(result);
       setSubmitted(true);
-      onSubmitSuccess(lead);
+      if (result === 'confirmed') onSubmitSuccess(lead);
     } catch {
-      setSubmitError('No hemos podido enviar su solicitud. Inténtelo de nuevo en unos segundos.');
+      setSubmitError('No hemos podido confirmar que su solicitud haya llegado. Inténtelo de nuevo en unos segundos o escríbanos por WhatsApp.');
+      setSendFailed(true);
     } finally {
       setSubmitting(false);
     }
@@ -503,7 +514,14 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialS
                       {submitError && (
                         <div role="alert" className="flex items-start gap-2 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-md p-3">
                           <AlertTriangle className="h-4 w-4 flex-shrink-0" />
-                          <span>{submitError}</span>
+                          <span>
+                            {submitError}
+                            {sendFailed && (
+                              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="block mt-1.5 font-bold underline">
+                                Escribir por WhatsApp al {TITULAR.telefono}
+                              </a>
+                            )}
+                          </span>
                         </div>
                       )}
 
@@ -533,14 +551,22 @@ export default function DiagnosticWizard({ initialEstimatedLostRevenue, initialS
                   </div>
                   <div className="space-y-2">
                     <h4 className="text-2xl font-bold font-display text-slate-800">
-                      ¡Solicitud Recibida Correctamente!
+                      {submitResult === 'confirmed' ? '¡Solicitud Recibida Correctamente!' : 'Solicitud enviada'}
                     </h4>
                     <p className="text-slate-600 max-w-lg mx-auto text-sm">
-                      Hola <strong>{name}</strong>, hemos registrado su autoevaluación comercial de la empresa <strong>{company}</strong> con una puntuación de ({scoreSum}/{maxScore}).
+                      Hola <strong>{name}</strong>, {submitResult === 'confirmed' ? 'hemos registrado' : 'hemos enviado'} su autoevaluación comercial de la empresa <strong>{company}</strong> con una puntuación de ({scoreSum}/{maxScore}).
                     </p>
                     <p className="text-slate-600 max-w-lg mx-auto text-sm">
                       {TITULAR.nombre} revisará sus respuestas y le contactará en menos de 24 horas laborables al teléfono <strong>{phone}</strong> (o al correo {email}) para concretar el día y la hora de la videollamada de diagnóstico.
                     </p>
+                    {submitResult === 'unconfirmed' && (
+                      <p className="text-slate-600 max-w-lg mx-auto text-sm">
+                        La web no puede comprobar la recepción. Para asegurarse,{' '}
+                        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-agro-700 underline">
+                          avísenos por WhatsApp
+                        </a>.
+                      </p>
+                    )}
                   </div>
                   <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl max-w-sm mx-auto text-xs text-slate-500">
                     <span className="font-bold text-slate-700 uppercase block mb-1">¿Qué preparará Maykel para la llamada?</span>

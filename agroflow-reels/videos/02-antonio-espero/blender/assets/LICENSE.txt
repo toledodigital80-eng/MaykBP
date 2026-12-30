@@ -36,5 +36,9 @@ aframe-enviropacks and cropped/resized here:
   textures/tierra*           Poly Haven, "Rock 05"
   textures/madera            ambientCG, "Wood027"
 
+cielos/ocaso_luz.hdr is the original 1K HDRI of the same "The Sky Is On Fire"
+(https://polyhaven.com/a/the_sky_is_on_fire, CC0 1.0), unmodified. It lights the
+sunset shot.
+
 textures/presupuesto, nota and esfera are drawn by papeles.py. They use the
 typefaces Inter and Caveat, both under the SIL Open Font License 1.1.

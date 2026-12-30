@@ -23,7 +23,7 @@ CUTS = dict(
   MANOS=dict(t=(21.3, 22.5), H=.36, d=2, az=0, f=-1.10, hc=1.06, sol=(30, -30), hz=(.78, .76, .70), dof=0),
   D3=dict(t=(21.3, 22.5), H=2.05, d=4.6, az=0, f=.47, hc=1.35, sol=(30, -30), hz=(0.66, 0.74, 0.8), dof=9, sujeto=(.05, 0)),
   D4=dict(t=(22.5, 23.7), H=1.15, d=2.9, az=60, f=.505, hc=1.52, sol=(30, 5), hz=(0.66, 0.74, 0.8), dof=5.6, sujeto=(-.34, 0)),
-  F=dict(t=(28.2, 36.1), H=2.9, d=5.5, az=180, f=.665, hc=1.35, sol=(6, 4), hz=(.66, .36, .30), hs=.40, dof=0, st=.17, luz=1.25, rel=.32),
+  F=dict(t=(28.2, 36.1), H=2.9, d=5.5, az=180, f=.665, hc=1.35, sol=(6, 4), hz=(.66, .36, .30), hs=.40, dof=0, luz=2.125, rel=.32, foto=('ocaso_luz.hdr', 34, .55, (1, .42, .16))),
 )
 def base_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True); W = F.finca(); S = bpy.context.scene; r = S.render
@@ -137,7 +137,7 @@ def actua(W, k, t):
         D = c.D('hand_l'); f0 = (c.H['middle_01_l'] - c.H['hand_l']).normalized(); W['carp'].matrix_world = c.world @ (Matrix.Translation(D @ (c.H['hand_l'] + f0 * .075) + Vector((-.030, 0, .075))) @ Matrix.Rotation(math.radians(-90 + 8), 4, 'Z') @ Matrix.Rotation(math.radians(8), 4, 'Y'))
 def luz(P, t=0):
     F.ON['otono'].outputs[0].default_value = P_.get('oto', 0)
-    if P is not CUTS['C1']: return F.cielo(P['sol'][0], P['sol'][1], hz=P['hz'], strength=P.get('st', .12), hs=P.get('hs', .55), sun=P.get('luz', 1.0))
+    if P is not CUTS['C1']: return F.cielo(P['sol'][0], P['sol'][1], hz=P['hz'], strength=P.get('st', .12), hs=P.get('hs', .55), sun=P.get('luz', 1.0), foto=P.get('foto'))
     # dos días completos en 2,5 s: el sol cruza, cae la noche y las hojas amarillean
     u = min(max((t - 13.0) / 2.5, 0), 1); F.ON['otono'].outputs[0].default_value = .5 * u; f = (u * 2 + .12) % 1; dia = f / .68
     if dia < 1: e = math.sin(dia * math.pi); w = 1 - e; F.cielo(5 + 45 * e, -75 + 150 * dia, hz=(.74 + .2 * w, .74 - .1 * w, .72 - .3 * w), strength=.05 + .07 * min(1, e * 2.5), hs=.12 + .43 * min(1, e * 2), sun=min(1, .15 + e * 2))

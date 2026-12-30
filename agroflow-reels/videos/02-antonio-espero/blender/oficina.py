@@ -116,10 +116,10 @@ def oficina():
     if not w.node_tree: w.use_nodes = True
     bg = w.node_tree.nodes['Background']; l = bpy.data.lights.new('sol', 'SUN'); l.angle = .007; so = bpy.data.objects.new('sol', l); S.collection.objects.link(so); la = bpy.data.lights.new('claro', 'AREA'); la.shape = 'RECTANGLE'; la.size = 1.3; la.size_y = 2.8; ar = bpy.data.objects.new('claro', la); S.collection.objects.link(ar); ar.location = (-1.84, .1, 1.05); ar.rotation_euler = (0, math.radians(-90), 0); ar.visible_camera = False
     lr = bpy.data.lights.new('rell', 'AREA'); lr.size = 1.6; ro = bpy.data.objects.new('rell', lr); S.collection.objects.link(ro); ro.location = (.9, -1.6, 1.5); ro.rotation_euler = (Vector((.9, -1.6, 1.5)) - Vector((0, .3, .1))).to_track_quat('Z', 'Y').to_euler(); ro.visible_camera = False
-    def estado(k, dia):
-        """k 0..1: polvo acumulado; dia: días transcurridos (0..n); la parte entera es de día y el final de cada uno, noche."""
+    def estado(k, dia, rumbo=None):
+        """k 0..1: polvo acumulado; dia: días transcurridos (0..n); la parte entera es de día y el final de cada uno, noche. rumbo = (centro, recorrido): el sol cambia de color igual, pero solo recorre ese trozo de cielo."""
         for v in V: v.outputs[0].default_value = k
-        tv.outputs[0].default_value = .85 * max(0, min((k - .35) / .5, 1)); f = dia % 1; d = min(f / .74, 1); q = math.sin(d * math.pi); az, el = math.radians(-34 + 62 * d), math.radians(24 + 8.5 * q); v = Vector((-math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); so.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
+        tv.outputs[0].default_value = .85 * max(0, min((k - .35) / .5, 1)); f = dia % 1; d = min(f / .74, 1); q = math.sin(d * math.pi); u = rumbo[0] + (d - .5) * rumbo[1] if rumbo else d; az, el = math.radians(-34 + 62 * u), math.radians(24 + 8.5 * math.sin(u * math.pi)); v = Vector((-math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); so.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
         s = min(1, q * 2.4); n = math.sin(max(0, (f - .74) / .26) * math.pi)
         if f > .74: v = Vector((-math.cos(.30) * math.cos(.47), -math.sin(.30) * math.cos(.47), math.sin(.47))); so.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
         l.energy = 12.5 * s if f <= .74 else 1.5 * n; l.color = (1, .58 + .30 * q, .28 + .48 * q) if f <= .74 else (.42, .60, 1); la.energy = 9 + 19 * s; la.color = (.50 + .30 * s, .64 + .22 * s, 1); lr.energy = 4.0 + 4.5 * s; lr.color = (.62 + .38 * s, .74 + .18 * s, 1 - .18 * s); bg.inputs[0].default_value = (.24 + .16 * s, .32 + .10 * s, .50 - .06 * s, 1); bg.inputs[1].default_value = .24 + .04 * s

@@ -25,3 +25,11 @@ Los apartados de arriba son de la versión dibujada. Esta es 3D realista hecha c
 - Música: la pista se apagaba en el segundo 27 y el cierre quedaba casi mudo. `montar_musica.py` repite dos compases y el acorde final cae al terminar la voz; con la voz suena igual que antes y al final sube 9 dB.
 - Audio: −14,0 LUFS integrados, pico −1,6 dBFS. Medido, no escuchado.
 - Exportar: `bash exportar.sh`.
+
+## Mejora de luz (30 dic)
+
+De una lista de 12 técnicas 3D, 8 ya estaban y 2 no hacen falta (en el vídeo no hay agua). Se han añadido las otras dos. Solo cambian 2 de los 14 planos: la oficina y el atardecer.
+
+- **Atardecer:** la luz sale de la misma foto del cielo que se ve. La tierra, los almendros y la camisa recogen el naranja.
+- **Oficina:** rayos de sol que entran por la persiana, cálidos de día y casi invisibles de noche. Van reforzados: con su intensidad natural apenas se verían. Se desplazan más despacio que el sol, porque a su velocidad real titilaban.
+- De paso, en el atardecer: unas rayas blancas en el cuello de la camisa, destellos blancos sueltos en las hojas y un hilo de luz al pie de la colina.

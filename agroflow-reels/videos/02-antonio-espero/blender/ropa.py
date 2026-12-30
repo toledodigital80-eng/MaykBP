@@ -160,7 +160,7 @@ def camisa_antonio(p, corte=.42):
         hom = lambda sg: (lambda C: np.stack([C[:, 0] * 0, sg * np.clip((C[:, 2] - zs + .05) / .08, 0, 1), C[:, 0] * 0 + 1], 1))      # por el hombro la tela pasa hacia atrás
         G += [(np.nonzero(t & fr)[0], hom(1), xz), (np.nonzero(t & ~fr)[0], hom(-1), lambda q: q[:, [0, 2]] * (-1, 1))]
         for i, sd in ((3, 'r'), (4, 'l')): A, d, _ = eje(p, 'upperarm_' + sd, 'hand_' + sd); d = np.array(d); G.append((np.nonzero(isl == i)[0], cte(*-d), lambda q, A=np.array(A), d=d: np.stack([(q - A)[:, 0] * 0, -((q - A) @ d)], 1)))
-        G.append((np.nonzero(isl == 5)[0], cte(0, 0, 1), xz)); return G
+        cu = np.nonzero(isl == 5)[0]; m = cen[cu].mean(0); G.append((cu, lambda C, m=m: np.stack([m[1] - C[:, 1], C[:, 0] - m[0], C[:, 0] * 0], 1), xz)); return G      # el cuello, al hilo del contorno: así el dibujo no se estira en el doblez
     o, isl, cen, co = prenda(p, n01, M, lambda i, c: 0 if i in (1, 3, 4, 5) else 1, telas)
     if corte:
         me = o.data; bm = bmesh.new(); bm.from_mesh(me); dv = bm.verts.layers.deform.verify(); L = {}

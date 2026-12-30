@@ -1,5 +1,5 @@
 """La finca de almendros: suelo labrado, árboles, colinas, cortijo, riego y cielo físico."""
-import bpy, bmesh, cv2, math, random, numpy as np
+import bpy, bmesh, cv2, math, os, random, numpy as np
 from mathutils import Vector, Matrix, noise
 from persona import mat, mix, bump, TEX
 from reparto import mesh_obj, box
@@ -208,8 +208,9 @@ def toma(loc=(0, 0)):
     cyl((0, 0, -.015), (0, 0, .02), .022, r).parent = v
     return E, v, O
 
-def cielo(elev, az, sun=1.0, strength=.12, dust=1.0, hz=(.75, .72, .68), hs=.55):
-    """Cielo físico; az = grados, 0 = sol detrás de la cámara que mira a +Y (sol en -Y)."""
+def cielo(elev, az, sun=1.0, strength=.12, dust=1.0, hz=(.75, .72, .68), hs=.55, foto=None):
+    """Cielo físico; az = grados, 0 = sol detrás de la cámara que mira a +Y (sol en -Y).
+    foto = (panorámica HDR, giro en grados, intensidad, color del sol): la luz sale de la misma foto que se ve en el plano."""
     S = bpy.context.scene; w = S.world or bpy.data.worlds.new('cielo'); S.world = w
     if not w.node_tree: w.use_nodes = True
     nt = w.node_tree; sk = nt.nodes.get('SKY'); bg = nt.nodes.get('LUZ') or next(n for n in nt.nodes if n.type == 'BACKGROUND')
@@ -223,7 +224,7 @@ def cielo(elev, az, sun=1.0, strength=.12, dust=1.0, hz=(.75, .72, .68), hs=.55)
         for i in (0, 1): d = nt.nodes.new('ShaderNodeMath'); d.operation = 'DIVIDE'; nt.links.new(sp.outputs[i], d.inputs[0]); ad = nt.nodes.new('ShaderNodeMath'); ad.inputs[1].default_value = .12; nt.links.new(mx.outputs[0], ad.inputs[0]); nt.links.new(ad.outputs[0], d.inputs[1]); nt.links.new(d.outputs[0], cv.inputs[i])
         mp = nt.nodes.new('ShaderNodeMapping'); mp.name = 'NUBE'; mp.inputs['Scale'].default_value = (.55, 1.0, 1); nt.links.new(cv.outputs[0], mp.inputs[0]); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.1; n.inputs['Detail'].default_value = 9; n.inputs['Distortion'].default_value = .4; nt.links.new(mp.outputs[0], n.inputs['Vector'])
         r = nt.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value = .53; r.inputs[2].default_value = .78; r.inputs[4].default_value = .75; nt.links.new(n.outputs['Fac'], r.inputs[0])
-        cl = nt.nodes.new('ShaderNodeRGB'); cl.name = 'COLNUBE'; nt.links.new(mix(nt, 'MIX', r.outputs[0], sk.outputs[0], cl.outputs[0]), bg.inputs[0])
+        cl = nt.nodes.new('ShaderNodeRGB'); cl.name = 'COLNUBE'; ON['cielo'] = mix(nt, 'MIX', r.outputs[0], sk.outputs[0], cl.outputs[0])
         l = bpy.data.lights.new('sol', 'SUN'); o = bpy.data.objects.new('sol', l); S.collection.objects.link(o); ON['sol'] = o
     sk.sun_elevation = math.radians(max(elev, .5)); sk.sun_rotation = math.radians(180 - az)
     for a, v in (('air_density', 1.0), ('aerosol_density', dust), ('dust_density', dust)):
@@ -232,4 +233,9 @@ def cielo(elev, az, sun=1.0, strength=.12, dust=1.0, hz=(.75, .72, .68), hs=.55)
     o = ON['sol']; e = math.radians(elev); a = math.radians(az); d = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); o.data.angle = .012
     k = min(max(elev / 35, 0), 1) ** .6; o.data.color = (1, .50 + .42 * k, .22 + .62 * k); o.data.energy = sun * 4.2 * (.35 + .65 * k)
     nt.nodes['COLNUBE'].outputs[0].default_value = (hz[0] * 5, hz[1] * 5, hz[2] * 5, 1)
+    if foto:
+        f, giro, fuerza, o.data.color = foto; e = nt.nodes.get('FOTO')
+        if not e: e = nt.nodes.new('ShaderNodeTexEnvironment'); e.name = 'FOTO'; tc = nt.nodes.new('ShaderNodeTexCoord'); g = nt.nodes.new('ShaderNodeMapping'); g.name = 'GIRO'; nt.links.new(tc.outputs['Generated'], g.inputs[0]); nt.links.new(g.outputs[0], e.inputs[0])
+        e.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets/cielos', f), check_existing=True); nt.nodes['GIRO'].inputs['Rotation'].default_value = (0, 0, math.radians(giro)); bg.inputs[1].default_value = fuerza
+    nt.links.new(e.outputs[0] if foto else ON['cielo'], bg.inputs[0])
     for em in ON['haze']: em.inputs[0].default_value = (*hz, 1); em.inputs[1].default_value = hs

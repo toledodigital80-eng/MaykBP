@@ -1,0 +1,3 @@
+// node captura.mjs 1 2 3 → out/v1.png …
+import { abrir, AQUI } from './servidor.mjs';
+await Promise.all(process.argv.slice(2).map(async n => { const { pag, cerrar } = await abrir('index.html?v=' + n, 1080, 1920); await pag.waitForFunction('window.LISTO', null, { timeout: 100000 }); await pag.screenshot({ path: `${AQUI}/out/v${n}.png` }); await cerrar(); }));

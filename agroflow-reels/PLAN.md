@@ -6,7 +6,7 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 | --- | --- | --- | --- | --- |
 | 1 | Lun 4 ene | `01-presupuesto-sin-llamar` | clip.mp4 | Falta el clip original, sin subtítulos ni gráficos |
 | 2 | Jue 7 ene | `02-antonio-espero` | voz (Voz AGROFLOW) | **Aprobado**, listo para publicar: `final.mp4` y `post.txt`. 3D realista con Blender, solo con código (`blender/`). Versión definitiva: la del 30 dic, con la luz mejorada en la oficina y el atardecer. Las versiones anteriores siguen en `animacion/` (dibujada) y `animacion3d/` |
-| 3 | Vie 8 ene | `03-tres-fugas` | voz (Voz AGROFLOW) | Guion pendiente |
+| 3 | Vie 8 ene | `03-tres-fugas` | voz (Voz AGROFLOW) | Guion y storyboard hechos, **pendientes de aprobación**: `GUION.md` y `storyboard.jpg` |
 | 4 | Lun 11 ene | `04-consulta-de-ayer` | clip.mp4 | Falta el clip |
 | 5 | Mié 13 ene | `05-clientes-50-km` | voz (Voz AGROFLOW) | Guion pendiente |
 | 6 | Vie 15 ene | `06-sistema-pieza-a-pieza` | voz (Voz AGROFLOW) | Guion pendiente |
@@ -30,4 +30,7 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 
 ## Créditos de Creative Claw
 
-Cada vídeo con voz cuesta unos 29 créditos (voz ~11 + música ~18); uno sin voz, unos 17. Saldo a 24 dic: 9 créditos (el vídeo 2 usó voz, música y tres fotos de prueba que al final no se usan). Para el siguiente vídeo con voz hace falta recargar.
+Saldo a 30 dic: 9 créditos. Tarifas consultadas ese día: la voz cuesta 20 créditos por cada 1.000 caracteres y una pista de música de 40 s, 20 créditos.
+
+- Vídeo 3: la voz cuesta 9 créditos, justo el saldo, sin margen para repetirla. La música se compone con código y no gasta.
+- Vídeos 5, 6, 7, 9 y 11: hace falta recargar unos 9–11 créditos de voz por vídeo, o que Maykel grabe la voz. Con música de Creative Claw, unos 20 más por vídeo.

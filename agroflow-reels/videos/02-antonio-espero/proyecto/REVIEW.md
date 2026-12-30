@@ -32,4 +32,6 @@ De una lista de 12 técnicas 3D, 8 ya estaban y 2 no hacen falta (en el vídeo n
 
 - **Atardecer:** la luz sale de la misma foto del cielo que se ve. La tierra, los almendros y la camisa recogen el naranja.
 - **Oficina:** rayos de sol que entran por la persiana, cálidos de día y casi invisibles de noche. Van reforzados: con su intensidad natural apenas se verían. Se desplazan más despacio que el sol, porque a su velocidad real titilaban.
-- De paso, en el atardecer: unas rayas blancas en el cuello de la camisa, destellos blancos sueltos en las hojas y un hilo de luz al pie de la colina.
+- De paso, corregido en el atardecer: unas rayas blancas en el cuello de la camisa, destellos blancos sueltos en las hojas y un hilo de luz al pie de la colina.
+- Comprobado: 36 s, 1080 fotogramas, sin negros ni congelados. El sonido es idéntico al aprobado (−14,0 LUFS, pico −1,6 dBFS) y los otros 12 planos no cambian. HyperFrames: 0 errores, 0 avisos y contraste correcto en los 21 textos. Revisado por fotogramas y medidas, no reproducido entero.
+- El código de la versión aprobada el 24 dic está en el commit `c64f2b5`.

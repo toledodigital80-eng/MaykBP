@@ -1,6 +1,6 @@
 # Tratamiento · Las 3 fugas de ventas de una distribuidora
 
-Estilo: pizarra (Lemo-Opuscar, *Chalkboard*). Vertical 1080×1920, 30 fps, unos 36 s. Documento de trabajo; lo que aprueba Maykel es `GUION.md`.
+Estilo: pizarra (Lemo-Opuscar, *Chalkboard*). Vertical 1080×1920, 30 fps, 38,5 s. Documento de trabajo; lo que aprueba Maykel es `GUION.md`.
 
 ## 1. Tres estructuras posibles
 
@@ -37,20 +37,20 @@ Pizarra única: a la izquierda el depósito, a la derecha las notas. Cámara sie
 
 | # | Encuadre | Cámara | Segundos | Por qué |
 |---|---|---|---|---|
-| 1 | General de la pizarra | Quieta y ligero acercamiento | 0–4 | Desde el primer fotograma se ve un depósito con título: gancho |
-| 2 | Corto en la fuga 1 | Baja siguiendo el agua | 4–9 | Atención a cómo se escribe la primera fuga |
-| 3 | Corto en la fuga 2 | Baja por el depósito | 9–14 | El descenso acompaña al nivel del agua |
-| 4 | Corto en la fuga 3 | Baja y frena | 14–18 | Último agujero, el de más presión: ritmo más lento |
-| 5 | General, casi vacío | Retrocede de golpe | 18–21 | Se ve el daño entero; entra agua y se vuelve a ir |
-| 6 | Medio, columna de fugas | Sube de tapón en tapón | 21–28 | Tres golpes, tres silencios de gota |
-| 7 | General con la chuleta | Quieta | 28–31 | Todo legible para guardarlo |
-| 8 | Aula: pizarra, marco y pared | La pizarra sube, asoma la de detrás y la cámara retrocede | 31–36 | Firma |
+| 1 | General de la pizarra | Quieta | 0–3,5 | Desde el primer fotograma se ve un depósito con título: gancho |
+| 2 | Corto en la fuga 1 | Se acerca y se queda quieta | 3,5–9,5 | Atención a cómo se escribe la primera fuga |
+| 3 | Corto en la fuga 2 | Baja por el depósito | 9,5–15 | El descenso acompaña al nivel del agua |
+| 4 | Corto en la fuga 3 | Baja y frena | 15–19 | Último agujero, el de más presión: ritmo más lento |
+| 5 | General, casi vacío | Retrocede de golpe | 19–24,4 | Se ve el daño entero; entra agua y se vuelve a ir |
+| 6 | Medio, columna de fugas | Se acerca al primer tapón y se abre para que quepan los tres | 24,4–29,6 | Tres golpes, tres silencios de gota |
+| 7 | General con la chuleta | Quieta | 29,6–33,5 | Todo legible para guardarlo |
+| 8 | Aula: pizarra, marco y pared | La pizarra sube y asoma la de detrás | 33,5–38,5 | Firma |
 
 **Plano firma:** el 6. El tapón entra, el chorro se corta y el nivel sube a la vez.
 
 ## 6. Música y sonido
 
-Compás de 2,5 s (96 pulsos por minuto): algo más de 14 compases. Los tiempos se ajustan a la locución real cuando esté generada.
+Compás de 2,5 s (96 pulsos por minuto). Los tiempos salen de la locución real y están todos en `tiempos.json`.
 
 | Tramo | Ambiente | Efectos | Música |
 |---|---|---|---|
@@ -65,6 +65,6 @@ La voz siempre por encima: música unos 18 dB por debajo.
 
 ## 7. Textos
 
-- Subtítulos de la serie: Montserrat en mayúsculas sobre pastillas verde oscuro, palabra clave en ocre, a 300 px del borde superior.
+- Subtítulos de la serie: Montserrat en mayúsculas sobre pastillas verde oscuro, palabra clave en ocre, a unos 290 px del borde superior. En todos los encuadres, la pizarra deja libre esa franja.
 - En la pizarra, letra de tiza de un solo trazo. Nada tipografiado ni con fundidos.
 - Todo lo que hay que leer queda entre 269 y 1248 px de alto y entre 65 y 1015 px de ancho.

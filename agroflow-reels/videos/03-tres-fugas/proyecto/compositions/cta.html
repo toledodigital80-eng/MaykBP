@@ -1,0 +1,27 @@
+<template id="cta-template">
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-duration="3.33">
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#fff; }
+      
+#pastilla { position:absolute; left:115px; right:115px; top:252px; height:120px; border-radius:38px; text-align:center; background:#e2c27a; color:#10261a;
+  font-size:72px; font-weight:900; line-height:118px; letter-spacing:-1px; white-space:nowrap; box-shadow:0 20px 50px rgba(0,0,0,.4); opacity:0; }
+#marca { display:inline-block; height:64px; width:64px; margin-right:16px; vertical-align:-10px; fill:#10261a; }
+#equipo { position:absolute; left:200px; right:200px; top:381px; text-align:center; color:#f6efe0; font-size:47px; font-weight:800; white-space:nowrap; opacity:0; }
+
+    </style>
+    <div id="todo"><div id="pastilla" data-layout-allow-safe-zone><svg id="marca" viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-5.2L5 22V3a1 1 0 0 1 1-1z"/></svg>Guarda el vídeo</div><div id="equipo">y revísalo con tu equipo</div></div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#pastilla', { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .38, ease: 'back.out(2)' }, 0.050);
+        tl.fromTo('#marca', { y: -34, opacity: 0 }, { y: 0, opacity: 1, duration: .28, ease: 'back.out(2.4)' }, 0.425);
+        tl.fromTo('#equipo', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .22, ease: 'power2.out' }, 0.805);
+        tl.to('#pastilla', { scale: 1.045, duration: .3125, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 1.475);
+        tl.to('#todo', { y: -420, duration: .22, ease: 'power2.in' }, 3.055);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["cta"] = tl;
+      })();
+    </script>
+  </div>
+</template>

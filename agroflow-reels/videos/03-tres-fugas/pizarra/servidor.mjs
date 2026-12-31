@@ -2,9 +2,9 @@
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
 export async function abrir(ruta, W, H) {
-  const srv = http.createServer((q, r) => { const f = path.join(AQUI, path.normalize(decodeURIComponent(q.url.split('?')[0])).replace(/^(\.\.[/\\])+/, '')); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); });
+  const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u === '/tiempos.json' ? path.join(AQUI, '..', 'tiempos.json') : path.join(AQUI, path.normalize(u).replace(/^(\.\.[/\\])+/, '')); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); });
   await new Promise(k => srv.listen(0, '127.0.0.1', k));
   const nav = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const pag = await nav.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });

@@ -1,0 +1,387 @@
+[
+{
+"text": "Tu",
+"start": 0.12,
+"end": 0.2
+},
+{
+"text": "distribuidora",
+"start": 0.307,
+"end": 0.84
+},
+{
+"text": "tiene",
+"start": 0.92,
+"end": 1.08
+},
+{
+"text": "tres",
+"start": 1.24,
+"end": 1.4
+},
+{
+"text": "fugas.",
+"start": 1.48,
+"end": 1.96
+},
+{
+"text": "Y",
+"start": 2.2,
+"end": 2.28
+},
+{
+"text": "no",
+"start": 2.36,
+"end": 2.44
+},
+{
+"text": "son",
+"start": 2.52,
+"end": 2.68
+},
+{
+"text": "de",
+"start": 2.72,
+"end": 2.76
+},
+{
+"text": "agua.",
+"start": 2.84,
+"end": 3.16
+},
+{
+"text": "Una:",
+"start": 4.065,
+"end": 4.785
+},
+{
+"text": "nadie",
+"start": 4.865,
+"end": 5.185
+},
+{
+"text": "hace",
+"start": 5.225,
+"end": 5.425
+},
+{
+"text": "seguimiento.",
+"start": 5.465,
+"end": 6.065
+},
+{
+"text": "El",
+"start": 6.385,
+"end": 6.465
+},
+{
+"text": "agricultor",
+"start": 6.545,
+"end": 7.025
+},
+{
+"text": "pregunta",
+"start": 7.105,
+"end": 7.505
+},
+{
+"text": "y",
+"start": 7.665,
+"end": 7.745
+},
+{
+"text": "nadie",
+"start": 7.825,
+"end": 8.145
+},
+{
+"text": "le",
+"start": 8.185,
+"end": 8.225
+},
+{
+"text": "vuelve",
+"start": 8.305,
+"end": 8.465
+},
+{
+"text": "a",
+"start": 8.505,
+"end": 8.545
+},
+{
+"text": "llamar.",
+"start": 8.585,
+"end": 8.945
+},
+{
+"text": "Dos:",
+"start": 9.74,
+"end": 10.46
+},
+{
+"text": "consultas",
+"start": 10.66,
+"end": 10.94
+},
+{
+"text": "en",
+"start": 11.02,
+"end": 11.1
+},
+{
+"text": "sitios",
+"start": 11.18,
+"end": 11.34
+},
+{
+"text": "distintos.",
+"start": 11.42,
+"end": 12.1
+},
+{
+"text": "El",
+"start": 12.22,
+"end": 12.3
+},
+{
+"text": "móvil,",
+"start": 12.38,
+"end": 12.86
+},
+{
+"text": "el",
+"start": 12.9,
+"end": 12.94
+},
+{
+"text": "correo,",
+"start": 13.02,
+"end": 13.58
+},
+{
+"text": "una",
+"start": 13.66,
+"end": 13.74
+},
+{
+"text": "libreta.",
+"start": 13.82,
+"end": 14.3
+},
+{
+"text": "Tres:",
+"start": 15.11,
+"end": 15.83
+},
+{
+"text": "presupuestos",
+"start": 15.95,
+"end": 16.47
+},
+{
+"text": "olvidados.",
+"start": 16.51,
+"end": 17.27
+},
+{
+"text": "Nadie",
+"start": 17.43,
+"end": 17.75
+},
+{
+"text": "sabe",
+"start": 17.83,
+"end": 17.99
+},
+{
+"text": "en",
+"start": 18.03,
+"end": 18.07
+},
+{
+"text": "qué",
+"start": 18.15,
+"end": 18.23
+},
+{
+"text": "quedaron.",
+"start": 18.283,
+"end": 18.71
+},
+{
+"text": "Más",
+"start": 19.453,
+"end": 19.533
+},
+{
+"text": "publicidad",
+"start": 19.613,
+"end": 20.253
+},
+{
+"text": "es",
+"start": 20.333,
+"end": 20.413
+},
+{
+"text": "echar",
+"start": 20.453,
+"end": 20.653
+},
+{
+"text": "más",
+"start": 20.813,
+"end": 20.973
+},
+{
+"text": "agua.",
+"start": 21.053,
+"end": 21.373
+},
+{
+"text": "Se",
+"start": 21.613,
+"end": 21.693
+},
+{
+"text": "sale",
+"start": 21.773,
+"end": 21.933
+},
+{
+"text": "igual.",
+"start": 21.973,
+"end": 22.493
+},
+{
+"text": "Primero",
+"start": 23.054,
+"end": 23.374
+},
+{
+"text": "tapa",
+"start": 23.534,
+"end": 23.694
+},
+{
+"text": "las",
+"start": 23.774,
+"end": 23.854
+},
+{
+"text": "fugas:",
+"start": 23.934,
+"end": 24.86
+},
+{
+"text": "una",
+"start": 24.94,
+"end": 25.02
+},
+{
+"text": "fecha",
+"start": 25.1,
+"end": 25.34
+},
+{
+"text": "para",
+"start": 25.42,
+"end": 25.5
+},
+{
+"text": "volver",
+"start": 25.58,
+"end": 25.74
+},
+{
+"text": "a",
+"start": 25.767,
+"end": 25.793
+},
+{
+"text": "llamar,",
+"start": 25.82,
+"end": 26.887
+},
+{
+"text": "una",
+"start": 26.967,
+"end": 27.047
+},
+{
+"text": "sola",
+"start": 27.127,
+"end": 27.287
+},
+{
+"text": "lista",
+"start": 27.447,
+"end": 27.607
+},
+{
+"text": "y",
+"start": 28.3,
+"end": 28.38
+},
+{
+"text": "un",
+"start": 28.42,
+"end": 28.46
+},
+{
+"text": "repaso",
+"start": 28.54,
+"end": 28.86
+},
+{
+"text": "cada",
+"start": 29.02,
+"end": 29.18
+},
+{
+"text": "lunes.",
+"start": 29.26,
+"end": 29.9
+},
+{
+"text": "Guarda",
+"start": 30.425,
+"end": 30.705
+},
+{
+"text": "el",
+"start": 30.745,
+"end": 30.785
+},
+{
+"text": "vídeo",
+"start": 30.825,
+"end": 31.145
+},
+{
+"text": "y",
+"start": 31.225,
+"end": 31.265
+},
+{
+"text": "revísalo",
+"start": 31.305,
+"end": 31.705
+},
+{
+"text": "con",
+"start": 31.785,
+"end": 31.865
+},
+{
+"text": "tu",
+"start": 31.905,
+"end": 31.945
+},
+{
+"text": "equipo.",
+"start": 32.025,
+"end": 32.585
+}
+]

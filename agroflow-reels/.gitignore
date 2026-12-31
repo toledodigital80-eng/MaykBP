@@ -10,3 +10,5 @@ videos/*/animacion3d/out/
 videos/*/proyecto/assets/animacion.mp4
 videos/*/blender/out/
 videos/*/blender/__pycache__/
+videos/*/sonido/*.wav
+videos/*/sonido/__pycache__/

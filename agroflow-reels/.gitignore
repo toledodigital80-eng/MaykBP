@@ -12,3 +12,7 @@ videos/*/blender/out/
 videos/*/blender/__pycache__/
 videos/*/sonido/*.wav
 videos/*/sonido/__pycache__/
+videos/*/mapa/datos/
+videos/*/mapa/ve
+videos/*/mapa/__pycache__/
+videos/*/rotulos/out/

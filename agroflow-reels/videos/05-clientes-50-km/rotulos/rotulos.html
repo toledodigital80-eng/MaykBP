@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Rótulos del vídeo 5</title>
+<style>
+@font-face{font-family:M;src:url(fonts/Montserrat.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:B;src:url(fonts/BarlowCondensed-600.woff2) format('woff2');font-weight:600}
+@font-face{font-family:B;src:url(fonts/BarlowCondensed-500.woff2) format('woff2');font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0c1712;color:#fff;font-family:M}
+#mapa,#aire{position:absolute;inset:0;width:1080px;height:1920px}
+/* subtítulos: el mismo diseño de los vídeos 2 y 3 */
+.sub{position:absolute;left:50px;right:50px;top:272px;text-align:center;white-space:nowrap}
+.w{display:inline-block;padding:10px 17px;margin:6px 1px;border-radius:21px;background:rgba(16,38,26,.86);font-size:80px;font-weight:900;line-height:1.05;text-transform:uppercase;letter-spacing:-1px}
+.w.clave{color:#f3d999}
+.w.suena{background:rgba(28,70,34,.96)}
+/* rótulos sobre el mapa */
+.rot{position:absolute;font-family:B;font-weight:600;color:#fff3d8;line-height:1;white-space:nowrap;text-shadow:0 2px 14px rgba(3,10,9,.95),0 0 4px rgba(3,10,9,.8)}
+.nota{position:absolute;left:66px;top:1486px;font-family:B;font-weight:500;font-size:36px;line-height:1.1;color:#f6efe0;opacity:.86;text-shadow:0 1px 8px rgba(3,10,9,.95),0 0 3px rgba(3,10,9,.8)}
+/* la lista */
+.cab{position:absolute;top:438px;font-family:B;font-weight:600;font-size:45px;line-height:1;color:#e8c987;white-space:nowrap;text-shadow:0 1px 8px rgba(3,10,9,.9)}
+.fila{position:absolute;left:62px;width:956px;height:104px;border-radius:20px;overflow:hidden}
+.fila>div{position:absolute;inset:0;border-radius:20px;background:linear-gradient(90deg,rgba(13,31,24,.95),rgba(13,31,24,.86));box-shadow:inset 0 0 0 2px rgba(255,240,205,.13)}
+.c{position:absolute;top:0;height:104px;font-family:B;font-weight:600;font-size:55px;line-height:98px;white-space:nowrap;color:#fbf5e8}
+.c.cul{font-weight:500}
+.raya{position:absolute;top:78px;height:2px;background:rgba(246,239,224,.26)}
+.oro .ult{color:#f3d999}.fria .ult{color:#a9c6ff}.nada .ult,.nada .quien{color:#b9c4bb}
+.pide .ult{color:#ffc27a}
+.hueco{position:absolute;left:62px;width:956px;height:104px;border-radius:20px;border:4px dashed rgba(255,240,205,.46);background:rgba(10,24,18,.62)}
+/* cierre */
+#velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,40,62,.30) 0%,rgba(12,40,62,.26) 30%,rgba(12,40,62,0) 50%)}
+#q{position:absolute;left:60px;right:60px;top:284px;text-align:center;font-size:104px;font-weight:900;line-height:1.06;letter-spacing:-2px;text-shadow:0 5px 26px rgba(6,20,14,.62)}
+#q b{font-weight:900;color:#f3d999}
+#pastilla{position:absolute;left:104px;right:104px;top:532px;height:132px;border-radius:40px;text-align:center;background:#e2c27a;color:#10261a;font-size:66px;font-weight:900;line-height:128px;letter-spacing:-.5px;white-space:nowrap;box-shadow:0 20px 50px rgba(6,20,14,.4)}
+#firma{position:absolute;left:104px;right:104px;top:694px;padding:20px 20px 24px;border-radius:32px;text-align:center;background:rgba(16,38,26,.86)}
+#f1{font-family:M;font-weight:700;font-size:39px;line-height:1.25;color:#f6efe0;white-space:nowrap;letter-spacing:-.3px}
+#f2{margin-top:4px;font-size:54px;font-weight:800;line-height:1.15}
+</style>
+<body><img id="mapa"><svg id="aire" viewBox="0 0 1080 1920" fill="none"></svg><div id="todo"></div>
+<script>
+const $=(s,p=document)=>p.querySelector(s), NS='http://www.w3.org/2000/svg';
+const COL={oro:[255,196,108],fria:[92,142,255],pide:[255,168,76],nada:[236,232,214]};
+const FILAS=[['oro','Carmen','Olivar','Este mes'],['fria','Antonio','Almendro','Hace semanas'],['nada','¿Quién?','Cereal','Nunca'],['fria','Manuel','Viña','Hace meses'],['nada','¿Quién?','Cítricos','Nunca'],['fria','Lucía','Maíz','Hace meses']];
+const Y0=506,PASO=116,ALTO=104,XL=122,CX=[186,446,702],CW=[232,228,290];
+const svg=(n,a,p=$('#aire'))=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+let nd=0;
+function luz(x,y,tipo,k=1,s=1){                                   // una finca convertida en luz (o en aro, si no se sabe nada de ella)
+  const c=COL[tipo];
+  if(tipo==='nada'){svg('circle',{cx:x,cy:y,r:15*s,fill:s>1?'#0d1f18':'none',stroke:rgba(c,.92*k),'stroke-width':5});return}
+  const id='g'+nd++,g=svg('radialGradient',{id},svg('defs',{}));[[0,.62*k],[.18,.34*k],[.45,.11*k],[1,0]].forEach(([o,a])=>svg('stop',{offset:o,'stop-color':rgba(c,a)},g));
+  svg('circle',{cx:x,cy:y,r:62*s,fill:`url(#${id})`});svg('circle',{cx:x,cy:y,r:15*s,fill:rgba(c,k)});svg('circle',{cx:x,cy:y,r:8*s,fill:rgba([255,250,238],.95*k)});
+}
+function vuelo(a,b,tipo,p,giro){                                   // de su sitio en el mapa a su fila, con estela
+  const dx=b[0]-a[0],dy=b[1]-a[1],m=[(a[0]+b[0])/2-dy*giro,(a[1]+b[1])/2+dx*giro],q=u=>[(1-u)**2*a[0]+2*(1-u)*u*m[0]+u*u*b[0],(1-u)**2*a[1]+2*(1-u)*u*m[1]+u*u*b[1]];
+  const n=60,l=Math.min(p,.9);for(let i=0;i<n;i++){const u0=p-l+l*i/n,u1=p-l+l*(i+1)/n,[x0,y0]=q(u0),[x1,y1]=q(u1),w=(i+1)/n;svg('path',{d:`M${x0} ${y0}L${x1} ${y1}`,stroke:rgba(COL[tipo],.92*w**1.3),'stroke-width':2.5+9*w**1.3,'stroke-linecap':'butt'})}
+  const [x,y]=q(p);luz(x,y,tipo,1,1.45);
+}
+function texto(html){$('#todo').insertAdjacentHTML('beforeend',html)}
+function sub(palabras,suena){texto('<div class="sub">'+palabras.map((w,i)=>`<span class="w${w.startsWith('*')?' clave':''}${i===suena?' suena':''}">${w.replace('*','')}</span>`).join(' ')+'</div>')}
+function guia(x0,y0,x1,y1){svg('path',{d:`M${x0} ${y0}L${x1} ${y1}`,stroke:'rgba(3,10,9,.55)','stroke-width':8,'stroke-linecap':'round'});svg('path',{d:`M${x0} ${y0}L${x1} ${y1}`,stroke:'#fff3d8','stroke-width':3.5,'stroke-linecap':'round'});svg('circle',{cx:x1,cy:y1,r:8,fill:'#fff3d8',stroke:'rgba(3,10,9,.6)','stroke-width':3})}
+function lista({abre=[1,1,1,1,1,1],llena=[1,1,1],cab=[1,1,1],hueco=0}={}){
+  ['Quién la lleva','Qué cultiva','Última llamada'].forEach((t,i)=>{if(cab[i])texto(`<div class="cab" style="left:${CX[i]}px;opacity:${cab[i]}">${t}</div>`)});
+  FILAS.forEach((f,i)=>{const y=Y0+PASO*i;if(hueco&&abre[i]<1)texto(`<div class="hueco" style="top:${y}px"></div>`);if(!abre[i])return;const cel=f.slice(1).map((t,k)=>`<div class="raya" style="left:${CX[k]-62}px;width:${CW[k]}px"></div>`+(llena[k]?`<div class="c ${['quien','cul','ult'][k]}" style="left:${CX[k]-62}px">${t}</div>`:'')).join('');
+    texto(`<div class="fila ${f[0]}" style="top:${y}px;clip-path:inset(0 ${(1-abre[i])*100}% 0 0 round 20px)"><div>${cel}</div></div>`)});
+}
+window.monta=async v=>{
+  $('#mapa').src=v.mapa;await $('#mapa').decode();const d=v.datos,P=p=>[p[0]*1080,p[1]*1920];
+  if(v.lista)lista(v.lista);
+  if(v.lista){$('#todo').after($('#aire'));FILAS.forEach((f,i)=>{const b=[XL,Y0+PASO*i+ALTO/2],p=v.vuelo?v.vuelo[i]:1;if(p>=1)luz(...b,f[0]);else if(p>0)vuelo(P(d.fincas[v.sale[i]].p),b,f[0],p,i%2?.20:-.16)})}
+  for(const r of v.rotulos||[]){texto(`<div class="rot" style="left:${r.x}px;top:${r.y}px;font-size:${r.s}px">${r.t}</div>`);if(r.guia)guia(...r.guia)}
+  if(v.nota)texto(`<div class="nota">Ejemplo ilustrativo</div>`);
+  if(v.sub)sub(...v.sub);
+  if(v.cierre)texto('<div id="velo"></div><div id="q">¿Lo vemos<br>en <b>tu zona?</b></div><div id="pastilla">Escríbeme por privado</div><div id="firma"><div id="f1">Diagnóstico Comercial Agro Gratuito</div><div id="f2">Maykel Espinosa</div></div>');
+  await document.fonts.ready;
+};
+</script>
+</body>
+</html>

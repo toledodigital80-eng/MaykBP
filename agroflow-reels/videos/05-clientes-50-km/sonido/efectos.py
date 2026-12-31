@@ -64,6 +64,9 @@ for n, k in enumerate(FI('frio')[:10]):                             # se apaga c
     pon(fx, borde(x, .02, .08), k['t'] - .12, .042 if k['ve'] else .018, PAN(k['x']))
 for n, k in enumerate(FI('aro')[::2]):
     s = seg(.05); f = az.choice([1480, 1720, 1960, 2240]) * az.uniform(.97, 1.03); pon(fx, borde(np.sin(2 * np.pi * f * s) * np.exp(-s / .0055) + banda(ruido(.05), 2500, 8000) * np.exp(-s / .0016) * .5, .0004, .01), k['t'], .036 * az.uniform(.5, 1.), PAN(k['x']))
+# «quizá no te faltan clientes»: la ola pasa por todas las fincas y suena cada vez más arriba
+ol = FI('ola'); ES = [783.99, 880, 987.77, 1174.66, 1318.51, 1567.98, 1760, 1975.53, 2349.32, 2637.02]
+for n, k in enumerate(ol[::2]): u = n / (len(ol) / 2); p = ES[min(9, int(u * 7) + az.integers(0, 3))]; s = seg(.5); pon(fx, borde(np.sin(2 * np.pi * p * s) * np.exp(-s / .085) + .25 * np.sin(2 * np.pi * 2.76 * p * s) * np.exp(-s / .03), .0015, .08), k['t'], .017 * az.uniform(.6, 1.) * (.7 + .5 * u), PAN(k['x']))
 # ───────────────────────── la lista: huecos a trazos, luces que llegan, lápiz
 rep = lambda p, n: [p[0] + (p[1] - p[0]) * i / (n - 1) for i in range(n)]
 for i, t in enumerate(rep([T['huecos'][0], T['huecos'][1] - .25], 6)):

@@ -190,7 +190,20 @@ js += [f"tl.fromTo('#pastilla', {{ scale: .6, opacity: 0 }}, {{ scale: 1, opacit
        f"tl.fromTo('#firma', {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: .42, ease: 'power2.out' }}, {r(T['firma'])});",
        f"tl.fromTo('#f2', {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: .36, ease: 'power2.out' }}, {r(T['firma'] + .22)});",
        f"tl.to('#pastilla', {{ scale: 1.04, duration: .42, ease: 'sine.inOut', yoyo: true, repeat: 3 }}, {r(T['firma'] + 1.3)});"]
+# una bandada cruza el cielo por detrás del texto, para que el último plano no se quede quieto
+az_ = [(0, 0, 25, 0.), (-62, -21, 22, .23), (-70, 26, 23, .61), (-128, -40, 20, .37), (-141, 47, 21, .82), (-196, -14, 19, .08), (-228, 31, 18, .55)]     # sitio en la bandada, tamaño y desfase del aleteo
+js.append(f"""const cv = document.querySelector('#aves'), g = cv.getContext('2d'), AVES = {J(az_)}, A0 = {round(T['boton'] + .45 - I_C, 3)}, A1 = {round(DUR - I_C + .5, 3)}, o = {{ t: 0 }};
+        const ave = (x, y, s, f) => {{                                              // f: posición de las alas, de abajo (-1) a arriba (1)
+          const h = s * (.22 + .52 * f), b = s * .12; g.beginPath(); g.moveTo(x - s, y - h); g.quadraticCurveTo(x - .44 * s, y - h * 1.08 - b, x, y - b * .4); g.quadraticCurveTo(x + .44 * s, y - h * 1.08 - b, x + s * .96, y - h * .94);
+          g.quadraticCurveTo(x + .40 * s, y - h * .55 + b, x, y + b); g.quadraticCurveTo(x - .40 * s, y - h * .55 + b, x - s, y - h); g.fill(); g.beginPath(); g.ellipse(x + .06 * s, y + .10 * s, .30 * s, .085 * s, -.10, 0, 7); g.fill();
+        }};
+        const pinta = (t) => {{
+          g.clearRect(0, 0, 1080, 420); const u = (t - A0) / (A1 - A0); if (u < 0) return; g.fillStyle = 'rgba(20,34,46,.80)';
+          for (const [dx, dy, s, k] of AVES) {{ const q = t * 2.3 + k, pl = Math.max(0, Math.min(1, .5 + 1.6 * Math.sin(t * .9 + k * 5))), x = -60 + 1400 * u + dx + 7 * Math.sin(t * 1.1 + k * 9), y = 236 - 52 * u + dy + 6 * Math.sin(t * 1.7 + k * 7); ave(x, y, s, (1 - pl) * .15 + pl * Math.sin(6.2832 * q)); }}
+        }};
+        tl.to(o, {{ t: {round(DUR - I_C, 2)}, duration: {round(DUR - I_C, 2)}, ease: 'none', onUpdate: () => pinta(o.t) }}, 0);""")
 css = f"""
+#aves {{ position:absolute; left:0; top:0; width:1080px; height:420px; }}
 #velo {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,40,62,.34) 0%, rgba(12,40,62,.30) 30%, rgba(12,40,62,0) 52%); opacity:0; }}
 #q {{ position:absolute; left:60px; right:60px; top:284px; text-align:center; font-size:104px; font-weight:900; line-height:1.06; letter-spacing:-2px; text-shadow:0 5px 26px rgba(6,20,14,.62), 0 1px 5px rgba(6,20,14,.45); }}
 #q span {{ display:inline-block; opacity:0; }} #q .o {{ color:#f3d999; }}
@@ -200,6 +213,7 @@ css = f"""
 #f2 {{ margin-top:4px; font-size:54px; font-weight:800; line-height:1.15; }}
 """
 body = """<div id="velo"></div>
+    <canvas id="aves" width="1080" height="420"></canvas>
     <div id="q" data-layout-allow-safe-zone><span id="q1">¿Lo</span> <span id="q2">vemos</span><br><span id="q3">en</span> <span id="q4" class="o">tu</span> <span id="q5" class="o">zona?</span></div>
     <div id="pastilla">Escríbeme por privado</div>
     <div id="firma"><div id="f1">Diagnóstico Comercial Agro Gratuito</div><div id="f2">Maykel Espinosa</div></div>"""

@@ -14,6 +14,7 @@ def main():
     et,ef,ea,el=T['compran'],T['enfrian'],T['aros'],T['llegan']; suc=[]; i1=i2=0; c,d=T['giro']; th=np.radians(T['angulo'])
     def anota(tipo,t,i): u,v,z=proyecta(camara(cam(t)),W,H,m.pos[i]); suc.append(dict(tipo=tipo,t=round(float(t),3),x=round(float(u/W),3),ve=bool(z>0 and 0<u<W and 0<v<H),finca=i))
     for i,f in enumerate(FINCAS):
+        anota('ola',T['ola'][0]+(T['ola'][1]-T['ola'][0])*(m.dist[i]/48.),i)
         anota('pasa',c+(d-c)*_inv(((th-m.ang[i])%(2*np.pi))/(2*np.pi)),i)
         if f['c']=='compra': anota('compra',et[0]+(et[1]-et[0])*i1/7,i); i1+=1
         elif f['c']=='fria': e=ef[0]+(ef[1]-ef[0])*min(i2/9.,1.2); i2+=1; anota('fria',e,i); anota('frio',e+sum(T['frio'])/2,i); anota('llega',min(el[0]+(el[1]-el[0])*(m.dist[i]/42.),VUELVE.get(i,99.)),i)

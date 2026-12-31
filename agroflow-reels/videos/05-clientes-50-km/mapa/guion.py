@@ -38,6 +38,9 @@ def estado(t):
             q=T['llegan'][0]+(T['llegan'][1]-T['llegan'][0])*(m.dist[i]/42.); q=min(q,VUELVE.get(i,99.)); w=sua(q,q+.25,t); cc=cc*(1-w)+AMBAR*np.array([1.,1.18,1.6])*w; v=v*(1-w)+w*(1.1+.8*np.exp(-max(t-q-.2,0)/.3)); on[i]=max(v,chispa); col[i]=cc
         else:
             e=T['aros'][0]+(T['aros'][1]-T['aros'][0])*(m.dist[i]/48.)+.12*np.sin(i*2.4); aro[i]=sua(e,e+.28,t)*(1-sua(T['amanece'][0],T['amanece'][1]+.8,t)*.65); on[i]=chispa*.7
+    if t>T['ola'][0]:                                                                                 # «quizá no te faltan clientes»: una ola de luz sale del almacén y enciende todas las fincas un instante
+        b=T['ola'][0]+(T['ola'][1]-T['ola'][0])*m.dist[:n]/48.; b=np.where(t>b,np.exp(-np.maximum(t-b,0)/.30)*np.clip((t-b)/.05,0,1),0.); r=np.array([f['c'] not in('compra','fria') for f in FINCAS])
+        on=np.where(r,np.maximum(on,.95*b),on*(1+1.1*b)); aro=aro*(1+.35*b)
     dat[9]=60*suav2(T['rutas'][0],T['rutas'][1],t); dat[10]=1.15*sua(T['rutas'][0],T['rutas'][0]+.1,t)*(1-.55*sua(T['cierre']-1.2,T['cierre'],t))
     li=sua(*T['lista_entra'],t)*(1-sua(*T['lista_sale'],t)); dia=sua(T['amanece'][0],T['amanece'][1]+2.5,t)
     aro*=(1-.93*li)*(1-sua(T['cierre']-3.,T['cierre']-1.,t)); on*=1-.90*li; ob=T.get('obturador',.5)

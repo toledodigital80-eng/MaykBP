@@ -25,9 +25,9 @@ Las viñetas, dibujadas con el mismo mapa del vídeo, están en `storyboard.jpg`
 | 2 | 4,5–6,7 s | Dentro del círculo se encienden, en dorado, las fincas que ya compran. | | Frase 2 |
 | 3 | 6,7–9,6 s | Otras se encienden y se van enfriando, una a una, hasta quedarse azules. | | Frase 3 |
 | 4 | 9,6–13 s | La cámara sube. Por toda la comarca aparecen fincas apagadas. | | Frase 4 |
-| 5 | 13–21,7 s | Desde arriba, las fincas se despegan del mapa y caen en una lista vacía de seis filas. Las columnas se rellenan según las nombra la voz. | «Quién la lleva», «Qué cultiva», «Última llamada» | Frases 5 y 6 |
+| 5 | 13–21,7 s | Desde arriba, una ola de luz enciende todas las fincas un instante. Después se despegan del mapa y caen en una lista vacía de seis filas. Las columnas se rellenan según las nombra la voz. | «Quién la lleva», «Qué cultiva», «Última llamada» | Frases 5 y 6 |
 | 6 | 21,7–25 s | Amanece. De la lista vuelven al mapa las que pidieron precio, y del almacén sale una ruta hacia cada una. Al llegar, se encienden. | | Frase 7 |
-| Cierre | 25–34 s | Sol y campos verdes, con la comarca encendida. Botón y firma. | «Escríbeme por privado», «Diagnóstico Comercial Agro Gratuito», «Maykel Espinosa» | Frase 8 y final sin voz |
+| Cierre | 25–34 s | Sol y campos verdes, con la comarca encendida y una bandada de pájaros. Botón y firma. | «Escríbeme por privado», «Diagnóstico Comercial Agro Gratuito», «Maykel Espinosa» | Frase 8 y final sin voz |
 
 El vídeo empieza de noche, con una sola luz, y termina de día, con las fincas encendidas.
 
@@ -57,6 +57,10 @@ Grandes, arriba y palabra a palabra durante toda la voz, con el mismo diseño qu
 ## Música
 
 Piano, arpa y cuerdas, sin letra. Empieza casi en silencio y crece con el amanecer. Se compone con código.
+
+## Estado
+
+El 31 de diciembre quedó listo un borrador completo sin voz (`borrador-sin-voz.mp4`, no se sube al repositorio), con los tiempos previstos para la Voz AGROFLOW. Cuando llegue la voz, `tiempos.py` lo ajusta todo a ella y se genera el mapa a tamaño completo.
 
 ## Coste
 

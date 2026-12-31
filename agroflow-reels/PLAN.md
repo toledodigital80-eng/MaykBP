@@ -8,7 +8,7 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 | 2 | Jue 7 ene | `02-antonio-espero` | voz (Voz AGROFLOW) | **Aprobado**, listo para publicar: `final.mp4` y `post.txt`. 3D realista con Blender, solo con código (`blender/`). Versión definitiva: la del 30 dic, con la luz mejorada en la oficina y el atardecer. Las versiones anteriores siguen en `animacion/` (dibujada) y `animacion3d/` |
 | 3 | Vie 8 ene | `03-tres-fugas` | voz (Voz AGROFLOW) | **Aprobado** el 31 dic, listo para publicar: `final.mp4` (38,5 s) y `post.txt`. Pizarra animada, música y sonidos hechos solo con código |
 | 4 | Lun 11 ene | `04-consulta-de-ayer` | clip.mp4 | Falta el clip |
-| 5 | Mié 13 ene | `05-clientes-50-km` | voz (Voz AGROFLOW) | Guion y storyboard **aprobados** el 31 dic (`GUION.md`, `storyboard.jpg`). Borrador completo sin voz listo el 31 dic y `post.txt` escrito. **Falta la voz:** unos 8 créditos o grabada por Maykel. Después, algo más de una hora para el vídeo final |
+| 5 | Mié 13 ene | `05-clientes-50-km` | sin voz | Terminado el 31 dic, pendiente de la aprobación final: `final.mp4` (34,3 s) y `post.txt`. Sin voz por decisión de Maykel: subtítulos, música y sonidos. Mapa en 3D hecho solo con código |
 | 6 | Vie 15 ene | `06-sistema-pieza-a-pieza` | voz (Voz AGROFLOW) | Guion pendiente |
 | 7 | Lun 18 ene | `07-feria-40-tarjetas` | voz (Voz AGROFLOW) | Guion pendiente |
 | 8 | Lun 4 ene | `08-cinco-preguntas` | sin voz | Terminado: `final.mp4` y `post.txt`. Adelantado al lunes 4 en lugar del vídeo 1 |
@@ -20,7 +20,7 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 ## Orden de producción
 
 1. Vídeo 8: no necesita material.
-2. Los de voz en off (2, 3, 5, 6, 7, 9, 11), con la Voz AGROFLOW: guion → aprobación → locución.
+2. Los de voz en off (2, 3, 6, 7, 9, 11), con la Voz AGROFLOW: guion → aprobación → locución. El 5 se terminó sin voz.
 3. Los de clip a cámara (1, 4, 10, 12).
 
 ## Cómo entregar el material
@@ -33,4 +33,5 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 Saldo a 31 dic: 0 créditos. Tarifas consultadas el 30 dic: la voz cuesta 20 créditos por cada 1.000 caracteres y una pista de música de 40 s, 20 créditos.
 
 - Vídeo 3: la voz gastó los 9 créditos que quedaban. La música y los sonidos están hechos con código y no gastan.
-- Vídeos 5, 6, 7, 9 y 11: hace falta recargar unos 9–11 créditos de voz por vídeo, o que Maykel grabe la voz. Con música de Creative Claw, unos 20 más por vídeo.
+- Vídeo 5: no gastó créditos.
+- Vídeos 6, 7, 9 y 11: hace falta recargar unos 9–11 créditos de voz por vídeo, o que Maykel grabe la voz. Con música de Creative Claw, unos 20 más por vídeo.

@@ -1,8 +1,8 @@
 # Vídeo 5 · Tus clientes potenciales en 50 km
 
-Guion y storyboard aprobados por Maykel el 31 de diciembre de 2026. Publicación: miércoles 13 de enero de 2027. Duración prevista: unos 34 s. Estilo: mapa en 3D, hecho solo con código. Voz: Voz AGROFLOW (Creative Claw) o la tuya.
+Guion y storyboard aprobados por Maykel el 31 de diciembre de 2026. Publicación: miércoles 13 de enero de 2027. Duración prevista: unos 34 s. Estilo: mapa en 3D, hecho solo con código. Sin voz: el guion va en los subtítulos.
 
-## Guion de la voz
+## Guion (en los subtítulos)
 
 1. Dibuja un círculo de cincuenta kilómetros alrededor de tu almacén.
 2. Dentro hay fincas que ya te compran.
@@ -13,7 +13,7 @@ Guion y storyboard aprobados por Maykel el 31 de diciembre de 2026. Publicación
 7. Y empieza por las que ya te pidieron precio.
 8. ¿Lo vemos en tu zona? Escríbeme por privado.
 
-Son 72 palabras y 403 caracteres. La voz ocuparía unos 28 s; el resto es el cierre con la firma.
+Son 72 palabras y 403 caracteres. Los subtítulos ocupan unos 28 s; el resto es el cierre con la firma.
 
 ## Storyboard
 
@@ -60,9 +60,11 @@ Piano, arpa y cuerdas, sin letra. Empieza casi en silencio y crece con el amanec
 
 ## Estado
 
-El 31 de diciembre quedó listo un borrador completo sin voz (`borrador-sin-voz.mp4`, no se sube al repositorio), con los tiempos previstos para la Voz AGROFLOW. Cuando llegue la voz, `tiempos.py` lo ajusta todo a ella y se genera el mapa a tamaño completo.
+Terminado sin voz, por decisión de Maykel el 31 de diciembre de 2026: lleva los mismos textos en subtítulos, con música y sonidos.
+
+Si más adelante quiere voz, basta con dejar `voz.mp3` y `voz-palabras.json` en esta carpeta y repetir los pasos de `mapa/LEEME.md`: `tiempos.py` ajusta a ella el mapa, la lista, los subtítulos y la música.
 
 ## Coste
 
-- Voz: unos 8 créditos de Creative Claw. El saldo es 0, así que habría que recargar, o la grabas tú.
+- Voz: ninguna. Si algún día se añade la Voz AGROFLOW, son unos 8 créditos de Creative Claw.
 - Animación, música y sonidos: 0 créditos. El mapa tarda algo más de una hora en generarse.

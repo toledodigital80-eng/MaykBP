@@ -7,7 +7,7 @@
 - **Motor del mapa, almacén, casas, árboles, cielo y luces:** código propio (`mapa/`).
 - **Rótulos:** Barlow Condensed, The Barlow Project Authors. Licencia SIL OFL 1.1 (`proyecto/assets/fonts/OFL-BarlowCondensed.txt`).
 - **Subtítulos y cierre:** Montserrat, The Montserrat Project Authors. Licencia SIL OFL 1.1 (`proyecto/assets/fonts/OFL-Montserrat.txt`).
-- **Voz:** pendiente.
+- **Voz:** ninguna. El vídeo se publica con subtítulos, música y sonidos.
 - **Música:** composición propia, escrita en `sonido/musica.py`. Suena con grabaciones de instrumentos reales de dos bibliotecas de dominio público (CC0): VSCO 2 Community Edition y VCSL (Versilian Studios), a través del reproductor de muestras de Lemo-Opuscar (MIT).
 - **Sonidos** (grillos, viento, compás, lista, rutas y pájaros): creados con código en `sonido/efectos.py`, sin grabaciones de terceros. Las campanillas de las fincas son notas de vibráfono de las mismas bibliotecas.
 - **Montaje y subtítulos:** HyperFrames, de HeyGen.

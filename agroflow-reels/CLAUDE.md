@@ -55,14 +55,14 @@ Trabaja cada vídeo en su propia carpeta `videos/NN-nombre-corto/`. Si la carpet
 
 | # | Publicación | Título | Material | CTA |
 | --- | --- | --- | --- | --- |
-| 1 | Lun 4 ene | El presupuesto que nadie volvió a llamar | clip.mp4 | Comenta DIAGNÓSTICO |
+| 1 | Mié 20 ene | El presupuesto que nadie volvió a llamar | clip.mp4 | Comenta DIAGNÓSTICO |
 | 2 | Jue 7 ene | Antonio esperó tres semanas una llamada | voz.m4a | Escríbeme por privado |
 | 3 | Vie 8 ene | Las 3 fugas de ventas de una distribuidora | voz.m4a | Guarda el vídeo |
 | 4 | Lun 11 ene | ¿Dónde está la consulta de ayer? | clip.mp4 | Comenta DIAGNÓSTICO |
 | 5 | Mié 13 ene | Tus clientes potenciales en 50 km | voz.m4a | Escríbeme por privado |
 | 6 | Vie 15 ene | Un sistema comercial agro, pieza a pieza | voz.m4a | Guarda el vídeo |
 | 7 | Lun 18 ene | El comercial que volvió de la feria con 40 tarjetas | voz.m4a | Comenta DIAGNÓSTICO |
-| 8 | Mié 20 ene | 5 preguntas para saber si pierdes ventas | sin voz | Comenta cuántos síes |
+| 8 | Lun 4 ene | 5 preguntas para saber si pierdes ventas | sin voz | Comenta cuántos síes |
 | 9 | Vie 22 ene | Qué hace la IA en una empresa agrícola (y qué no) | voz.m4a | Escríbeme por privado |
 | 10 | Lun 25 ene | La demo en campo que se enfrió | clip.mp4 | Comenta DIAGNÓSTICO |
 | 11 | Mié 27 ene | Antes de campaña: horas pasando datos a mano | voz.m4a | Guarda el vídeo |

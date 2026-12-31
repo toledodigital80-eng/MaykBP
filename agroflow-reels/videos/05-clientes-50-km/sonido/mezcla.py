@@ -1,5 +1,5 @@
 """Mezcla del vídeo 5: coloca la voz por tramos (tiempos.json), baja la música y los efectos cuando habla y nivela a -14 LUFS.
-Sin voz.mp3 hace un borrador solo con música y sonidos, a -18 LUFS.
+Sin voz.mp3 mezcla solo la música y los sonidos, al mismo nivel.
 Deja tres pistas en ../proyecto/assets (voz, musica, efectos) que, sumadas a volumen 1, dan la mezcla final."""
 import json, os, subprocess
 import numpy as np, soundfile as sf
@@ -28,14 +28,14 @@ hab = (np.sqrt(media(voz[:, 0] ** 2, int(.03 * SR))) > AMP(-44)).astype(float); 
 mus, fx, ag = (sf.read(f'{AQUI}/{n}.wav')[0][:N] for n in ('musica', 'efectos', 'ambiente'))
 tt = np.arange(N) / SR
 # ───────── volúmenes (dB): con voz / sin voz
-MUS = dict(base=-23.0 - lufs(mus), voz=-9.0); FX = dict(base=-28.0 - lufs(fx), voz=-8.5); AG = dict(base=-29.5 - lufs(ag), voz=-9.0)
+MUS = dict(base=-23.0 - lufs(mus), voz=-9.0); FX = dict(base=(-28.0 if HAY else -29.5) - lufs(fx), voz=-8.5); AG = dict(base=-29.5 - lufs(ag), voz=-9.0)
 final = np.interp(tt, [T['voz_fin'] + .2, T['voz_fin'] + 1.0], [0, 3.0])                      # al acabar la voz, la música puede crecer
 gm = AMP(MUS['base'] + MUS['voz'] * hab + final); gf = AMP(FX['base'] + FX['voz'] * hab); ga = AMP(AG['base'] + AG['voz'] * hab)
 mus = mus * gm[:, None]; efe = fx * gf[:, None] + ag * ga[:, None]; mez = voz + mus + efe
 # ───────── nivel final y techo
 def techo(x, c=AMP(-2.0), ve=.004): n = int(ve * SR); m = maximum_filter1d(np.abs(x).max(1), 2 * n + 1); return uniform_filter1d(np.minimum(1, c / np.maximum(m, 1e-9)), n)
 G = np.ones(N)
-NIVEL = -14.0 if HAY else -18.0
+NIVEL = float(os.environ.get('NIVEL', -14))
 for _ in range(5): G *= AMP(NIVEL - lufs(mez * G[:, None])); G *= techo(mez * G[:, None])
 A = f'{AQUI}/../proyecto/assets'; os.makedirs(A, exist_ok=True)
 for n, x in [('voz', voz), ('musica', mus), ('efectos', efe)]:

@@ -92,7 +92,7 @@ bus['piano'] = fil(bus['piano'], 60, 'high'); bus['arpa'] = fil(bus['arpa'], 90,
 NIV = dict(piano=1.75, arpa=1.25, cuerdas=.62, bajo=.95, brillo=1.0); sec = sum(bus[k] * NIV[k] for k in bus); mx = np.asarray(S.room(sec.astype(np.float32), size=.72, mix=.24), float)[:N]
 tt = np.arange(N) / SR
 # mano en el mando: cada parte a su nivel, para que la noche se oiga y el amanecer crezca sin tapar a nadie
-PARTES = [(0, G0, -25.), (G0, C0, -23.), (C0, F0, -23.), (F0, R0, -23.5), (R0, CALLA - 1.2, -25.), (LUZ0, Q0, -23.), (Q0, T['llegan'][0], -21.5), (T['llegan'][0], PR, -19.5), (PR, FI, -20.), (FI, c, -20.), (c, DUR - .9, -23.5)]
+PARTES = [(0, G0, -25.), (G0, C0, -23.), (C0, F0, -23.), (F0, R0, -23.5), (R0, CALLA - 1.2, -25.), (LUZ0, Q0, -23.), (Q0, T['llegan'][0], -21.5), (T['llegan'][0], PR, -19.5), (PR, FI, -20.5), (FI, c, -21.5), (c, DUR - .9, -26.)]
 kw = fil(mx, 120, 'high'); nivel = lambda x: 10 * np.log10(np.mean(np.sum(x ** 2, 1)) + 1e-12)
 pts = [(a_, b_, float(np.clip(o - nivel(kw[int(a_ * SR):int(b_ * SR)]), -12, 12))) for a_, b_, o in PARTES]; man = np.zeros(N); xs, ys = [], []
 for a_, b_, g in pts: e = min(.35, (b_ - a_) / 3); xs += [a_ + e, b_ - e]; ys += [g, g]

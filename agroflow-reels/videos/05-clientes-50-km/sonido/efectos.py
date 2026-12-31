@@ -45,18 +45,18 @@ for a in [(4350, .46, -.6, .050), (4720, .53, .55, .040), (4080, .61, .1, .026),
 v = filt(filt(ruido(DUR), 620, 'low'), 140, 'high') * lento(DUR, .55, .35, 1.) * np.interp(tt, [0, 5, T['enfrian'][0], T['aros'][0], CALLA - 1, CALLA + .1, AMA, AMA + 2, DUR - 2, DUR], [.35, .4, 1, 1.1, .7, 0, 0, .55, .45, .3]); pon(amb, v, 0, .085, -.2); pon(amb, np.roll(v, 1500), 0, .085, .25)
 # ───────────────────────── la línea sale del almacén y llega a 50 km
 d = L1 - L0 + .1; s = seg(d); u = s / d; x = soplo(d, lambda k: 700 + 3400 * k**1.3, lambda k: np.clip(k / .15, 0, 1) * (.35 + .65 * k) * np.clip((1 - k) / .06, 0, 1), .7) * .55
-f = 330 * 2 ** (1.0 * u ** 1.2); x += (np.sin(2 * np.pi * np.cumsum(f) / SR) + .4 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * (.7 + .3 * np.sin(2 * np.pi * 19 * s)) * np.clip(u / .2, 0, 1) * np.clip((1 - u) / .1, 0, 1) * .10; pon(fx, borde(x), L0, .13, np.linspace(-.1, .7, len(x)))
+f = 330 * 2 ** (1.0 * u ** 1.2); x += (np.sin(2 * np.pi * np.cumsum(f) / SR) + .4 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * (.7 + .3 * np.sin(2 * np.pi * 19 * s)) * np.clip(u / .2, 0, 1) * np.clip((1 - u) / .1, 0, 1) * .10; pon(fx, borde(x), L0, .105, np.linspace(-.1, .7, len(x)))
 for q, g in [(2093, .5), (3136, .3), (4186, .18)]: s = seg(.7); pon(fx, borde(np.sin(2 * np.pi * q * s) * np.exp(-s / .16), .001, .1), L1 - .01, .050 * g, .5)
 # ───────────────────────── el compás gira: el sonido da la vuelta con él y se cierra
 d = G1 - G0; s = seg(d); u = s / d; th = np.radians(T['angulo']) - 2 * np.pi * (6 * u**5 - 15 * u**4 + 10 * u**3); vel = 30 * u**2 * (1 - u)**2 / 1.875
-x = soplo(d, lambda k: 380 + 1500 * (16 * k**2 * (1 - k)**2), lambda k: (16 * k**2 * (1 - k)**2) ** .7, .9); pon(fx, borde(x, .02, .05), G0, .16, .8 * np.cos(th[:len(x)]))
+x = soplo(d, lambda k: 380 + 1500 * (16 * k**2 * (1 - k)**2), lambda k: (16 * k**2 * (1 - k)**2) ** .7, .9); pon(fx, borde(x, .02, .05), G0, .115, .8 * np.cos(th[:len(x)]))
 for k in FI('pasa')[::4]: p = az.choice([1318.5, 1480, 1568, 1975.5, 2349.3, 2637]); s = seg(.35); pon(fx, borde(np.sin(2 * np.pi * p * s) * np.exp(-s / .055) + .3 * np.sin(2 * np.pi * 2.76 * p * s) * np.exp(-s / .02), .0008, .05), k['t'], .016 * az.uniform(.6, 1.), PAN(k['x']))
 s = seg(.5); pon(fx, borde(np.sin(2 * np.pi * np.cumsum(62 + 50 * np.exp(-s / .025)) / SR) * np.exp(-s / .10) + banda(ruido(.5), 900, 5200) * np.exp(-s / .006) * .55, .0008, .1), G1 - .01, .16, 0)
 # ───────────────────────── soplos de cámara: baja, sube y vuelve a bajar
 for a, d, g, f0, f1 in [(L0 + .2, 1.9, .5, 240, 620), (G1 + .05, 1.25, .75, 820, 300), (T['enfrian'][0] - .55, 1.0, .35, 320, 460), (T['aros'][0] - .3, 1.9, .70, 300, 800), (T['lista_sale'][0] - .1, 1.9, .75, 500, 950), (T['pregunta'] + .15, 2.3, .65, 760, 280)]:
     x = soplo(d, lambda k: f0 + (f1 - f0) * k, lambda k: np.sin(np.pi * k) ** 1.6, 1.0); pon(fx, borde(x, .02, .05), a, .060 * g, -.15); pon(fx, borde(np.roll(x, 700), .02, .05), a, .060 * g, .2)
 # ───────────────────────── una nota por finca: doradas, ámbar que se enfrían, aros secos
-for k, p in zip(FI('compra'), ['G4', 'B4', 'D5', 'E5', 'G5', 'B5', 'D6', 'E6']): pon(fx, nota('vibraphone', p, .5, 1.8), k['t'] - .005, .44, PAN(k['x']))
+for k, p in zip(FI('compra'), ['G4', 'B4', 'D5', 'E5', 'G5', 'B5', 'D6', 'E6']): pon(fx, nota('vibraphone', p, .5, 1.8), k['t'] - .005, .37, PAN(k['x']))
 fr = FI('fria')[:10]
 for k, p in zip(fr, ['C5', 'E5', 'G5', 'A5', 'C6', 'E5', 'G5', 'A5', 'B5', 'C6']): pon(fx, nota('vibraphone', p, .34, 1.1), k['t'] - .005, .31 if k['ve'] else .13, PAN(k['x']))
 for n, k in enumerate(FI('frio')[:10]):                             # se apaga como una brasa: la nota cae y queda un soplo
@@ -65,7 +65,7 @@ for n, k in enumerate(FI('frio')[:10]):                             # se apaga c
 for n, k in enumerate(FI('aro')[::2]):
     s = seg(.05); f = az.choice([1480, 1720, 1960, 2240]) * az.uniform(.97, 1.03); pon(fx, borde(np.sin(2 * np.pi * f * s) * np.exp(-s / .0055) + banda(ruido(.05), 2500, 8000) * np.exp(-s / .0016) * .5, .0004, .01), k['t'], .036 * az.uniform(.5, 1.), PAN(k['x']))
 # «quizá no te faltan clientes»: la ola pasa por todas las fincas y suena cada vez más arriba
-ol = FI('ola'); ES = [783.99, 880, 987.77, 1174.66, 1318.51, 1567.98, 1760, 1975.53, 2349.32, 2637.02]
+ol = FI('ola'); ES = [659.26, 739.99, 880, 987.77, 1318.51, 1479.98, 1760, 1975.53, 2637.02, 2959.96]
 for n, k in enumerate(ol[::2]): u = n / (len(ol) / 2); p = ES[min(9, int(u * 7) + az.integers(0, 3))]; s = seg(.5); pon(fx, borde(np.sin(2 * np.pi * p * s) * np.exp(-s / .085) + .25 * np.sin(2 * np.pi * 2.76 * p * s) * np.exp(-s / .03), .0015, .08), k['t'], .017 * az.uniform(.6, 1.) * (.7 + .5 * u), PAN(k['x']))
 # ───────────────────────── la lista: huecos a trazos, luces que llegan, lápiz
 rep = lambda p, n: [p[0] + (p[1] - p[0]) * i / (n - 1) for i in range(n)]
@@ -80,7 +80,7 @@ for k, n in enumerate(('quien', 'cultiva', 'llamada')):
     for t in rep(T[n], 6): lapiz(t, az.uniform(.13, .19), .022, -.35 + .35 * k)
 # ───────────────────────── las tres que pidieron precio suben, y vuelven al mapa
 q0, q1 = T['reordena']; d = q1 - q0 + .1; x = soplo(d, lambda k: 420 + 700 * k, lambda k: np.sin(np.pi * k) ** 1.2, .9); pon(fx, borde(x, .01, .04), q0, .085, 0)
-for n, (f, p) in enumerate([(523.3, 'E5'), (587.3, 'G5'), (659.3, 'B5')]): golpe(f, q1 + .04 * n + .01, .10, -.2); pon(fx, nota('vibraphone', p, .45, 1.6), q0 + .12 + .07 * n, .42, -.3)
+for n, (f, p) in enumerate([(493.9, 'E5'), (587.3, 'G5'), (784, 'B5')]): golpe(f, q1 + .04 * n + .01, .10, -.2); pon(fx, nota('vibraphone', p, .45, 1.6), q0 + .12 + .07 * n, .42, -.3)
 for n in range(3): x = soplo(.62, lambda k: 700 + 1900 * np.sin(np.pi * k), lambda k: np.sin(np.pi * k) ** 1.5, .8); pon(fx, borde(x, .01, .02), T['vuelven'][0] + .08 * n, .060, np.linspace(-.5, [-.2, .5, .25][n], len(x)))
 # ───────────────────────── las rutas corren y cada finca se enciende al llegar
 a, b = T['rutas']; d = b - a; x = soplo(d, lambda k: 900 + 2500 * k, lambda k: np.clip(k / .15, 0, 1) * np.clip((1 - k) / .25, 0, 1) * .8, .6); pon(fx, borde(x), a, .055, -.35); pon(fx, borde(np.roll(x, 1100)), a, .055, .35)

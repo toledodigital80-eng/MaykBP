@@ -154,19 +154,23 @@ def _planos(P,n0,n1,ox,oy,oz,dx,dy,dz):
         if a>b: return -1.,-1
     return a,k
 @nb.njit(fastmath=True)
-def corta(S,P,B,E,m,ox,oy,oz,dx,dy,dz,tl):
+def corta(S,P,B,NV,NI,m,ox,oy,oz,dx,dy,dz,tl):
     """Corta el rayo con el modelo m. Devuelve distancia, plano, bloque y dirección y origen locales."""
     s=S[m]; q=1./s[3]; a=(ox-s[0])*q; b=(oy-s[1])*q; c=(oz-s[2])*q; lx=a*s[4]+b*s[5]; ly=-a*s[5]+b*s[4]; ex=(dx*s[4]+dy*s[5])*q; ey=(-dx*s[5]+dy*s[4])*q; ez=dz*q
     T=int(s[6]); t0=tl; kp=-1; kb=-1; ee=1./(ex*ex+ey*ey+ez*ez)
-    for g in range(B.shape[0]):
-        if B[g,0]!=T: continue
-        qx=E[g,0]-lx; qy=E[g,1]-ly; qz=E[g,2]-c; w=(qx*ex+qy*ey+qz*ez)*ee; qx-=ex*w; qy-=ey*w; qz-=ez*w      # descarte rápido por esfera
-        if qx*qx+qy*qy+qz*qz>E[g,3]: continue
+    i=NI[T,0]; fin=NI[i,0]                                              # árbol de esferas recorrido en orden, con salto si el rayo no toca la rama
+    while i<fin:
+        qx=NV[i,0]-lx; qy=NV[i,1]-ly; qz=NV[i,2]-c; w=(qx*ex+qy*ey+qz*ez)*ee; qx-=ex*w; qy-=ey*w; qz-=ez*w; h=NV[i,3]-qx*qx-qy*qy-qz*qz
+        if h<=0: i=NI[i,0]; continue
+        h=sqrt(h*ee)
+        if w+h<0 or w-h>t0: i=NI[i,0]; continue
+        g=NI[i,1]; i+=1
+        if g<0: continue
         if B[g,1]==0:
             t,k=_planos(P,B[g,2],B[g,3],lx,ly,c,ex,ey,ez)
             if k>=0 and 1e-4<t<t0: t0=t; kp=k; kb=g
         else:
-            i=B[g,2]; rx=lx-P[i,0]; ry=ly-P[i,1]; rz=c-P[i,2]; r=P[i,3]; f=P[i+1,3]; A=ex*ex+ey*ey+ez*ez*f; Bq=rx*ex+ry*ey+rz*ez*f; Cq=rx*rx+ry*ry+rz*rz*f-r*r; D=Bq*Bq-A*Cq
+            n0=B[g,2]; rx=lx-P[n0,0]; ry=ly-P[n0,1]; rz=c-P[n0,2]; r=P[n0,3]; f=P[n0+1,3]; A=ex*ex+ey*ey+ez*ez*f; Bq=rx*ex+ry*ey+rz*ez*f; Cq=rx*rx+ry*ry+rz*rz*f-r*r; D=Bq*Bq-A*Cq
             if D>0:
                 D=sqrt(D); t=(-Bq-D)/A; t2=(-Bq+D)/A
                 if t2>1e-4 and t<t0:                                  # copa: se avanza por dentro hasta tocar hojas
@@ -174,8 +178,8 @@ def corta(S,P,B,E,m,ox,oy,oz,dx,dy,dz,tl):
                     for _ in range(14):
                         if t>=t0: break
                         if t>1e-4:
-                            X=rx+ex*t; Y=ry+ey*t; Z=rz+ez*t; q1=sqrt(X*X+Y*Y+Z*Z*f)/r; n1=ruido3(X*fr+i*3.1,Y*fr,Z*fr)*.6+ruido3(X*fr*2.7,Y*fr*2.7+i,Z*fr*2.7)*.4
-                            if q1+(n1-.5)*1.05<.80: t0=t; kp=i; kb=g; break
+                            X=rx+ex*t; Y=ry+ey*t; Z=rz+ez*t; q1=sqrt(X*X+Y*Y+Z*Z*f)/r; n1=ruido3(X*fr+n0*3.1,Y*fr,Z*fr)*.6+ruido3(X*fr*2.7,Y*fr*2.7+n0,Z*fr*2.7)*.4
+                            if q1+(n1-.5)*1.05<.80: t0=t; kp=n0; kb=g; break
                         t+=h
     return t0,kp,kb,lx+ex*t0,ly+ey*t0,c+ez*t0
 
@@ -226,21 +230,21 @@ def pinta_solido(S,P,B,PC,m,kp,kb,x,y,z,fp,L,sol,dx,dy,dz):
 
 # ---------- imagen ----------
 @nb.njit(parallel=True,fastmath=True)
-def imagen(W,Hh,cam,L,Z,M,D,HS,SV,VA,C0,C1,C2,LM,RT,dat,S,P,B,E,PC,tl0,tl1,TS,SO,off,zmax,out,dep):
-    """cam: filas (posición, derecha, arriba, delante, tan(fov/2) vertical); una cámara por muestra (desenfoque de movimiento)."""
+def imagen(W,Hh,cam,L,Z,M,D,HS,SV,VA,C0,C1,C2,LM,RT,dat,S,P,B,NV,NI,PC,tl0,tl1,TS,SO,off,zmax,out,dep):
+    """cam: filas (posición, derecha, arriba, delante, tan(fov/2) vertical); cuatro cámaras por muestra (desenfoque de movimiento): cada bloque de 2x2 píxeles las reparte para que no se vea a rayas."""
     ns=off.shape[0]; asp=W/Hh; ntx=(W+TS-1)//TS
     for py in nb.prange(Hh):
         for px in range(W):
             R=0.;Gn=0.;Bl=0.;dp=0.; ti=(py//TS)*ntx+px//TS; a0=tl0[ti]; a1=tl0[ti+1]
             for q in range(ns):
-                c=cam[q]; k=c[12]; sx=(2*(px+off[q,0])/W-1)*k*asp; sy=(1-2*(py+off[q,1])/Hh)*k
+                c=cam[q*4+(((px&1)*2)^((py&1)*3))]; k=c[12]; sx=(2*(px+off[q,0])/W-1)*k*asp; sy=(1-2*(py+off[q,1])/Hh)*k
                 dx=c[9]+c[3]*sx+c[6]*sy; dy=c[10]+c[4]*sx+c[7]*sy; dz=c[11]+c[5]*sx+c[8]*sy; n=1./sqrt(dx*dx+dy*dy+dz*dz); dx*=n; dy*=n; dz*=n
                 pix=2*k/Hh; ox,oy,oz=c[0],c[1],c[2]; u0=(ox-X0)/G-.5; v0=(Y1-oy)/G-.5
                 t=traza(Z,M,u0,v0,oz,dx/G,-dy/G,dz,.02,900.,0,zmax)
                 # LOD de lejos: ya resuelto por los máximos; el sombreado usa reducciones
                 sol_t=1e9 if t<0 else t; hm=-1; kp=-1; kb=-1; lx=0.;ly=0.;lz=0.
                 for ii in range(a0,a1):
-                    m=tl1[ii]; r=corta(S,P,B,E,m,ox,oy,oz,dx,dy,dz,sol_t)
+                    m=tl1[ii]; r=corta(S,P,B,NV,NI,m,ox,oy,oz,dx,dy,dz,sol_t)
                     if r[1]>=0: sol_t=r[0]; hm=m; kp=r[1]; kb=r[2]; lx=r[3]; ly=r[4]; lz=r[5]
                 if hm>=0:
                     t=sol_t; x=ox+dx*t; y=oy+dy*t; z=oz+dz*t; hor=bil(HS,(x-X0)/G-.5,(Y1-y)/G-.5); sh=_s(-.020,.022,L[19]-hor)
@@ -248,7 +252,7 @@ def imagen(W,Hh,cam,L,Z,M,D,HS,SV,VA,C0,C1,C2,LM,RT,dat,S,P,B,E,PC,tl0,tl1,TS,SO
                         for m in range(SO):
                             w=S[m]; ddx=w[0]-x; ddy=w[1]-y
                             if ddx*ddx+ddy*ddy<(w[7]*5)**2:
-                                r=corta(S,P,B,E,m,x+L[0]*.004,y+L[1]*.004,z+.004,L[0],L[1],max(L[2],.05),50.)
+                                r=corta(S,P,B,NV,NI,m,x+L[0]*.004,y+L[1]*.004,z+.004,L[0],L[1],max(L[2],.05),50.)
                                 if r[1]>=0: sh=0.; break
                     cr,cg,cb=pinta_solido(S,P,B,PC,hm,kp,kb,lx,ly,lz,t*pix,L,sh,dx,dy,dz)
                 elif t>=0:
@@ -265,7 +269,7 @@ def imagen(W,Hh,cam,L,Z,M,D,HS,SV,VA,C0,C1,C2,LM,RT,dat,S,P,B,E,PC,tl0,tl1,TS,SO
                         for m in range(SO):
                             w=S[m]; ddx=w[0]-x; ddy=w[1]-y
                             if ddx*ddx+ddy*ddy<(w[7]*5)**2:
-                                r=corta(S,P,B,E,m,x,y,z+.002,L[0],L[1],max(L[2],.05),50.)
+                                r=corta(S,P,B,NV,NI,m,x,y,z+.002,L[0],L[1],max(L[2],.05),50.)
                                 if r[1]>=0: sh=0.; break
                     if dat[20]>0 and dc2<4.:                           # patio del almacén
                         lxx=xa*dat[21]+ya*dat[22]; lyy=-xa*dat[22]+ya*dat[21]; w=_s(.05,.0,max(abs(lxx)-dat[23],max(lyy-dat[24],-dat[25]-lyy))); e=.23*(.85+.3*ruido(x*60.,y*60.)); ar+=(e*1.04-ar)*w; ag+=(e-ag)*w; ab+=(e*.93-ab)*w; wa*=1-w

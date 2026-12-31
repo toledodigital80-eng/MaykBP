@@ -1,0 +1,362 @@
+[
+{
+"text": "Dibuja",
+"start": 0.15,
+"end": 0.557
+},
+{
+"text": "un",
+"start": 0.635,
+"end": 0.771
+},
+{
+"text": "círculo",
+"start": 0.849,
+"end": 1.257
+},
+{
+"text": "de",
+"start": 1.335,
+"end": 1.47
+},
+{
+"text": "cincuenta",
+"start": 1.548,
+"end": 1.956
+},
+{
+"text": "kilómetros",
+"start": 2.034,
+"end": 2.577
+},
+{
+"text": "alrededor",
+"start": 2.655,
+"end": 3.198
+},
+{
+"text": "de",
+"start": 3.276,
+"end": 3.412
+},
+{
+"text": "tu",
+"start": 3.49,
+"end": 3.626
+},
+{
+"text": "almacén.",
+"start": 3.704,
+"end": 4.174
+},
+{
+"text": "Dentro",
+"start": 4.45,
+"end": 4.722
+},
+{
+"text": "hay",
+"start": 4.8,
+"end": 4.935
+},
+{
+"text": "fincas",
+"start": 5.013,
+"end": 5.285
+},
+{
+"text": "que",
+"start": 5.363,
+"end": 5.499
+},
+{
+"text": "ya",
+"start": 5.577,
+"end": 5.713
+},
+{
+"text": "te",
+"start": 5.791,
+"end": 5.926
+},
+{
+"text": "compran.",
+"start": 6.004,
+"end": 6.318
+},
+{
+"text": "Otras",
+"start": 6.7,
+"end": 6.972
+},
+{
+"text": "te",
+"start": 7.05,
+"end": 7.185
+},
+{
+"text": "pidieron",
+"start": 7.263,
+"end": 7.671
+},
+{
+"text": "precio",
+"start": 7.749,
+"end": 8.02
+},
+{
+"text": "y",
+"start": 8.098,
+"end": 8.234
+},
+{
+"text": "se",
+"start": 8.312,
+"end": 8.448
+},
+{
+"text": "enfriaron.",
+"start": 8.526,
+"end": 8.996
+},
+{
+"text": "De",
+"start": 9.6,
+"end": 9.736
+},
+{
+"text": "las",
+"start": 9.814,
+"end": 9.95
+},
+{
+"text": "demás",
+"start": 10.028,
+"end": 10.299
+},
+{
+"text": "no",
+"start": 10.377,
+"end": 10.513
+},
+{
+"text": "sabes",
+"start": 10.591,
+"end": 10.863
+},
+{
+"text": "ni",
+"start": 10.941,
+"end": 11.076
+},
+{
+"text": "quién",
+"start": 11.154,
+"end": 11.29
+},
+{
+"text": "las",
+"start": 11.368,
+"end": 11.504
+},
+{
+"text": "lleva.",
+"start": 11.582,
+"end": 11.896
+},
+{
+"text": "Quizá",
+"start": 12.8,
+"end": 13.072
+},
+{
+"text": "no",
+"start": 13.15,
+"end": 13.285
+},
+{
+"text": "te",
+"start": 13.363,
+"end": 13.499
+},
+{
+"text": "faltan",
+"start": 13.577,
+"end": 13.849
+},
+{
+"text": "clientes.",
+"start": 13.927,
+"end": 14.24
+},
+{
+"text": "Te",
+"start": 14.75,
+"end": 14.886
+},
+{
+"text": "falta",
+"start": 14.964,
+"end": 15.235
+},
+{
+"text": "la",
+"start": 15.313,
+"end": 15.449
+},
+{
+"text": "lista.",
+"start": 15.527,
+"end": 15.841
+},
+{
+"text": "Apunta",
+"start": 16.8,
+"end": 17.207
+},
+{
+"text": "quién",
+"start": 17.285,
+"end": 17.421
+},
+{
+"text": "lleva",
+"start": 17.499,
+"end": 17.771
+},
+{
+"text": "cada",
+"start": 17.849,
+"end": 18.12
+},
+{
+"text": "finca,",
+"start": 18.198,
+"end": 18.512
+},
+{
+"text": "qué",
+"start": 18.69,
+"end": 18.826
+},
+{
+"text": "cultiva",
+"start": 18.904,
+"end": 19.311
+},
+{
+"text": "y",
+"start": 19.389,
+"end": 19.525
+},
+{
+"text": "cuándo",
+"start": 19.603,
+"end": 19.875
+},
+{
+"text": "hablasteis",
+"start": 19.953,
+"end": 20.36
+},
+{
+"text": "por",
+"start": 20.438,
+"end": 20.574
+},
+{
+"text": "última",
+"start": 20.652,
+"end": 21.059
+},
+{
+"text": "vez.",
+"start": 21.137,
+"end": 21.294
+},
+{
+"text": "Y",
+"start": 21.85,
+"end": 21.986
+},
+{
+"text": "empieza",
+"start": 22.064,
+"end": 22.471
+},
+{
+"text": "por",
+"start": 22.549,
+"end": 22.685
+},
+{
+"text": "las",
+"start": 22.763,
+"end": 22.899
+},
+{
+"text": "que",
+"start": 22.977,
+"end": 23.113
+},
+{
+"text": "ya",
+"start": 23.191,
+"end": 23.326
+},
+{
+"text": "te",
+"start": 23.404,
+"end": 23.54
+},
+{
+"text": "pidieron",
+"start": 23.618,
+"end": 24.026
+},
+{
+"text": "precio.",
+"start": 24.104,
+"end": 24.417
+},
+{
+"text": "¿Lo",
+"start": 25.7,
+"end": 25.836
+},
+{
+"text": "vemos",
+"start": 25.914,
+"end": 26.185
+},
+{
+"text": "en",
+"start": 26.263,
+"end": 26.399
+},
+{
+"text": "tu",
+"start": 26.477,
+"end": 26.613
+},
+{
+"text": "zona?",
+"start": 26.691,
+"end": 27.005
+},
+{
+"text": "Escríbeme",
+"start": 27.3,
+"end": 27.843
+},
+{
+"text": "por",
+"start": 27.921,
+"end": 28.057
+},
+{
+"text": "privado.",
+"start": 28.135,
+"end": 28.605
+}
+]

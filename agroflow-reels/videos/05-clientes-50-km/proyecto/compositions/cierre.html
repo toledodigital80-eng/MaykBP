@@ -1,0 +1,41 @@
+<template id="cierre-template">
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920" data-duration="8.7">
+    <style>
+      @font-face { font-family:'Montserrat'; src:url(assets/fonts/Montserrat.woff2) format('woff2'); font-weight:100 900; }
+      @font-face { font-family:'Barlow Condensed'; src:url(assets/fonts/BarlowCondensed-600.woff2) format('woff2'); font-weight:600; }
+      @font-face { font-family:'Barlow Condensed'; src:url(assets/fonts/BarlowCondensed-500.woff2) format('woff2'); font-weight:500; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#fff; }
+      
+#velo { position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,40,62,.34) 0%, rgba(12,40,62,.30) 30%, rgba(12,40,62,0) 52%); opacity:0; }
+#q { position:absolute; left:60px; right:60px; top:284px; text-align:center; font-size:104px; font-weight:900; line-height:1.06; letter-spacing:-2px; text-shadow:0 5px 26px rgba(6,20,14,.62), 0 1px 5px rgba(6,20,14,.45); }
+#q span { display:inline-block; opacity:0; } #q .o { color:#f3d999; }
+#pastilla { position:absolute; left:104px; right:104px; top:532px; height:132px; border-radius:40px; text-align:center; background:#e2c27a; color:#10261a; font-size:66px; font-weight:900; line-height:128px; letter-spacing:-.5px; white-space:nowrap; box-shadow:0 20px 50px rgba(6,20,14,.4); opacity:0; }
+#firma { position:absolute; left:104px; right:104px; top:694px; padding:20px 20px 24px; border-radius:32px; text-align:center; background:rgba(16,38,26,.86); opacity:0; }
+#f1 { font-weight:700; font-size:39px; line-height:1.25; color:#f6efe0; white-space:nowrap; letter-spacing:-.3px; }
+#f2 { margin-top:4px; font-size:54px; font-weight:800; line-height:1.15; }
+
+    </style>
+    <div id="velo"></div>
+    <div id="q" data-layout-allow-safe-zone><span id="q1">¿Lo</span> <span id="q2">vemos</span><br><span id="q3">en</span> <span id="q4" class="o">tu</span> <span id="q5" class="o">zona?</span></div>
+    <div id="pastilla">Escríbeme por privado</div>
+    <div id="firma"><div id="f1">Diagnóstico Comercial Agro Gratuito</div><div id="f2">Maykel Espinosa</div></div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#velo', { opacity: 0 }, { opacity: 1, duration: .6, ease: 'power1.out' }, 0.050);
+        tl.fromTo('#q1', { opacity: 0, y: 26, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.7)' }, 0.050);
+        tl.fromTo('#q2', { opacity: 0, y: 26, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.7)' }, 0.264);
+        tl.fromTo('#q3', { opacity: 0, y: 26, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.7)' }, 0.613);
+        tl.fromTo('#q4', { opacity: 0, y: 26, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.7)' }, 0.827);
+        tl.fromTo('#q5', { opacity: 0, y: 26, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.7)' }, 1.041);
+        tl.fromTo('#pastilla', { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .40, ease: 'back.out(2)' }, 1.640);
+        tl.fromTo('#firma', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .42, ease: 'power2.out' }, 3.250);
+        tl.fromTo('#f2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .36, ease: 'power2.out' }, 3.470);
+        tl.to('#pastilla', { scale: 1.04, duration: .42, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 4.550);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["cierre"] = tl;
+      })();
+    </script>
+  </div>
+</template>

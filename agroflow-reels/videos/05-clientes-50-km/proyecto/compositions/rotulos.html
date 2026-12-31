@@ -1,0 +1,55 @@
+<template id="rotulos-template">
+  <div id="root" data-composition-id="rotulos" data-width="1080" data-height="1920" data-duration="25.8">
+    <style>
+      @font-face { font-family:'Montserrat'; src:url(assets/fonts/Montserrat.woff2) format('woff2'); font-weight:100 900; }
+      @font-face { font-family:'Barlow Condensed'; src:url(assets/fonts/BarlowCondensed-600.woff2) format('woff2'); font-weight:600; }
+      @font-face { font-family:'Barlow Condensed'; src:url(assets/fonts/BarlowCondensed-500.woff2) format('woff2'); font-weight:500; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#fff; }
+      
+.rot { position:absolute; left:0; top:0; font-family:'Barlow Condensed', sans-serif; font-weight:600; line-height:1; white-space:nowrap; color:#fff3d8; text-shadow:0 2px 14px rgba(3,10,9,.95), 0 0 4px rgba(3,10,9,.8); }
+.sigue { position:absolute; left:0; top:0; width:0; height:0; will-change:transform; }
+#almacen-t { left:-204px; top:-164px; font-size:76px; opacity:0; }
+#almacen-g { position:absolute; left:-60px; top:-90px; width:80px; height:110px; overflow:visible; }
+#km-t { right:0; left:auto; top:0; font-size:116px; opacity:0; }
+#km-p { position:absolute; left:-11px; top:-11px; width:22px; height:22px; border-radius:50%; background:#fff3d8; box-shadow:0 0 22px 6px rgba(255,205,130,.75); opacity:0; }
+#nota { position:absolute; left:66px; top:1486px; font-family:'Barlow Condensed', sans-serif; font-weight:500; font-size:36px; line-height:1.1; color:#f6efe0; text-shadow:0 1px 8px rgba(3,10,9,.95), 0 0 3px rgba(3,10,9,.8); opacity:0; }
+
+    </style>
+    <div id="almacen" class="sigue">
+      <svg id="almacen-g" viewBox="-60 -90 80 110" fill="none" stroke-linecap="round">
+        <path id="g1" d="M-46 -70L0 0" stroke="rgba(3,10,9,.55)" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path id="g2" d="M-46 -70L0 0" stroke="#fff3d8" stroke-width="3.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <circle id="g3" r="8" fill="#fff3d8" stroke="rgba(3,10,9,.6)" stroke-width="3" opacity="0"/>
+      </svg>
+      <div id="almacen-t" class="rot" data-layout-allow-overlap>Tu almacén</div>
+    </div>
+    <div id="punto" class="sigue"><div id="km-p"></div></div>
+    <div id="km" class="sigue"><div id="km-t" class="rot" data-layout-allow-overlap>50 km</div></div>
+    <div id="nota">Ejemplo ilustrativo</div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const en=(o,t)=>{const k=Math.max(0,Math.min(o.p.length-1.001,t*30-o.f0)),i=Math.floor(k),f=k-i,a=o.p[i],b=o.p[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];};
+        const POS = {"techo":{"f0":3,"p":[[317.1,963.0],[317.1,963.7],[317.1,964.6],[317.1,965.6],[317.2,966.8],[317.2,968.1],[317.2,969.6],[317.3,971.1],[317.4,972.7],[317.5,974.3],[317.5,976.1],[317.6,977.8],[317.8,979.6],[317.9,981.4],[318.0,983.2],[318.2,985.0],[318.4,986.7],[318.6,988.4],[318.8,990.1],[319.3,992.0],[320.4,994.7],[322.2,998.0],[324.5,1001.9],[327.5,1006.3],[331.0,1011.4],[335.1,1016.9],[339.7,1022.8],[344.8,1029.0],[350.4,1035.6],[356.5,1042.3],[362.9,1049.1],[369.6,1055.9],[376.6,1062.7],[383.8,1069.2],[391.2,1075.5],[398.6,1081.5],[406.0,1087.0],[413.4,1092.0],[420.6,1096.6],[427.8,1100.6],[434.7,1104.0],[441.4,1106.8],[447.8,1109.1],[454.0,1110.8],[459.9,1111.9],[465.4,1112.5],[470.7,1112.6],[475.6,1112.3],[480.3,1111.5],[484.6,1110.3],[488.6,1108.8],[492.3,1107.0],[495.8,1105.0],[498.9,1102.7],[501.9,1100.3],[504.6,1097.7],[507.0,1095.0],[509.3,1092.2],[511.3,1089.4]]},"km":{"f0":60,"p":[[1120.4,347.8],[1101.6,355.7],[1083.6,363.8],[1066.5,372.0],[1050.4,380.1],[1035.2,388.1],[1021.0,395.8],[1007.9,403.2],[995.9,410.1],[984.9,416.4],[974.5,422.5],[964.1,428.8],[953.7,435.1],[943.4,441.6],[933.1,448.2],[923.0,454.9],[912.9,461.6],[903.1,468.4],[893.3,475.3],[883.7,482.2],[874.3,489.2],[865.1,496.2],[856.1,503.1],[847.3,510.1],[838.8,517.0],[830.4,523.9],[822.3,530.8],[814.4,537.6],[806.8,544.3],[799.4,550.9],[792.3,557.4],[785.4,563.9],[778.8,570.2],[772.4,576.3],[766.3,582.3],[760.4,588.2],[754.8,593.9],[749.4,599.4],[744.3,604.8],[739.5,610.0],[734.8,615.0],[730.4,619.7],[726.3,624.3],[722.4,628.7],[718.7,632.9],[715.2,636.8],[712.0,640.6],[709.0,644.1],[706.2,647.3],[703.7,650.4],[701.3,653.1],[699.2,655.7],[697.3,658.0],[695.6,660.0],[694.2,661.8],[692.9,663.4],[691.9,664.6],[691.1,665.6],[690.5,666.3],[690.2,666.8],[690.0,666.9],[690.5,666.3],[692.0,664.4],[694.4,661.4],[697.8,657.3],[702.0,652.0],[707.3,645.7],[713.5,638.4],[720.7,630.0],[728.9,620.7],[738.2,610.4],[748.6,599.2],[760.2,587.2],[772.9,574.4],[786.9,560.8],[802.1,546.6],[818.6,531.9],[836.5,516.6],[855.6,501.0],[876.0,485.2],[897.8,469.2],[920.7,453.3],[944.8,437.6],[970.1,422.2],[996.3,407.3],[1023.3,393.0],[1051.1,379.4],[1079.4,366.7],[1108.1,354.9],[1136.9,344.2],[1165.7,334.6],[1194.1,326.1]]}}, q = (s) => document.querySelector(s), o = { t: 0 };
+        const pinta = () => {
+          const [x, y] = en(POS.techo, o.t); q('#almacen').style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+          const [u, v] = en(POS.km, o.t); q('#punto').style.transform = `translate(${u.toFixed(1)}px,${v.toFixed(1)}px)`;
+          q('#km').style.transform = `translate(${Math.min(u - 34, 1000).toFixed(1)}px,${Math.max(v - 164, 410).toFixed(1)}px)`;      // a la izquierda del arranque del círculo, sin tocar los subtítulos
+        };
+        pinta();
+        tl.to(o, { t: 25.8, duration: 25.8, ease: 'none', onUpdate: pinta }, 0);
+        tl.fromTo('#g3', { opacity: 0 }, { opacity: 1, duration: .08 }, 0.320);
+        tl.to(['#g1', '#g2'], { strokeDashoffset: 0, duration: .22, ease: 'power2.out' }, 0.320);
+        tl.fromTo('#almacen-t', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .26, ease: 'power2.out' }, 0.440);
+        tl.to(['#almacen-t', '#almacen-g'], { opacity: 0, duration: .22, ease: 'power1.in' }, 1.280);
+        tl.fromTo('#km-p', { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(3)' }, 2.250);
+        tl.fromTo('#km-t', { opacity: 0, scale: .7, transformOrigin: '100% 100%' }, { opacity: 1, scale: 1, duration: .32, ease: 'back.out(1.9)' }, 2.620);
+        tl.to(['#km-t', '#km-p'], { opacity: 0, duration: .22, ease: 'power1.in' }, 4.200);
+        tl.to('#nota', { opacity: .86, duration: .4 }, 4.700); tl.to('#nota', { opacity: 0, duration: .35 }, 25.400);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["rotulos"] = tl;
+      })();
+    </script>
+  </div>
+</template>

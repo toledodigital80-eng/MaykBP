@@ -1,0 +1,118 @@
+<template id="lista-template">
+  <div id="root" data-composition-id="lista" data-width="1080" data-height="1920" data-duration="9.9">
+    <style>
+      @font-face { font-family:'Montserrat'; src:url(assets/fonts/Montserrat.woff2) format('woff2'); font-weight:100 900; }
+      @font-face { font-family:'Barlow Condensed'; src:url(assets/fonts/BarlowCondensed-600.woff2) format('woff2'); font-weight:600; }
+      @font-face { font-family:'Barlow Condensed'; src:url(assets/fonts/BarlowCondensed-500.woff2) format('woff2'); font-weight:500; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      #root { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat', sans-serif; color:#fff; }
+      
+.cab { position:absolute; top:438px; font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:45px; line-height:1; color:#e8c987; white-space:nowrap; text-shadow:0 1px 8px rgba(3,10,9,.9); opacity:0; }
+.hueco { position:absolute; left:62px; width:956px; height:104px; border-radius:20px; border:4px dashed rgba(255,240,205,.46); background:rgba(10,24,18,.62); clip-path:inset(0 100% 0 0 round 20px); }
+.fila { position:absolute; left:62px; width:956px; height:104px; }
+.panel { position:absolute; inset:0; border-radius:20px; background:linear-gradient(90deg, rgba(13,31,24,.95), rgba(13,31,24,.86)); clip-path:inset(0 100% 0 0 round 20px); }
+.borde { position:absolute; inset:0; border-radius:20px; border:2px solid rgba(255,240,205,.13); }
+.c { position:absolute; top:0; height:104px; font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:55px; line-height:98px; white-space:nowrap; color:#fbf5e8; opacity:0; }
+.c.cul { font-weight:500; }
+.raya { position:absolute; top:78px; height:2px; background:rgba(246,239,224,.26); }
+.oro .ult { color:#f3d999; } .fria .ult { color:#a9c6ff; } .nada .ult, .nada .quien { color:#b9c4bb; }
+.fria { z-index:2; }
+#luces { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:3; }
+
+    </style>
+    <div id="cab0" class="cab" style="left:186px">Quién la lleva</div>
+    <div id="cab1" class="cab" style="left:446px">Qué cultiva</div>
+    <div id="cab2" class="cab" style="left:702px">Última llamada</div>
+    <div id="h0" class="hueco" style="top:506px"></div>
+    <div id="h1" class="hueco" style="top:622px"></div>
+    <div id="h2" class="hueco" style="top:738px"></div>
+    <div id="h3" class="hueco" style="top:854px"></div>
+    <div id="h4" class="hueco" style="top:970px"></div>
+    <div id="h5" class="hueco" style="top:1086px"></div>
+    <div id="r0" class="fila oro" style="top:506px"><div id="p0" class="panel"><div id="b0" class="borde"></div><div class="raya" style="left:124px;width:232px"></div><div class="raya" style="left:384px;width:228px"></div><div class="raya" style="left:640px;width:290px"></div></div><div id="c0-0" class="c quien" style="left:124px">Carmen</div><div id="c0-1" class="c cul" style="left:384px">Olivar</div><div id="c0-2" class="c ult" style="left:640px">Este mes</div></div>
+    <div id="r1" class="fila fria" style="top:622px"><div id="p1" class="panel"><div id="b1" class="borde"></div><div class="raya" style="left:124px;width:232px"></div><div class="raya" style="left:384px;width:228px"></div><div class="raya" style="left:640px;width:290px"></div></div><div id="c1-0" class="c quien" style="left:124px">Antonio</div><div id="c1-1" class="c cul" style="left:384px">Almendro</div><div id="c1-2" class="c ult" style="left:640px">Hace semanas</div></div>
+    <div id="r2" class="fila nada" style="top:738px"><div id="p2" class="panel"><div id="b2" class="borde"></div><div class="raya" style="left:124px;width:232px"></div><div class="raya" style="left:384px;width:228px"></div><div class="raya" style="left:640px;width:290px"></div></div><div id="c2-0" class="c quien" style="left:124px">¿Quién?</div><div id="c2-1" class="c cul" style="left:384px">Cereal</div><div id="c2-2" class="c ult" style="left:640px">Nunca</div></div>
+    <div id="r3" class="fila fria" style="top:854px"><div id="p3" class="panel"><div id="b3" class="borde"></div><div class="raya" style="left:124px;width:232px"></div><div class="raya" style="left:384px;width:228px"></div><div class="raya" style="left:640px;width:290px"></div></div><div id="c3-0" class="c quien" style="left:124px">Manuel</div><div id="c3-1" class="c cul" style="left:384px">Viña</div><div id="c3-2" class="c ult" style="left:640px">Hace meses</div></div>
+    <div id="r4" class="fila nada" style="top:970px"><div id="p4" class="panel"><div id="b4" class="borde"></div><div class="raya" style="left:124px;width:232px"></div><div class="raya" style="left:384px;width:228px"></div><div class="raya" style="left:640px;width:290px"></div></div><div id="c4-0" class="c quien" style="left:124px">¿Quién?</div><div id="c4-1" class="c cul" style="left:384px">Cítricos</div><div id="c4-2" class="c ult" style="left:640px">Nunca</div></div>
+    <div id="r5" class="fila fria" style="top:1086px"><div id="p5" class="panel"><div id="b5" class="borde"></div><div class="raya" style="left:124px;width:232px"></div><div class="raya" style="left:384px;width:228px"></div><div class="raya" style="left:640px;width:290px"></div></div><div id="c5-0" class="c quien" style="left:124px">Lucía</div><div id="c5-1" class="c cul" style="left:384px">Maíz</div><div id="c5-2" class="c ult" style="left:640px">Hace meses</div></div>
+    <canvas id="luces" width="1080" height="1920"></canvas>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const en=(o,t)=>{const k=Math.max(0,Math.min(o.p.length-1.001,t*30-o.f0)),i=Math.floor(k),f=k-i,a=o.p[i],b=o.p[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];};
+        tl.to('#h0', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .30, ease: 'power2.inOut' }, 0.15);
+        tl.to('#p0', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .34, ease: 'power2.out' }, 1.53); tl.to('#h0', { opacity: 0, duration: .2 }, 1.67);
+        tl.to('#h1', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .30, ease: 'power2.inOut' }, 0.21);
+        tl.to('#p1', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .34, ease: 'power2.out' }, 1.67); tl.to('#h1', { opacity: 0, duration: .2 }, 1.81);
+        tl.to('#h2', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .30, ease: 'power2.inOut' }, 0.27);
+        tl.to('#p2', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .34, ease: 'power2.out' }, 1.81); tl.to('#h2', { opacity: 0, duration: .2 }, 1.95);
+        tl.to('#h3', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .30, ease: 'power2.inOut' }, 0.33);
+        tl.to('#p3', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .34, ease: 'power2.out' }, 1.95); tl.to('#h3', { opacity: 0, duration: .2 }, 2.09);
+        tl.to('#h4', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .30, ease: 'power2.inOut' }, 0.39);
+        tl.to('#p4', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .34, ease: 'power2.out' }, 2.09); tl.to('#h4', { opacity: 0, duration: .2 }, 2.23);
+        tl.to('#h5', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .30, ease: 'power2.inOut' }, 0.45);
+        tl.to('#p5', { clipPath: 'inset(0 0% 0 0 round 20px)', duration: .34, ease: 'power2.out' }, 2.23); tl.to('#h5', { opacity: 0, duration: .2 }, 2.37);
+        tl.fromTo('#cab0', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .24, ease: 'power2.out' }, 2.39);
+        tl.fromTo('#c0-0', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 2.49);
+        tl.fromTo('#c1-0', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 2.662);
+        tl.fromTo('#c2-0', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 2.834);
+        tl.fromTo('#c3-0', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 3.006);
+        tl.fromTo('#c4-0', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 3.178);
+        tl.fromTo('#c5-0', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 3.35);
+        tl.fromTo('#cab1', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .24, ease: 'power2.out' }, 3.82);
+        tl.fromTo('#c0-1', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 3.92);
+        tl.fromTo('#c1-1', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 4.046);
+        tl.fromTo('#c2-1', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 4.172);
+        tl.fromTo('#c3-1', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 4.298);
+        tl.fromTo('#c4-1', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 4.424);
+        tl.fromTo('#c5-1', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 4.55);
+        tl.fromTo('#cab2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .24, ease: 'power2.out' }, 4.85);
+        tl.fromTo('#c0-2', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 4.95);
+        tl.fromTo('#c1-2', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 5.18);
+        tl.fromTo('#c2-2', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 5.41);
+        tl.fromTo('#c3-2', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 5.64);
+        tl.fromTo('#c4-2', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 5.87);
+        tl.fromTo('#c5-2', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: .22, ease: 'power2.out' }, 6.1);
+        tl.to('#r0', { opacity: 0, y: 34, duration: .26, ease: 'power1.in' }, 6.95);
+        tl.to('#r2', { opacity: 0, y: 34, duration: .26, ease: 'power1.in' }, 6.95);
+        tl.to('#r4', { opacity: 0, y: 34, duration: .26, ease: 'power1.in' }, 6.95);
+        tl.to('#r1', { y: -116, duration: 0.500, ease: 'power3.inOut' }, 6.95); tl.to('#c1-2', { color: '#ffc27a', duration: .3 }, 7.05); tl.to('#b1', { borderColor: 'rgba(255,186,104,.62)', duration: .3 }, 7.05);
+        tl.to('#r1', { opacity: 0, x: -40, duration: .30, ease: 'power2.in' }, 8.15);
+        tl.to('#r3', { y: -232, duration: 0.500, ease: 'power3.inOut' }, 6.99); tl.to('#c3-2', { color: '#ffc27a', duration: .3 }, 7.05); tl.to('#b3', { borderColor: 'rgba(255,186,104,.62)', duration: .3 }, 7.05);
+        tl.to('#r3', { opacity: 0, x: -40, duration: .30, ease: 'power2.in' }, 8.21);
+        tl.to('#r5', { y: -348, duration: 0.500, ease: 'power3.inOut' }, 7.03); tl.to('#c5-2', { color: '#ffc27a', duration: .3 }, 7.05); tl.to('#b5', { borderColor: 'rgba(255,186,104,.62)', duration: .3 }, 7.05);
+        tl.to('#r5', { opacity: 0, x: -40, duration: .30, ease: 'power2.in' }, 8.27);
+        tl.to(['#cab0', '#cab1', '#cab2'], { opacity: 0, duration: .25 }, 8.15);
+        const POS = {"salen":[{"f0":465,"p":[[510.3,901.1],[510.3,901.1],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.3,901.0],[510.4,901.0],[510.4,901.0],[510.4,901.0],[510.4,901.0],[510.4,901.0],[510.4,901.0],[510.4,901.0],[510.4,901.0],[510.4,900.9],[510.4,900.9],[510.4,900.9],[510.4,900.9],[510.5,900.9],[510.5,900.9],[510.5,900.9],[510.5,900.9],[510.5,900.9],[510.5,900.9],[510.5,900.9],[510.5,900.9],[510.5,900.9],[510.5,900.8],[510.6,900.8],[510.6,900.8],[510.6,900.8],[510.6,900.8],[510.6,900.8],[510.6,900.8],[510.6,900.8],[510.6,900.8],[510.7,900.8]]},{"f0":465,"p":[[425.0,838.7],[425.0,838.6],[425.0,838.6],[425.0,838.6],[425.0,838.6],[425.0,838.6],[425.0,838.6],[425.1,838.6],[425.1,838.5],[425.1,838.5],[425.1,838.5],[425.1,838.5],[425.1,838.5],[425.1,838.4],[425.1,838.4],[425.2,838.4],[425.2,838.4],[425.2,838.4],[425.2,838.3],[425.2,838.3],[425.2,838.3],[425.3,838.3],[425.3,838.3],[425.3,838.2],[425.3,838.2],[425.3,838.2],[425.3,838.2],[425.4,838.1],[425.4,838.1],[425.4,838.1],[425.4,838.1],[425.4,838.0],[425.5,838.0],[425.5,838.0],[425.5,837.9],[425.5,837.9],[425.5,837.9],[425.6,837.9],[425.6,837.8],[425.6,837.8],[425.6,837.8],[425.6,837.7],[425.7,837.7],[425.7,837.7]]},{"f0":465,"p":[[881.8,775.5],[881.8,775.5],[881.8,775.5],[881.8,775.6],[881.9,775.6],[881.9,775.6],[881.9,775.7],[881.9,775.7],[882.0,775.7],[882.0,775.8],[882.0,775.8],[882.1,775.8],[882.1,775.9],[882.1,775.9],[882.2,776.0],[882.2,776.0],[882.3,776.0],[882.3,776.1],[882.3,776.1],[882.4,776.2],[882.4,776.2],[882.5,776.3],[882.5,776.3],[882.5,776.4],[882.6,776.4],[882.6,776.5],[882.7,776.5],[882.7,776.6],[882.8,776.6],[882.8,776.7],[882.9,776.8],[882.9,776.8],[883.0,776.9],[883.0,776.9],[883.1,777.0],[883.1,777.1],[883.2,777.1],[883.3,777.2],[883.3,777.3],[883.4,777.3],[883.4,777.4],[883.5,777.5],[883.5,777.5],[883.6,777.6]]},{"f0":465,"p":[[681.6,887.2],[681.6,887.2],[681.6,887.2],[681.6,887.2],[681.6,887.2],[681.6,887.2],[681.6,887.3],[681.7,887.3],[681.7,887.3],[681.7,887.3],[681.7,887.3],[681.7,887.3],[681.7,887.4],[681.7,887.4],[681.8,887.4],[681.8,887.4],[681.8,887.4],[681.8,887.4],[681.8,887.5],[681.8,887.5],[681.8,887.5],[681.9,887.5],[681.9,887.5],[681.9,887.6],[681.9,887.6],[681.9,887.6],[682.0,887.6],[682.0,887.7],[682.0,887.7],[682.0,887.7],[682.0,887.7],[682.0,887.7],[682.1,887.8],[682.1,887.8],[682.1,887.8],[682.1,887.8],[682.2,887.9],[682.2,887.9],[682.2,887.9],[682.2,888.0],[682.2,888.0],[682.3,888.0],[682.3,888.0],[682.3,888.1]]},{"f0":465,"p":[[909.2,1034.7],[909.2,1034.8],[909.2,1034.8],[909.2,1034.9],[909.2,1034.9],[909.2,1034.9],[909.2,1035.0],[909.2,1035.0],[909.2,1035.1],[909.2,1035.1],[909.2,1035.2],[909.2,1035.2],[909.2,1035.3],[909.2,1035.3],[909.2,1035.4],[909.2,1035.4],[909.2,1035.5],[909.2,1035.5],[909.2,1035.6],[909.2,1035.7],[909.2,1035.7],[909.2,1035.8],[909.2,1035.9],[909.2,1035.9],[909.2,1036.0],[909.2,1036.1],[909.2,1036.1],[909.2,1036.2],[909.2,1036.3],[909.2,1036.3],[909.2,1036.4],[909.2,1036.5],[909.2,1036.6],[909.2,1036.6],[909.3,1036.7],[909.3,1036.8],[909.3,1036.9],[909.3,1037.0],[909.3,1037.0],[909.3,1037.1],[909.3,1037.2],[909.3,1037.3],[909.3,1037.4],[909.3,1037.5]]},{"f0":465,"p":[[651.6,1112.5],[651.6,1112.6],[651.6,1112.6],[651.6,1112.6],[651.6,1112.6],[651.5,1112.6],[651.5,1112.6],[651.5,1112.6],[651.5,1112.7],[651.5,1112.7],[651.5,1112.7],[651.4,1112.7],[651.4,1112.7],[651.4,1112.8],[651.4,1112.8],[651.4,1112.8],[651.4,1112.8],[651.3,1112.8],[651.3,1112.9],[651.3,1112.9],[651.3,1112.9],[651.2,1112.9],[651.2,1113.0],[651.2,1113.0],[651.2,1113.0],[651.2,1113.0],[651.1,1113.1],[651.1,1113.1],[651.1,1113.1],[651.1,1113.1],[651.0,1113.2],[651.0,1113.2],[651.0,1113.2],[651.0,1113.2],[650.9,1113.3],[650.9,1113.3],[650.9,1113.3],[650.9,1113.4],[650.8,1113.4],[650.8,1113.4],[650.8,1113.5],[650.7,1113.5],[650.7,1113.5],[650.7,1113.6]]}],"vuelven":{"1":{"f0":688,"p":[[430.9,827.6],[430.2,828.0],[429.5,828.5],[428.7,829.0],[427.9,829.7],[426.9,830.4],[425.9,831.3],[424.8,832.2],[423.6,833.3],[422.3,834.5],[420.9,835.8],[419.4,837.3],[417.8,838.8],[416.0,840.6],[414.2,842.4],[412.2,844.3],[410.1,846.4],[407.9,848.6],[405.5,850.9],[403.0,853.3],[400.3,855.8],[397.5,858.3],[394.6,860.9],[391.5,863.6],[388.2,866.3],[384.8,869.0],[381.3,871.8],[377.5,874.5],[373.7,877.2],[369.7,879.8],[365.6,882.4],[361.3,884.9],[357.0,887.3],[352.5,889.6],[347.9,891.7],[343.3,893.7],[338.6,895.5],[333.9,897.1],[329.1,898.4],[324.4,899.6],[319.7,900.5],[315.0,901.1],[310.4,901.4],[306.0,901.4],[301.6,901.1],[297.3,900.5],[293.0,899.8],[288.7,898.9],[284.3,897.8],[279.9,896.6],[275.5,895.2],[271.1,893.7],[266.6,892.1],[262.2,890.2],[257.6,888.3]]},"3":{"f0":688,"p":[[707.9,912.4],[710.9,914.9],[714.1,917.6],[717.5,920.5],[721.2,923.7],[725.1,927.1],[729.2,930.7],[733.5,934.5],[738.1,938.6],[742.9,942.9],[747.9,947.4],[753.1,952.2],[758.6,957.2],[764.2,962.3],[770.2,967.7],[776.3,973.3],[782.7,979.0],[789.3,984.9],[796.1,990.9],[803.2,997.1],[810.5,1003.4],[818.0,1009.7],[825.8,1016.1],[833.8,1022.6],[842.1,1029.0],[850.5,1035.5],[859.3,1041.9],[868.2,1048.2],[877.4,1054.4],[886.8,1060.5],[896.5,1066.5],[906.3,1072.3],[916.4,1077.9],[926.7,1083.2],[937.1,1088.4],[947.7,1093.2],[958.5,1097.8],[969.4,1102.0],[980.4,1105.9],[991.5,1109.5],[1002.6,1112.7],[1013.7,1115.6],[1024.8,1118.0],[1035.7,1120.1],[1046.5,1121.8],[1057.3,1123.1],[1068.2,1124.1],[1079.2,1124.9],[1090.3,1125.4],[1101.5,1125.7],[1112.8,1125.7],[1124.1,1125.5],[1135.6,1125.0],[1147.1,1124.3],[1158.7,1123.4]]},"5":{"f0":688,"p":[[646.5,1156.8],[647.7,1162.4],[648.9,1168.4],[650.3,1174.8],[651.7,1181.6],[653.2,1188.9],[654.7,1196.6],[656.4,1204.7],[658.0,1213.2],[659.8,1222.2],[661.5,1231.5],[663.4,1241.2],[665.3,1251.3],[667.2,1261.8],[669.2,1272.7],[671.2,1283.9],[673.2,1295.4],[675.3,1307.3],[677.4,1319.4],[679.5,1331.9],[681.7,1344.6],[683.9,1357.5],[686.1,1370.7],[688.3,1384.1],[690.6,1397.7],[692.9,1411.4],[695.3,1425.2],[697.7,1439.2],[700.2,1453.2],[702.7,1467.3],[705.3,1481.4],[708.0,1495.6],[710.8,1509.7],[713.8,1523.8],[716.9,1537.9],[720.2,1551.9],[723.6,1565.9],[727.4,1579.7],[731.3,1593.5],[735.6,1607.1],[740.2,1620.6],[745.2,1633.9],[750.6,1647.1],[756.3,1660.0],[762.6,1672.8],[769.2,1685.3],[776.1,1697.8],[783.4,1710.1],[791.0,1722.4],[798.9,1734.6],[807.2,1746.7],[815.9,1758.8],[825.0,1770.7],[834.5,1782.6],[844.4,1794.5]]}}}, TIPO = ["oro","fria","nada","fria","nada","fria"], SALE = [15.6,15.74,15.88,16.02,16.16,16.3], LLEGA = [16.35,16.49,16.63,16.77,16.91,17.05], V0 = 22.95, Q = [21.75,0.5], INI = 14.8;
+        const COL = { oro: [255,196,108], fria: [92,142,255], pide: [255,168,76], nada: [236,232,214] }, SUBE = { 1: 0, 3: 1, 5: 2 };
+        const cv = document.querySelector('#luces'), g = cv.getContext('2d'), io = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, cl = (u) => Math.max(0, Math.min(1, u)), rgba = (c, a) => `rgba(${c.map((v) => Math.round(v)).join(',')},${a})`;
+        const luz = (x, y, c, aro, k, s) => {                                     // una finca convertida en luz, o en aro si no se sabe nada de ella
+          if (k <= 0) return;
+          if (aro) { g.beginPath(); g.arc(x, y, 15 * s, 0, 7); if (s > 1.02) { g.fillStyle = `rgba(13,31,24,${k})`; g.fill(); } g.lineWidth = 5; g.strokeStyle = rgba(c, .92 * k); g.stroke(); return; }
+          const h = g.createRadialGradient(x, y, 0, x, y, 62 * s); [[0, .62], [.18, .34], [.45, .11], [1, 0]].forEach(([p, a]) => h.addColorStop(p, rgba(c, a * k))); g.fillStyle = h; g.fillRect(x - 62 * s, y - 62 * s, 124 * s, 124 * s);
+          g.fillStyle = rgba(c, k); g.beginPath(); g.arc(x, y, 15 * s, 0, 7); g.fill(); g.fillStyle = rgba([255, 250, 238], .95 * k); g.beginPath(); g.arc(x, y, 8 * s, 0, 7); g.fill();
+        };
+        const vuelo = (a, b, giro, u0, u1, c) => {                                 // estela entre dos puntos del recorrido
+          const dx = b[0] - a[0], dy = b[1] - a[1], m = [(a[0] + b[0]) / 2 - dy * giro, (a[1] + b[1]) / 2 + dx * giro], q = (u) => [(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * m[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * m[1] + u * u * b[1]];
+          if (u1 - u0 > .004) for (let i = 0; i < 44; i++) { const w = (i + 1) / 44, [x0, y0] = q(u0 + (u1 - u0) * i / 44), [x1, y1] = q(u0 + (u1 - u0) * w); g.strokeStyle = rgba(c, .9 * w ** 1.4); g.lineWidth = 2 + 9 * w ** 1.3; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+          return q(u1);
+        };
+        const pinta = (t) => {
+          g.clearRect(0, 0, 1080, 1920);
+          for (let i = 0; i < 6; i++) {
+            const d = LLEGA[i] - SALE[i], k = (t - SALE[i]) / d, fila = [122, 506 + 116 * i + 104 / 2], aro = TIPO[i] === 'nada'; let c = COL[TIPO[i]]; if (k < 0) continue;
+            if (k < 1.45 && t < Q[0]) { const p = vuelo(en(POS.salen[i], SALE[i]), fila, i % 2 ? .20 : -.16, io(cl(k - .30)), io(cl(k)), c); if (k < 1) { luz(p[0], p[1], c, aro, cl(k * 6), 1.45 - .25 * cl(k)); continue; } }
+            const e = Math.exp(-(t - LLEGA[i]) / .14);                              // al llegar da un latido
+            if (!(i in SUBE)) { luz(fila[0], fila[1] + 34 * cl((t - Q[0]) / .26) ** 2, c, aro, 1 - cl((t - Q[0]) / .26), 1 + .5 * e); continue; }
+            const n = SUBE[i], u = cl((t - Q[0] - .04 * n) / Q[1]), sube = u < .5 ? 8 * u ** 4 : 1 - Math.pow(-2 * u + 2, 4) / 2, m = cl((t - Q[0] - .1) / .3), y = fila[1] + 116 * (n - i) * sube; c = c.map((v, j) => v + (COL.pide[j] - v) * m);
+            const v = (t - V0 - .08 * n) / .62; if (v < 0) { luz(fila[0], y, c, false, 1, 1 + .5 * e + .28 * m * (1 - u * .4)); continue; }
+            if (v < 1.6) { const b = en(POS.vuelven[i], t), p = vuelo([fila[0], y], b, n % 2 ? -.14 : .16, io(cl(v - .30)), io(cl(v)), c); luz(p[0], p[1], c, false, 1 - cl((v - 1) / .5), 1.35 - .35 * cl(v) + .9 * cl((v - 1) / .5)); }
+          }
+        };
+        const o = { t: INI }; pinta(INI); tl.to(o, { t: 24.7, duration: 9.9, ease: 'none', onUpdate: () => pinta(o.t) }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["lista"] = tl;
+      })();
+    </script>
+  </div>
+</template>

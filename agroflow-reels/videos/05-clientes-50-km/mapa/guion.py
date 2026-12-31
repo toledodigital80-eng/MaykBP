@@ -1,6 +1,6 @@
 """Línea de tiempo del vídeo 5: qué hace la cámara, la luz y cada finca en el segundo t."""
 import numpy as np, json, os; from escena import *
-T=json.load(open(AQ+'tiempos.json'))
+T=json.load(open(AQ+'../tiempos.json'))
 def _h(ks,t):
     """Interpolación suave entre claves (Hermite con tangentes de Catmull-Rom, sin pasarse)."""
     n=len(ks)
@@ -11,6 +11,8 @@ def _h(ks,t):
         if j==0 or j==n-1: return np.zeros_like(va)
         l=(np.array(ks[j][1],float)-np.array(ks[j-1][1],float))/(ks[j][0]-ks[j-1][0]); r=(np.array(ks[j+1][1],float)-np.array(ks[j][1],float))/(ks[j+1][0]-ks[j][0]); return np.where(l*r>0,2*l*r/(l+r+1e-12),0.)
     ma,mb=tan(i),tan(i+1); return (2*u**3-3*u*u+1)*va+(u**3-2*u*u+u)*h*ma+(-2*u**3+3*u*u)*vb+(u**3-u*u)*h*mb
+SALEN=[2,12,71,18,68,20]                                                                             # fincas que vuelan a la lista, una por fila
+VUELVE={12:T['vuelven'][0]+.62,18:T['vuelven'][0]+.70,20:T['vuelven'][0]+.78}                          # las tres que vuelven encendidas
 # clave: t, (x, y respecto al almacén, altura, log distancia, inclinación, giro, campo)
 CAM=[(k[0],(k[1],k[2],k[3],np.log(k[4]),k[5],k[6],k[7])) for k in T['camara']]
 def cam(t):
@@ -33,7 +35,7 @@ def estado(t):
             e=et[0]+(et[1]-et[0])*i1/7; i1+=1; k=sua(e,e+.25,t); on[i]=max(k*(1+.6*np.exp(-max(t-e-.2,0)/.25))*(1-.68*(sua(ef[0]-.3,ef[0]+.3,t)-sua(*T['aros'],t))),chispa)
         elif f['c']=='fria':
             e=ef[0]+(ef[1]-ef[0])*min(i2/9.,1.2); i2+=1; k=sua(e,e+.22,t); fr=sua(e+T['frio'][0],e+T['frio'][1],t); v=(k*(1+.5*np.exp(-max(t-e-.2,0)/.25)))*(1-.50*fr); cc=AMBAR*(1-fr)+FRIO*fr
-            q=T['llegan'][0]+(T['llegan'][1]-T['llegan'][0])*(m.dist[i]/42.); w=sua(q,q+.25,t); cc=cc*(1-w)+AMBAR*np.array([1.,1.18,1.6])*w; v=v*(1-w)+w*(1.1+.8*np.exp(-max(t-q-.2,0)/.3)); on[i]=max(v,chispa); col[i]=cc
+            q=T['llegan'][0]+(T['llegan'][1]-T['llegan'][0])*(m.dist[i]/42.); q=min(q,VUELVE.get(i,99.)); w=sua(q,q+.25,t); cc=cc*(1-w)+AMBAR*np.array([1.,1.18,1.6])*w; v=v*(1-w)+w*(1.1+.8*np.exp(-max(t-q-.2,0)/.3)); on[i]=max(v,chispa); col[i]=cc
         else:
             e=T['aros'][0]+(T['aros'][1]-T['aros'][0])*(m.dist[i]/48.)+.12*np.sin(i*2.4); aro[i]=sua(e,e+.28,t)*(1-sua(T['amanece'][0],T['amanece'][1]+.8,t)*.65); on[i]=chispa*.7
     dat[9]=60*suav2(T['rutas'][0],T['rutas'][1],t); dat[10]=1.15*sua(T['rutas'][0],T['rutas'][0]+.1,t)*(1-.55*sua(T['cierre']-1.2,T['cierre'],t))

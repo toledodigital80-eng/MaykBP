@@ -16,3 +16,6 @@ videos/*/mapa/datos/
 videos/*/mapa/ve
 videos/*/mapa/__pycache__/
 videos/*/rotulos/out/
+videos/*/proyecto/assets/mapa.mp4
+videos/*/borrador*.mp4
+videos/*/mapa/fotogramas/

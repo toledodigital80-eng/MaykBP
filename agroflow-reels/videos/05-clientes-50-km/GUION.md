@@ -1,6 +1,6 @@
 # Vídeo 5 · Tus clientes potenciales en 50 km
 
-Guion y storyboard hechos el 31 de diciembre de 2026, pendientes de aprobación. Publicación: miércoles 13 de enero de 2027. Duración prevista: unos 34 s. Estilo: mapa en 3D, hecho solo con código. Voz: Voz AGROFLOW (Creative Claw) o la tuya.
+Guion y storyboard aprobados por Maykel el 31 de diciembre de 2026. Publicación: miércoles 13 de enero de 2027. Duración prevista: unos 34 s. Estilo: mapa en 3D, hecho solo con código. Voz: Voz AGROFLOW (Creative Claw) o la tuya.
 
 ## Guion de la voz
 
@@ -61,4 +61,4 @@ Piano, arpa y cuerdas, sin letra. Empieza casi en silencio y crece con el amanec
 ## Coste
 
 - Voz: unos 8 créditos de Creative Claw. El saldo es 0, así que habría que recargar, o la grabas tú.
-- Animación, música y sonidos: 0 créditos. El mapa tarda unas dos horas en generarse.
+- Animación, música y sonidos: 0 créditos. El mapa tarda algo más de una hora en generarse.

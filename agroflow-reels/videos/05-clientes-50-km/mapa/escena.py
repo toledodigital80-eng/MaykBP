@@ -48,6 +48,19 @@ def _esferas():
         v=np.array(v); c=(v.min(0)+v.max(0))/2; o.append([*c,(np.linalg.norm(v-c,axis=1).max()*1.001)**2])
     return np.array(o,F4)
 E=_esferas()
+def _arbol():
+    """Árbol de esferas por modelo. NV: centro y radio²; NI: por dónde seguir si no se toca, y bloque (-1 si es rama). Las dos primeras filas de NI apuntan a la raíz de cada modelo."""
+    V=[[0,0,0,0],[0,0,0,0]]; I=[[0,-1],[0,-1]]
+    def nodo(ks):
+        i=len(V); V.append(None); I.append([0,-1])
+        if len(ks)==1: V[i]=list(E[ks[0]]); I[i][1]=int(ks[0])
+        else:
+            c=E[ks,:3]; r=np.sqrt(E[ks,3]); a=(c-r[:,None]).min(0); b=(c+r[:,None]).max(0); o=(a+b)/2; V[i]=[*o,((np.linalg.norm(c-o,axis=1)+r).max()*1.0005)**2]
+            e=np.argmax(c.max(0)-c.min(0)); q=[ks[k] for k in np.argsort(c[:,e])]; nodo(q[:len(q)//2]); nodo(q[len(q)//2:])
+        I[i][0]=len(V)
+    for T in (0,1): I[T][0]=len(V); nodo([int(k) for k in np.where(B[:,0]==T)[0]])
+    return np.array(V,F4),np.array(I,np.int64)
+NV,NI=_arbol()
 RAD={0:1.25,1:1.45}
 
 # ---------- fincas ----------
@@ -132,7 +145,7 @@ def cuadro(e,W=1080,H=1920,ns=4,extra=None,hdr=False):
     m=mundo(); D=m.D; k=H/1920; S=m.S.copy(); n=len(FINCAS)
     on,col,aro=e['on'],e['col'],e['aro']; S[0,8]=e.get('almacen',1.); S[1:,8]=np.minimum(on,1.4); S[1:,9:12]=col
     if e.get('casas',True) is False: S=S[:1]
-    cams=np.array([camara(c) for c in e['cams'](ns)]); cen=camara(e['cams'](1)[0]); off=OFF4 if ns==4 else np.array([[(i+.5)/ns,((i*0.618034+.31)%1.)] for i in range(ns)])
+    cams=np.array([camara(c) for c in e['cams'](ns*4)]); cen=camara(e['cams'](1)[0]); off=OFF4 if ns==4 else np.array([[(i+.5)/ns,((i*0.618034+.31)%1.)] for i in range(ns)])
     a,b,TS=rejilla(cams,W,H,S)
     LM=np.zeros((1024,1024,3),F4)
     def pozo(x,y,r,c,q):
@@ -146,7 +159,9 @@ def cuadro(e,W=1080,H=1920,ns=4,extra=None,hdr=False):
     dat=np.zeros(32); dat[8]=1.5; dat[20:26]=(1,cos(g),sin(g),1.75*.95,1.75*.62,1.75*.80); dat[26:28]=A; dat[28]=4.2/e.get('exp',1.)
     for q,v in e['dat'].items(): dat[q]=v
     L=e['luz'].copy(); L[20]=e['t']; out=np.zeros((H,W,3),F4); dep=np.zeros((H,W),F4)
-    mo.imagen(W,H,cams,L,m.Z,D['M'],D['D'],D['HS'],D['SV'],D['VA'],D['C0'],D['C1'],D['C2'],LM,m.RT,dat,S,P,B,E,PC,a,b,TS,1,off,m.zmax,out,dep)
+    mo.imagen(W,H,cams,L,m.Z,D['M'],D['D'],D['HS'],D['SV'],D['VA'],D['C0'],D['C1'],D['C2'],LM,m.RT,dat,S,P,B,NV,NI,PC,a,b,TS,1,off,m.zmax,out,dep)
+    w=corrido(cams,cen,dep,W,H)                                          # donde la imagen corre se juntan los 16 instantes de cada bloque de 2x2: desenfoque liso, sin trama
+    if w is not None: k3=np.array([.25,.5,.25],F4); out+=(cv2.sepFilter2D(out,-1,k3,k3)-out)*w[...,None]
     # purpurina nocturna: de noche el ojo pierde color
     nq=e.get('noche',0.)
     if nq>0:
@@ -177,6 +192,12 @@ def cuadro(e,W=1080,H=1920,ns=4,extra=None,hdr=False):
     if extra: extra(out,cen,dep,ex)
     if hdr: return out,dep,px
     return acabado(out,e.get('exp',1.),e.get('bloom',.09),int(e['t']*FPS),e.get('vi',.22),e.get('cal',(1,1,1))),px
+def corrido(cams,cen,dep,W,H,s=8):
+    """Cuánto se mueve cada zona mientras el obturador está abierto, de 0 (quieta) a 1 (más de 4 píxeles)."""
+    yy,xx=np.mgrid[0:H:s,0:W:s]; k=cen[12]; asp=W/H; a=((2*(xx+.5)/W-1)*k*asp)[...,None]; b=((1-2*(yy+.5)/H)*k)[...,None]; D=cen[9:12]+cen[3:6]*a+cen[6:9]*b; X=cen[:3]+D/np.linalg.norm(D,axis=-1,keepdims=True)*np.minimum(dep[::s,::s],900)[...,None]
+    def pr(c): q=X-c[:3]; z=np.maximum(q@c[9:12],1e-3)*c[12]; return np.stack([(q@c[3:6])/(z*asp)*W/2,(q@c[6:9])/z*H/2],-1)
+    w=np.clip((np.linalg.norm(pr(cams[-1])-pr(cams[0]),axis=-1)-1.2)/2.8,0,1).astype(F4)
+    return None if w.max()<=0 else cv2.resize(w,(W,H),interpolation=cv2.INTER_LINEAR)
 def desenfoque(im,dep,zf,k):
     c=np.abs(1/np.maximum(dep,.3)-1/zf)*zf*k; c=np.clip(c,0,9*k/ max(k,1e-6) if k<1 else 9); c=cv2.GaussianBlur(c.astype(F4),(0,0),1.5); o=im; ant=0.
     for s in (1.2,2.6,5.2): b=cv2.GaussianBlur(im,(0,0),s); w=np.clip((c-ant)/(s-ant),0,1)[...,None]; o=o+(b-o)*w; ant=s

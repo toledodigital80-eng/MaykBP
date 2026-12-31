@@ -8,7 +8,7 @@ Estado de los 12 vídeos de `CLAUDE.md`. Se actualiza cada vez que avanza uno.
 | 2 | Jue 7 ene | `02-antonio-espero` | voz (Voz AGROFLOW) | **Aprobado**, listo para publicar: `final.mp4` y `post.txt`. 3D realista con Blender, solo con código (`blender/`). Versión definitiva: la del 30 dic, con la luz mejorada en la oficina y el atardecer. Las versiones anteriores siguen en `animacion/` (dibujada) y `animacion3d/` |
 | 3 | Vie 8 ene | `03-tres-fugas` | voz (Voz AGROFLOW) | **Aprobado** el 31 dic, listo para publicar: `final.mp4` (38,5 s) y `post.txt`. Pizarra animada, música y sonidos hechos solo con código |
 | 4 | Lun 11 ene | `04-consulta-de-ayer` | clip.mp4 | Falta el clip |
-| 5 | Mié 13 ene | `05-clientes-50-km` | voz (Voz AGROFLOW) | Guion y storyboard hechos el 31 dic, **pendientes de aprobación** (`GUION.md`, `storyboard.jpg`). Mapa en 3D hecho con código. Falta la voz: unos 8 créditos o grabada por Maykel |
+| 5 | Mié 13 ene | `05-clientes-50-km` | voz (Voz AGROFLOW) | Guion y storyboard **aprobados** el 31 dic (`GUION.md`, `storyboard.jpg`). En producción: mapa en 3D hecho con código. Falta la voz: unos 8 créditos o grabada por Maykel |
 | 6 | Vie 15 ene | `06-sistema-pieza-a-pieza` | voz (Voz AGROFLOW) | Guion pendiente |
 | 7 | Lun 18 ene | `07-feria-40-tarjetas` | voz (Voz AGROFLOW) | Guion pendiente |
 | 8 | Lun 4 ene | `08-cinco-preguntas` | sin voz | Terminado: `final.mp4` y `post.txt`. Adelantado al lunes 4 en lugar del vídeo 1 |

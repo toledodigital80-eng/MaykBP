@@ -1,0 +1,16 @@
+Coge un mapa y dibuja un círculo de 50 km alrededor de tu almacén.
+
+Dentro hay fincas que ya te compran. Otras te pidieron precio y nadie volvió a llamar. Del resto no sabes ni quién las lleva.
+
+Haz una lista con tres datos de cada finca:
+1. Quién la lleva.
+2. Qué cultiva.
+3. Cuándo hablasteis por última vez.
+
+Empieza por las que ya te pidieron precio. A esas no tienes que explicarles quién eres.
+
+¿Lo vemos en tu zona? Escríbeme por privado y hacemos tu Diagnóstico Comercial Agro Gratuito.
+
+#agricultura #sectoragro #distribuidoresagricolas #maquinariaagricola #ventasb2b #seguimientocomercial #automatizacion #agroflow
+
+Mapa: contiene datos modificados de Copernicus Sentinel 2025. Relieve: Terrain Tiles (Mapzen, EU-DEM, SRTM).
